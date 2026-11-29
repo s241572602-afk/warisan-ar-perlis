@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warisan AR di Perlis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Satu dunia visual: malam biru tua + emas songket; bahagian krim untuk koleksi.
+   Susunan: Header → Hero → 01 Cara Guna → 02 Koleksi → 03 Imbas QR → 04 Kuiz → 05 Tentang → CTA */
+:root{
+  --malam:#0D1730; --malam-2:#14223F; --malam-3:#1B2D52;
+  --emas:#D4AF5A; --emas-2:#E9CF8A; --krim:#F4ECDB; --krim-2:#FFFBF2;
+  --teks-krim:#CFC7B6; --redup:#B8B2A4; --kelabu:#4A4A5A; --perang:#7A5A12;
+  --betul:#46BE86; --salah:#EC7466;
+  --f-papar:"Cormorant Garamond","Noto Serif SC","Noto Sans Tamil",Georgia,serif;
+  --f-isi:"Manrope","Noto Sans Tamil","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --songket:repeating-linear-gradient(45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 26px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--malam);background-image:var(--songket);color:var(--krim);font-family:var(--f-isi);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,h4{font-family:var(--f-papar);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+@media (max-width:600px){.wrap{padding:0 18px}}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--emas);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.eyebrow b{font-family:var(--f-papar);font-size:20px;letter-spacing:0;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-emas{background:var(--emas);color:var(--malam)}
+.btn-emas:hover{background:var(--emas-2)}
+.btn-garis{background:transparent;color:var(--krim);box-shadow:inset 0 0 0 1px rgba(244,236,219,.45)}
+.btn-garis:hover{box-shadow:inset 0 0 0 1px var(--emas);color:var(--emas-2)}
+.btn-malam{background:var(--malam);color:var(--krim)}
+.btn svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Bahasa Cina & Tamil: tiada huruf besar, ruang huruf dikecilkan, saiz tajuk diselaraskan */
+:lang(zh) .eyebrow,:lang(ta) .eyebrow,:lang(zh) .kat,:lang(ta) .kat{letter-spacing:.06em;text-transform:none}
+:lang(ta) h1,:lang(ta) h2,:lang(ta) h3{line-height:1.35}
+:lang(ta) .hero h1{font-size:clamp(38px,5vw,68px)}
+:lang(zh) .hero h1{font-size:clamp(46px,6vw,84px);line-height:1.12}
+:lang(ta) .kepala h2{font-size:clamp(28px,3.4vw,44px)}
+:lang(ta) .q-teks{font-size:clamp(22px,2.8vw,32px)}
+:lang(ta) .kad-isi h3,:lang(ta) .skrin-kad h3{font-size:21px}
+:lang(ta) .info h2{font-size:clamp(26px,3vw,34px)}
+:lang(ta) .pilih{font-size:18px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(13,23,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,90,.25);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:76px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--krim);flex:none}
+.logo b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--emas)}
+.top nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top nav a{color:#E6DDCB;text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.top nav a small{font-family:var(--f-papar);color:var(--emas);font-size:15px}
+.top nav a:hover{background:rgba(212,175,90,.12);color:#fff}
+.alat{display:flex;align-items:center;gap:10px;flex:none}
+.bahasa{display:inline-flex;border:1px solid rgba(212,175,90,.45);border-radius:999px;padding:3px;gap:2px;background:rgba(13,23,48,.6)}
+.bahasa button{min-height:40px;min-width:44px;padding:0 11px;border-radius:999px;border:0;background:transparent;color:#E6DDCB;font-weight:700;font-size:13px;white-space:nowrap}
+.bahasa button:hover{color:#fff;background:rgba(212,175,90,.14)}
+.bahasa button[aria-pressed="true"]{background:var(--emas);color:var(--malam)}
+.lencana-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,90,.14);color:var(--emas-2);border:1px solid rgba(212,175,90,.45);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
+.btn-menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(212,175,90,.45);background:transparent;place-items:center;color:var(--emas)}
+@media (max-width:1080px){.lencana-pill{display:none}}
+@media (max-width:960px){
+  .btn-menu{display:grid}
+  .alat{margin-left:auto}
+  .top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;background:var(--malam);border-bottom:1px solid rgba(212,175,90,.3);padding:8px 18px 16px}
+  .top nav.buka{display:flex}
+  .top nav a{padding:14px 12px;border-radius:12px;font-size:16px}
+}
+/* Tamil: label navigasi lebih panjang, jadi menu dilipat lebih awal */
+@media (max-width:1400px){
+  :lang(ta) .lencana-pill{display:none}
+  :lang(ta) .btn-menu{display:grid}
+  :lang(ta) .alat{margin-left:auto}
+  :lang(ta) .top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;background:var(--malam);border-bottom:1px solid rgba(212,175,90,.3);padding:8px 18px 16px}
+  :lang(ta) .top nav.buka{display:flex}
+  :lang(ta) .top nav a{padding:14px 12px;border-radius:12px;font-size:16px}
+}
+.top nav a{white-space:nowrap}
+@media (max-width:520px){.logo span{display:none}.bahasa button{padding:0 8px;min-width:40px}}
+
+/* Hero */
+.hero{padding:64px 0 64px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-teks{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.chip-hero{align-self:flex-start;padding:8px 16px;border:1px solid rgba(212,175,90,.45);border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--emas)}
+:lang(zh) .chip-hero,:lang(ta) .chip-hero{letter-spacing:.04em}
+.hero h1{font-size:clamp(52px,6.6vw,96px);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{color:var(--emas);font-style:italic}
+:lang(zh) .hero h1 em,:lang(ta) .hero h1 em{font-style:normal}
+.hero .lead{max-width:580px;font-size:19px;line-height:1.65;color:var(--teks-krim)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.stat{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 40px;padding-top:18px;border-top:1px solid rgba(212,175,90,.2)}
+.stat div{display:flex;flex-direction:column}
+.stat b{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1.05;color:var(--emas);font-variant-numeric:lining-nums tabular-nums}
+.stat span{font-size:14px;color:var(--redup)}
+@media (max-width:420px){.stat{gap:12px 22px}}
+
+.telefon-wrap{flex:1 1 340px;min-width:0;display:flex;justify-content:center}
+.telefon{position:relative;width:330px;max-width:100%;height:620px;border-radius:46px;border:2px solid rgba(212,175,90,.6);background:#101D3A;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.skrin{position:relative;height:100%;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#24427D 0%,#172A4F 55%,#101D3A 100%);touch-action:none}
+.skrin::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(212,175,90,.08) 0 1px,transparent 1px 18px),repeating-linear-gradient(-45deg,rgba(212,175,90,.08) 0 1px,transparent 1px 18px);pointer-events:none}
+.skrin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+video.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.skrin video.vid{bottom:150px;height:auto}
+.mod-video .hanya-3d,.mod-video .petunjuk,.mod-video .muat{display:none!important}
+model-viewer.mv{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--emas);--progress-bar-height:3px}
+.skrin model-viewer.mv{bottom:150px;height:auto}
+.sudut{position:absolute;width:34px;height:34px;border:0 solid var(--emas);pointer-events:none}
+.s1{top:22px;left:22px;border-top-width:2px;border-left-width:2px}
+.s2{top:22px;right:22px;border-top-width:2px;border-right-width:2px}
+.s3{bottom:164px;left:22px;border-bottom-width:2px;border-left-width:2px}
+.s4{bottom:164px;right:22px;border-bottom-width:2px;border-right-width:2px}
+.skrin-atas{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.skrin-atas span{background:rgba(13,23,48,.75);border:1px solid rgba(212,175,90,.4);color:var(--emas);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.skrin-atas i{width:7px;height:7px;border-radius:50%;background:var(--betul);display:inline-block;animation:denyut 1.6s infinite}
+@keyframes denyut{50%{opacity:.3}}
+.skrin-kad{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 14px 14px 18px;border-radius:22px;background:rgba(13,23,48,.94);border:1px solid rgba(212,175,90,.35);display:flex;flex-direction:column;gap:6px}
+.skrin-kad .kat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--emas)}
+.skrin-kad h3{font-size:25px}
+.skrin-kad .asal{font-size:13px;color:var(--redup)}
+.skrin-baris{display:flex;align-items:center;gap:8px;margin-top:4px}
+.skrin-baris .btn{min-height:44px;padding:0 12px;font-size:13px;flex:1;white-space:nowrap}
+.bulat{width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,90,.45);background:transparent;display:grid;place-items:center;color:var(--emas);flex:none}
+.bulat:hover{background:rgba(212,175,90,.12)}
+
+.rebung{height:28px;opacity:.7}
+.rebung svg{display:block;width:100%;height:28px}
+
+/* Bahagian umum */
+.blok{padding:96px 0}
+.kepala{display:flex;flex-direction:column;gap:14px;max-width:680px;margin-bottom:44px}
+.kepala.tengah{align-items:center;text-align:center;margin-left:auto;margin-right:auto}
+.kepala h2{font-size:clamp(38px,4.6vw,58px)}
+.kepala p{font-size:17px;color:var(--teks-krim)}
+
+/* 01 Cara guna */
+.langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.langkah article{padding:32px 28px;border:1px solid rgba(212,175,90,.3);border-radius:24px;background:rgba(20,34,63,.72);display:flex;flex-direction:column;gap:14px}
+.langkah .atas{display:flex;align-items:center;justify-content:space-between}
+.ikon-kotak{width:56px;height:56px;border-radius:16px;border:1px solid var(--emas);color:var(--emas);display:grid;place-items:center}
+.langkah .no{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;color:rgba(212,175,90,.5);font-weight:700;line-height:1}
+.langkah h3{font-family:var(--f-isi);font-size:21px;font-weight:700;line-height:1.3}
+.langkah p{font-size:15px;color:var(--teks-krim)}
+
+/* 02 Koleksi (krim) */
+.koleksi{background:var(--krim);color:#1A1A2E;background-image:repeating-linear-gradient(45deg,rgba(168,130,46,.07) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(168,130,46,.07) 0 1px,transparent 1px 26px)}
+.koleksi .eyebrow{color:var(--perang)}
+.koleksi .kepala h2{color:var(--malam)}
+.koleksi .kepala p{color:var(--kelabu)}
+.kol-atas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.kol-atas .kepala{margin-bottom:0}
+.penapis{display:flex;flex-wrap:wrap;gap:8px}
+.penapis button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--malam);background:transparent;color:var(--malam);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.penapis button span{font-size:12px;background:rgba(13,23,48,.1);border-radius:999px;padding:1px 8px;font-variant-numeric:lining-nums tabular-nums}
+.penapis button[aria-pressed="true"]{background:var(--malam);color:var(--krim)}
+.penapis button[aria-pressed="true"] span{background:rgba(244,236,219,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.kad{text-align:left;padding:0;border-radius:22px;overflow:hidden;border:2px solid rgba(13,23,48,.12);background:var(--krim-2);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;color:var(--malam)}
+.kad:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,23,48,.16);border-color:#A8822E}
+.kad-vis{position:relative;height:164px;background:var(--malam);background-image:repeating-linear-gradient(45deg,rgba(212,175,90,.12) 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,rgba(212,175,90,.12) 0 1px,transparent 1px 16px);display:flex;align-items:center;justify-content:center;gap:16px}
+.kad-vis img{height:150px;width:150px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.kad-vis .no{position:absolute;left:14px;top:10px;font-size:34px!important}
+.kad-vis .no{font-family:"Cormorant Garamond",Georgia,serif;font-size:58px;font-weight:700;color:var(--emas);line-height:1}
+.kad-vis .dapat{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;background:var(--emas);color:var(--malam);font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.kad-vis .ar{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teks-krim);display:inline-flex;align-items:center;gap:6px}
+.kad-isi{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1}
+.kad-isi .kat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--perang);font-weight:700}
+.kad-isi h3{font-size:27px;color:var(--malam)}
+.kad-isi .asal{font-size:13px;color:var(--perang);font-weight:600;margin-top:-2px}
+.kad-isi p{font-size:14px;line-height:1.55;color:var(--kelabu)}
+.kad-isi .lihat{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--malam);display:inline-flex;align-items:center;gap:6px}
+.kemajuan{margin-top:32px;border-radius:24px;background:var(--malam);color:var(--krim);padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
+.kemajuan h3{font-size:28px}
+.kemajuan span{color:var(--teks-krim);font-size:15px}
+.bar{flex:1;min-width:220px;height:12px;border-radius:999px;background:rgba(244,236,219,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9963A,var(--emas-2));border-radius:999px;transition:width .6s}
+.lencana-row{display:flex;gap:6px;flex-wrap:wrap}
+.lencana-row i{width:14px;height:14px;transform:rotate(45deg);border:1.5px solid var(--emas);display:block}
+.lencana-row i.on{background:var(--emas)}
+
+/* 03 Imbas QR */
+.qr-susun{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:28px;align-items:start}
+@media (max-width:880px){.qr-susun{grid-template-columns:1fr}}
+.qr-utama{background:var(--krim);color:var(--malam);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;position:sticky;top:100px}
+@media (max-width:880px){.qr-utama{position:static}}
+.qr-utama h3{font-size:30px}
+.qr-utama p{color:var(--kelabu);font-size:15px}
+.qr-kotak{background:#fff;padding:14px;border-radius:18px;border:2px solid var(--emas);width:100%;max-width:260px;aspect-ratio:1;display:grid;place-items:center}
+.qr-kotak canvas,.qr-kotak img{display:block;width:100%!important;height:auto!important;image-rendering:pixelated}
+.qr-kotak .gagal{font-size:13px;color:var(--kelabu)}
+.qr-ringkas{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;width:100%;text-align:left}
+.qr-ringkas li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font-size:15px}
+.qr-ringkas li b{width:28px;height:28px;border-radius:50%;background:var(--malam);color:var(--emas);display:grid;place-items:center;font-size:13px}
+.qr-baris{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.qr-baris .btn{min-height:44px;font-size:14px;padding:0 18px}
+.btn-garis-gelap{background:transparent;color:var(--malam);box-shadow:inset 0 0 0 1px var(--malam)}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.qr-kad{background:rgba(20,34,63,.72);border:1px solid rgba(212,175,90,.3);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:border-color .2s,transform .2s}
+.qr-kad:hover{border-color:var(--emas);transform:translateY(-3px)}
+.qr-kad .qr-kotak{max-width:none;padding:8px;border-radius:12px;border-width:1px}
+.qr-kad .kat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--emas);font-weight:700}
+.qr-kad b{font-family:var(--f-papar);font-size:21px;line-height:1.15;font-weight:600}
+:lang(ta) .qr-kad b{font-size:17px;line-height:1.4}
+.qr-kad small{font-size:13px;color:var(--teks-krim);display:flex;gap:6px;align-items:center}
+.qr-tetapan{margin-top:20px;border:1px dashed rgba(212,175,90,.45);border-radius:18px;padding:4px 18px}
+.qr-tetapan summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--emas)}
+.qr-tetapan p{font-size:14px;color:var(--teks-krim)}
+.qr-tetapan form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}
+.qr-tetapan label{width:100%;font-size:14px;font-weight:600}
+.qr-tetapan input{flex:1 1 280px;min-height:46px;border-radius:12px;border:1px solid rgba(212,175,90,.45);background:rgba(13,23,48,.6);color:var(--krim);padding:0 14px;font:inherit;font-size:15px}
+.qr-tetapan .btn{min-height:46px;font-size:14px;padding:0 18px}
+
+/* 04 Kuiz */
+.kuiz-shell{max-width:880px;margin:0 auto;position:relative}
+.kuiz-kad{position:relative;background:linear-gradient(180deg,var(--malam-3),var(--malam-2));border:1px solid rgba(212,175,90,.4);border-radius:32px;padding:36px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.kuiz-kad::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 22px);pointer-events:none}
+.kuiz-kad > *{position:relative}
+@media (max-width:600px){.kuiz-kad{padding:24px 18px;border-radius:24px}}
+.intro{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+@media (max-width:720px){.intro{grid-template-columns:1fr}.medal{display:none}}
+.intro h3{font-size:clamp(32px,4.2vw,46px)}
+.intro p{color:var(--teks-krim);margin-top:12px}
+.peraturan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.peraturan div{border:1px solid rgba(212,175,90,.25);border-radius:16px;padding:14px 16px;background:rgba(13,23,48,.4)}
+.peraturan b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--emas);line-height:1.1}
+.peraturan span{font-size:14px;color:var(--teks-krim)}
+@media (max-width:560px){.peraturan{grid-template-columns:1fr}}
+.tetapan{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.suis{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.suis input{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:999px;background:rgba(244,236,219,.2);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.suis input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--krim);transition:transform .2s}
+.suis input:checked{background:var(--emas)}
+.suis input:checked::after{transform:translateX(20px);background:var(--malam)}
+.medal{width:170px;height:170px}
+.medal svg{width:100%;height:100%}
+.terbaik{font-size:14px;color:var(--teks-krim)}
+.terbaik b{color:var(--emas)}
+
+.q-atas{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.segmen{display:flex;gap:5px;flex:1;min-width:200px}
+.segmen i{flex:1;height:7px;border-radius:999px;background:rgba(244,236,219,.14);display:block;transition:background .3s}
+.segmen i.ok{background:var(--betul)}
+.segmen i.ng{background:var(--salah)}
+.segmen i.kini{background:var(--emas)}
+.q-meta{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;background:rgba(13,23,48,.55);border:1px solid rgba(212,175,90,.3);font-variant-numeric:lining-nums tabular-nums}
+.pill.api{color:#FFB560;border-color:rgba(255,181,96,.5)}
+.pill.api.panas{animation:goyang .5s}
+@keyframes goyang{30%{transform:scale(1.15)}60%{transform:scale(.95)}}
+.q-tengah{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.q-no{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--emas);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+:lang(zh) .q-no,:lang(ta) .q-no{letter-spacing:.04em}
+.q-no .tag{letter-spacing:.08em;color:var(--malam);background:var(--emas);border-radius:999px;padding:3px 10px;font-size:11px}
+.q-teks{font-size:clamp(27px,3.4vw,40px);margin-top:14px;line-height:1.18;min-height:2.3em}
+.dengar-kecil{margin-top:12px;min-height:40px;border-radius:999px;border:1px solid rgba(212,175,90,.45);background:transparent;color:var(--emas);padding:0 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.dengar-kecil:hover{background:rgba(212,175,90,.12)}
+.cincin{width:76px;height:76px;position:relative;flex:none}
+.cincin svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cincin span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px;font-variant-numeric:lining-nums tabular-nums}
+.cincin.bahaya span{color:var(--salah)}
+.jawapan{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.pilih{position:relative;min-height:128px;border-radius:24px;border:2px solid rgba(244,236,219,.18);background:rgba(13,23,48,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.06em;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.pilih .ik{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.pilih kbd{position:absolute;top:12px;right:14px;font-family:var(--f-isi);font-size:12px;font-weight:700;color:var(--redup);border:1px solid rgba(244,236,219,.25);border-radius:6px;padding:1px 7px}
+.pilih.b .ik{background:rgba(70,190,134,.16);color:var(--betul)}
+.pilih.s .ik{background:rgba(236,116,102,.16);color:var(--salah)}
+.pilih.b:hover:not(:disabled){border-color:var(--betul);box-shadow:0 0 0 6px rgba(70,190,134,.12)}
+.pilih.s:hover:not(:disabled){border-color:var(--salah);box-shadow:0 0 0 6px rgba(236,116,102,.12)}
+.pilih:hover:not(:disabled) .ik{transform:scale(1.1)}
+.pilih:active:not(:disabled){transform:scale(.97)}
+.pilih:disabled{cursor:default}
+.pilih.tepat{border-color:var(--betul);background:rgba(70,190,134,.18)}
+.pilih.silap{border-color:var(--salah);background:rgba(236,116,102,.16);animation:gegar .4s}
+.pilih.malap{opacity:.4}
+@keyframes gegar{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (max-width:480px){.jawapan{gap:10px}.pilih{min-height:110px;font-size:18px}.pilih kbd{display:none}.q-tengah{grid-template-columns:1fr}.cincin{position:absolute;top:-4px;right:0;width:60px;height:60px}.cincin span{font-size:18px}.q-no{padding-right:66px}}
+.maklum{margin-top:22px;border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;animation:naik .35s ease-out}
+.maklum.ok{background:rgba(70,190,134,.12);border:1px solid rgba(70,190,134,.45)}
+.maklum.ng{background:rgba(236,116,102,.1);border:1px solid rgba(236,116,102,.45)}
+.maklum .ik{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.maklum.ok .ik{background:var(--betul);color:var(--malam)}
+.maklum.ng .ik{background:var(--salah);color:var(--malam)}
+.maklum h4{font-family:var(--f-isi);font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.maklum h4 .mata{font-size:14px;color:var(--emas);font-weight:800}
+.maklum p{color:var(--teks-krim);font-size:16px;margin-top:4px}
+.q-bawah{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px}
+@keyframes naik{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flip{animation:masuk .4s ease-out}
+@keyframes masuk{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.keputusan{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bintang{display:flex;gap:10px;justify-content:center;margin-bottom:6px}
+.bintang svg{width:48px;height:48px}
+.bintang svg.on{animation:pop .5s backwards}
+.bintang svg.on:nth-child(2){animation-delay:.15s}.bintang svg.on:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.2)}to{transform:none}}
+.keputusan .gelaran{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--emas);font-weight:800}
+.keputusan h3{font-size:clamp(34px,4.6vw,54px)}
+.keputusan .skor-besar{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(64px,9vw,104px);color:var(--emas);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.ringkasan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px;margin:14px 0 4px}
+.ringkasan div{border:1px solid rgba(212,175,90,.25);border-radius:16px;padding:12px;background:rgba(13,23,48,.4)}
+.ringkasan b{display:block;font-size:24px;font-variant-numeric:lining-nums tabular-nums}
+.ringkasan span{font-size:13px;color:var(--teks-krim)}
+.semakan{width:100%;text-align:left;margin-top:18px;border-top:1px solid rgba(212,175,90,.25);padding-top:18px}
+.semakan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--emas)}
+.semakan ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.semakan li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:rgba(13,23,48,.45);font-size:15px}
+.semakan li small{display:block;color:var(--teks-krim);margin-top:2px}
+.tanda{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--malam);flex:none}
+.tanda.ok{background:var(--betul)}.tanda.ng{background:var(--salah)}
+#konfeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* 05 Tentang & CTA */
+.tentang{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.tentang > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.tentang h2{font-size:clamp(36px,4.4vw,54px)}
+.tentang p{color:var(--teks-krim);font-size:17px;line-height:1.7}
+.guna{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guna div{padding:24px;border-radius:20px;background:var(--krim);color:var(--malam);display:flex;flex-direction:column;gap:8px}
+.guna b{font-family:var(--f-papar);font-size:24px;font-weight:600}
+.guna span{font-size:14px;line-height:1.55;color:var(--kelabu)}
+@media (max-width:440px){.guna{grid-template-columns:1fr}}
+.cta-blok{border-radius:32px;padding:56px 48px;background:var(--krim);color:var(--malam);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;background-image:repeating-linear-gradient(45deg,rgba(168,130,46,.09) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(168,130,46,.09) 0 1px,transparent 1px 22px)}
+.cta-blok > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cta-blok h2{font-size:clamp(32px,4vw,50px)}
+.cta-blok p{color:var(--kelabu)}
+@media (max-width:600px){.cta-blok{padding:36px 24px}}
+footer{border-top:1px solid rgba(212,175,90,.25)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--redup)}
+footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var(--krim)}
+
+/* Modal pemapar 3D / AR */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,10,24,.8);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.buka{display:flex}
+.panel{background:var(--malam-2);width:min(1120px,100%);height:min(720px,100%);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;border:1px solid rgba(212,175,90,.4);animation:masuk .3s ease-out}
+.pentas{position:relative;background:radial-gradient(circle at 50% 55%,#24427D 0%,#172A4F 60%,#101D3A 100%);overflow:hidden;touch-action:none}
+.ar-btn{position:absolute;right:14px;top:14px;z-index:2;background:var(--emas);color:var(--malam);border:0;border-radius:999px;min-height:48px;padding:0 18px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.muat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--krim);font-size:14px;background:rgba(13,23,48,.8);border:1px solid rgba(212,175,90,.4);padding:8px 14px;border-radius:999px;pointer-events:none}
+.qr-ar{display:none;grid-template-columns:96px 1fr;gap:14px;align-items:center;border:1px dashed rgba(212,175,90,.5);border-radius:16px;padding:12px}
+.qr-ar.ada{display:grid}
+.qr-ar .qr-kotak{padding:6px;border-radius:10px;border-width:1px}
+.qr-ar span{font-size:14px;color:var(--teks-krim)}
+.qr-ar b{display:block;color:var(--emas);font-size:15px}
+.petunjuk{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:rgba(13,23,48,.8);border:1px solid rgba(212,175,90,.35);color:var(--krim);font-size:14px;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.label-ar{position:absolute;top:16px;left:16px;background:var(--salah);color:var(--malam);font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;display:none}
+.pentas.ar .label-ar{display:block}
+.kawalan{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ctl{background:rgba(13,23,48,.88);color:var(--krim);border:1px solid rgba(212,175,90,.4);border-radius:12px;padding:0 14px;min-height:44px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.ctl:hover{border-color:var(--emas)}
+.ctl.utama{background:var(--emas);color:var(--malam);border-color:var(--emas)}
+.ctl[aria-pressed="true"]{background:var(--krim);color:var(--malam)}
+.info{padding:26px 28px;overflow-y:auto;position:relative;display:flex;flex-direction:column;gap:12px}
+.info-atas{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.info-atas .bahasa button{min-height:36px;min-width:40px;font-size:12px;padding:0 9px}
+.tutup{width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,90,.4);background:transparent;color:var(--krim);display:grid;place-items:center;flex:none}
+.info .kat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--emas);font-weight:700;margin-top:4px}
+.info h2{font-size:clamp(32px,3.6vw,44px)}
+.info .asal{font-size:14px;color:var(--redup);margin-top:-6px}
+.info .desc{color:var(--teks-krim)}
+.info h4{font-family:var(--f-isi);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--emas);margin-top:6px}
+:lang(zh) .info h4,:lang(ta) .info h4{letter-spacing:.04em}
+.info ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.info li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:15px;color:var(--krim)}
+.info li::before{content:"";width:8px;height:8px;margin-top:9px;transform:rotate(45deg);background:var(--emas)}
+.tahu{background:var(--krim);color:var(--malam);border-radius:18px;padding:16px 18px;font-size:15px}
+.tahu b{display:block;font-family:var(--f-papar);font-size:22px;font-weight:600;margin-bottom:2px}
+.kamera-ar{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:linear-gradient(180deg,#E9CF8A,#D4AF5A);color:#1a1405;text-decoration:none;box-shadow:0 8px 22px rgba(212,175,90,.28)}
+.kamera-ar b{display:block;font-size:16px;font-weight:800}.kamera-ar small{display:block;font-size:13px;opacity:.8;line-height:1.35}
+.kamera-ar svg{flex:none}
+.yt{flex:none;width:100%;position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid rgba(212,175,90,.3)}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .yt-main{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.yt .yt-main span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,90,.95);color:#1a1405;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.yt-kaki{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--redup);margin-top:-4px}
+.yt-kaki a{color:var(--emas-2);font-weight:800;text-decoration:none;white-space:nowrap}
+.penanda-blok{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:18px;padding:16px;border-radius:18px;border:1px dashed rgba(212,175,90,.55);background:rgba(255,255,255,.03)}
+.penanda-blok img{width:120px;height:120px;border-radius:10px;background:#fff;padding:6px;display:block}
+.penanda-blok b{display:block;font-size:17px;color:var(--emas-2)}
+.penanda-blok p{margin:4px 0 10px;font-size:14px;color:var(--teks-krim)}
+.info-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.info-btn .btn{min-height:46px;font-size:14px;padding:0 18px}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--krim);color:var(--malam);font-weight:600;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90%;width:max-content;text-align:center;display:none;z-index:2}
+.toast.ada{display:block;animation:naik .3s}
+.toast-global{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:var(--krim);color:var(--malam);font-weight:600;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;display:none}
+.toast-global.ada{display:block;animation:naik .3s}
+@media (max-width:860px){
+  .modal{padding:0}
+  .panel{border-radius:0;border:0;height:100%;grid-template-columns:1fr;grid-template-rows:50% 50%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .info{padding:18px}
+  .kawalan .ctl{padding:0 10px;font-size:13px}
+}
+/* Dialog QR besar */
+.qr-dialog .panel-qr{background:var(--krim);color:var(--malam);border-radius:28px;width:min(440px,100%);padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;position:relative;animation:masuk .3s ease-out}
+.qr-dialog .qr-kotak{max-width:340px}
+.qr-dialog h3{font-size:30px;padding:0 40px}
+.qr-dialog .tutup{position:absolute;top:14px;right:14px;border-color:rgba(13,23,48,.3);color:var(--malam)}
+.qr-dialog p{font-size:14px;color:var(--kelabu);word-break:break-all}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 8l4 2v4l-4 2-4-2v-4z"/></g></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></g></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3-.5-5.5.5-8z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#utama" aria-label="Warisan AR di Perlis">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="#D4AF5A" stroke-width="1.5"/><path d="M20 10 L30 20 L20 30 L10 20 Z" fill="none" stroke="#D4AF5A" stroke-width="1.5"/><circle cx="20" cy="20" r="3" fill="#D4AF5A"/></svg>
+      <span><b>Warisan AR</b><small data-i18n="logo_sub">Negeri Perlis</small></span>
+    </a>
+    <nav id="navUtama" data-i18n-aria="nav_label" aria-label="Navigasi utama">
+      <a href="#cara"><small>01</small><span data-i18n="nav_cara">Cara Guna</span></a>
+      <a href="#koleksi"><small>02</small><span data-i18n="nav_koleksi">Koleksi</span></a>
+      <a href="#imbas"><small>03</small><span data-i18n="nav_qr">Imbas QR</span></a>
+      <a href="#kuiz"><small>04</small><span data-i18n="nav_kuiz">Kuiz</span></a>
+      <a href="#tentang"><small>05</small><span data-i18n="nav_tentang">Tentang</span></a>
+    </nav>
+    <div class="alat">
+      <a class="lencana-pill" href="#koleksi"><svg width="14" height="14" aria-hidden="true"><use href="#i-diamond"/></svg><span id="pilLencana">0/11</span></a>
+      <div class="bahasa" role="group" data-bahasa></div>
+      <button class="btn-menu" type="button" id="btnMenu" aria-expanded="false" aria-controls="navUtama" data-i18n-aria="menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="utama">
+  <div class="wrap">
+    <div class="hero-teks">
+      <span class="chip-hero" data-i18n="hero_chip">Realiti Terimbuh · Warisan Budaya</span>
+      <h1 data-i18n-html="hero_h1">Warisan AR<br><em>di Perlis</em></h1>
+      <p class="lead" data-i18n="hero_lead"></p>
+      <div class="cta">
+        <a class="btn btn-emas" href="#koleksi"><span data-i18n="btn_teroka">Teroka Koleksi</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-garis" href="#imbas"><svg width="18" height="18" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="btn_imbas">Imbas Kod QR</span></a>
+      </div>
+      <div class="stat">
+        <div><b>11</b><span data-i18n="stat1">Warisan dalam 3D</span></div>
+        <div><b>4</b><span data-i18n="stat2">Kategori budaya</span></div>
+        <div><b>4</b><span data-i18n="stat3">Bahasa pencerita</span></div>
+      </div>
+    </div>
+    <div class="telefon-wrap">
+      <div class="telefon">
+        <div class="skrin" id="skrinHero">
+          <model-viewer id="mvHero" class="mv" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="18deg" autoplay shadow-intensity="1" exposure="1.05" tone-mapping="neutral" interaction-prompt="none" loading="eager" data-i18n-aria="kanvas_hero"></model-viewer>
+          <video id="vidHero" class="mv vid" playsinline muted loop autoplay preload="metadata" hidden data-i18n-aria="kanvas_hero"></video>
+          <span class="sudut s1"></span><span class="sudut s2"></span><span class="sudut s3"></span><span class="sudut s4"></span>
+          <div class="skrin-atas"><span><i></i><span data-i18n="pratonton">Pratonton AR</span></span></div>
+          <div class="skrin-kad">
+            <span class="kat" id="heroKat"></span>
+            <h3 id="heroNama"></h3>
+            <span class="asal" id="heroAsal"></span>
+            <div class="skrin-baris">
+              <button class="bulat" type="button" id="heroPrev" data-i18n-aria="prev"><svg width="20" height="20" aria-hidden="true"><use href="#i-left"/></svg></button>
+              <button class="btn btn-emas" type="button" id="heroBuka"><svg width="16" height="16" aria-hidden="true"><use href="#i-ar"/></svg><span data-i18n="buka_ar">Buka dalam AR</span></button>
+              <button class="bulat" type="button" id="heroNext" data-i18n-aria="next"><svg width="20" height="20" aria-hidden="true"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rebung" aria-hidden="true"><svg><defs><pattern id="pr1" width="36" height="28" patternUnits="userSpaceOnUse"><path d="M0 28 L18 2 L36 28" fill="none" stroke="#D4AF5A" stroke-width="1.2"/><path d="M9 28 L18 15 L27 28" fill="none" stroke="#D4AF5A" stroke-width="1.2"/></pattern></defs><rect width="100%" height="28" fill="url(#pr1)"/></svg></div>
+
+<!-- 01 CARA GUNA -->
+<section class="blok" id="cara">
+  <div class="wrap">
+    <div class="kepala tengah">
+      <span class="eyebrow"><b>01</b><span data-i18n="nav_cara">Cara Guna</span></span>
+      <h2 data-i18n="cara_h2">Tiga langkah mudah</h2>
+      <p data-i18n="cara_p"></p>
+    </div>
+    <div class="langkah">
+      <article>
+        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="no">01</span></div>
+        <h3 data-i18n="l1_t"></h3><p data-i18n="l1_p"></p>
+      </article>
+      <article>
+        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-ar"/></svg></span><span class="no">02</span></div>
+        <h3 data-i18n="l2_t"></h3><p data-i18n="l2_p"></p>
+      </article>
+      <article>
+        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-sound"/></svg></span><span class="no">03</span></div>
+        <h3 data-i18n="l3_t"></h3><p data-i18n="l3_p"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 KOLEKSI -->
+<section class="koleksi" id="koleksi">
+  <div class="wrap blok">
+    <div class="kol-atas">
+      <div class="kepala">
+        <span class="eyebrow"><b>02</b><span data-i18n="kol_eyebrow">Koleksi Warisan</span></span>
+        <h2 data-i18n="kol_h2"></h2>
+        <p data-i18n="kol_p"></p>
+      </div>
+      <div class="penapis" role="group" id="penapis" data-i18n-aria="tapis"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="kemajuan">
+      <div>
+        <h3 data-i18n="prog_h">Koleksi lencana anda</h3>
+        <span id="teksKemajuan"></span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="barKemajuan" data-i18n-aria="prog_h"><i id="isiBar"></i></div>
+      <div class="lencana-row" id="barisLencana" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 IMBAS QR -->
+<section class="blok" id="imbas">
+  <div class="wrap">
+    <div class="kepala">
+      <span class="eyebrow"><b>03</b><span data-i18n="qr_eyebrow">Imbas Kod QR</span></span>
+      <h2 data-i18n="qr_h2"></h2>
+      <p data-i18n="qr_p"></p>
+    </div>
+    <div class="qr-susun">
+      <div class="qr-utama">
+        <span class="eyebrow" style="color:var(--perang)" data-i18n="qr_main_t">Kod QR utama</span>
+        <div class="qr-kotak" id="qrUtama"></div>
+        <h3>Warisan AR di Perlis</h3>
+        <p data-i18n="qr_main_p"></p>
+        <ol class="qr-ringkas">
+          <li><b>1</b><span data-i18n="qr_s1"></span></li>
+          <li><b>2</b><span data-i18n="qr_s2"></span></li>
+          <li><b>3</b><span data-i18n="qr_s3"></span></li>
+        </ol>
+        <div class="qr-baris">
+          <button class="btn btn-malam" type="button" data-qr-besar="utama"><svg width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg><span data-i18n="qr_besar">Paparkan saiz besar</span></button>
+          <button class="btn btn-garis-gelap" type="button" id="btnSalin"><span data-i18n="qr_salin">Salin pautan</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="qr-grid" id="qrGrid"></div>
+        <div class="penanda-blok">
+          <img src="marker-hiro.jpg" alt="Penanda Hiro" loading="lazy">
+          <div><b data-i18n="qr_ar_t">Penanda AR (Hiro)</b><p data-i18n="qr_ar_p"></p>
+            <a class="btn btn-emas" href="marker-hiro.jpg" download="penanda-hiro-warisan-ar.jpg" data-i18n="qr_ar_muat">Muat turun penanda</a></div>
+        </div>
+        <details class="qr-tetapan">
+          <summary data-i18n="qr_tetapan">Tetapan pautan QR (untuk pasukan)</summary>
+          <p data-i18n="qr_tetapan_p"></p>
+          <form id="borangPautan">
+            <label for="pautanAsas" data-i18n="qr_label">Pautan laman</label>
+            <input id="pautanAsas" type="url" inputmode="url" autocomplete="url" required>
+            <button class="btn btn-emas" type="submit" data-i18n="qr_simpan">Simpan pautan</button>
+            <button class="btn btn-garis" type="button" id="btnPautanAsal" data-i18n="qr_reset">Guna pautan asal</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 KUIZ -->
+<section class="blok" id="kuiz" style="padding-top:0">
+  <div class="wrap">
+    <div class="kepala tengah">
+      <span class="eyebrow"><b>04</b><span data-i18n="kuiz_eyebrow">Kuiz Interaktif</span></span>
+      <h2 data-i18n="kuiz_h2">Betul atau Salah?</h2>
+      <p data-i18n="kuiz_p"></p>
+    </div>
+    <div class="kuiz-shell">
+      <div class="kuiz-kad" id="kuizKad">
+        <canvas id="konfeti" aria-hidden="true"></canvas>
+        <div id="kuizApp"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rebung" aria-hidden="true"><svg><defs><pattern id="pr2" width="36" height="28" patternUnits="userSpaceOnUse"><path d="M0 0 L18 26 L36 0" fill="none" stroke="#D4AF5A" stroke-width="1.2"/><path d="M9 0 L18 13 L27 0" fill="none" stroke="#D4AF5A" stroke-width="1.2"/></pattern></defs><rect width="100%" height="28" fill="url(#pr2)"/></svg></div>
+
+<!-- 05 TENTANG -->
+<section class="blok" id="tentang">
+  <div class="wrap">
+    <div class="tentang">
+      <div>
+        <span class="eyebrow"><b>05</b><span data-i18n="tentang_eyebrow">Tentang Projek</span></span>
+        <h2 data-i18n="tentang_h2"></h2>
+        <p data-i18n="tentang_p"></p>
+        <p>[Nama pasukan] · Universiti Malaysia Perlis (UniMAP)</p>
+      </div>
+      <div class="guna">
+        <div><b data-i18n="g1">Sekolah</b><span data-i18n="g1p"></span></div>
+        <div><b data-i18n="g2">Muzium</b><span data-i18n="g2p"></span></div>
+        <div><b data-i18n="g3">Pelancongan</b><span data-i18n="g3p"></span></div>
+        <div><b data-i18n="g4">Cenderamata</b><span data-i18n="g4p"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hubungi" style="padding-bottom:96px">
+  <div class="wrap">
+    <div class="cta-blok">
+      <div>
+        <h2 data-i18n="cta_h"></h2>
+        <p data-i18n="cta_p"></p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-malam" href="#koleksi" data-i18n="cta_1">Mulakan AR Sekarang</a>
+        <a class="btn btn-garis-gelap" href="#hubungi" data-i18n="cta_2">Tempah Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Warisan AR di Perlis</b> · <span data-i18n="footer_tag">Memelihara warisan, merentas zaman</span></span>
+    <span>© 2026 [Nama pasukan]</span>
+  </div>
+</footer>
+<div class="toast-global" id="toastGlobal" role="status"></div>
+
+<!-- Pemapar 3D / AR -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mNama">
+  <div class="panel">
+    <div class="pentas" id="pentas">
+      <model-viewer id="mv" class="mv" camera-controls auto-rotate rotation-per-second="14deg" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" tone-mapping="neutral" interaction-prompt="none" data-i18n-aria="kanvas_modal">
+        <button slot="ar-button" class="ar-btn" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-ar"/></svg><span data-i18n="ar_btn">Lihat dalam AR</span></button>
+        <div slot="progress-bar" class="muat" id="muat"><span data-i18n="muat">Memuatkan model 3D…</span> <b id="muatPeratus">0%</b></div>
+      </model-viewer>
+      <video id="vid" class="mv vid" playsinline muted loop autoplay preload="metadata" hidden data-i18n-aria="kanvas_modal"></video>
+      <span class="petunjuk" id="petunjuk" data-i18n="petunjuk">Seret untuk memutar model</span>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="kawalan">
+        <button class="ctl utama" id="btnMuzik" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg><span id="labelMuzik" data-i18n="muzik_main">Main Muzik Tarian</span></button>
+        <button class="ctl" id="btnAnim" type="button" aria-pressed="true"><span id="labelAnim" data-i18n="anim_jeda">Jeda animasi</span></button>
+        <button class="ctl hanya-3d" id="btnPutar" type="button" aria-pressed="true" data-i18n="putar">Putar automatik</button>
+        <button class="ctl hanya-3d" id="btnZumMasuk" type="button" data-i18n-aria="zum_masuk" style="min-width:44px;font-size:20px">+</button>
+        <button class="ctl hanya-3d" id="btnZumKeluar" type="button" data-i18n-aria="zum_keluar" style="min-width:44px;font-size:20px">−</button>
+        <button class="ctl hanya-3d" id="btnSetSemula" type="button" data-i18n="set_semula">Set semula</button>
+      </div>
+    </div>
+    <div class="info">
+      <div class="info-atas">
+        <div class="bahasa" role="group" data-bahasa></div>
+        <button class="tutup" id="btnTutup" type="button" data-i18n-aria="tutup"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <span class="kat" id="mKat"></span>
+      <h2 id="mNama"></h2>
+      <span class="asal" id="mAsal"></span>
+      <p class="desc" id="mDesc"></p>
+      <h4 data-i18n="fakta">Fakta penting</h4>
+      <ul id="mFakta"></ul>
+      <div class="tahu"><b data-i18n="tahu">Tahukah anda?</b><span id="mTahu"></span></div>
+      <a class="kamera-ar" id="mKamera" href="ar.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7l5 3v4l-5 3-5-3v-4z"/></svg><span><b data-i18n="buka_kamera">Buka Kamera AR</b><small data-i18n="buka_kamera_p"></small></span></a>
+      <h4 data-i18n="video_h">Video berkaitan</h4>
+      <div class="yt" id="mVideo"></div>
+      <div class="yt-kaki"><span id="mSumberV"></span><a id="mYT" target="_blank" rel="noopener"><span data-i18n="tonton_yt">Tonton di YouTube</span> ↗</a></div>
+      <div class="qr-ar" id="qrAr"><div class="qr-kotak" id="qrArKotak"></div><span><b data-i18n="ar_imbas_t">Lihat dalam AR pada telefon</b><span data-i18n="ar_imbas">Imbas kod ini dengan kamera telefon Android (ARCore) atau iPhone untuk meletakkan model di ruang anda.</span></span></div>
+      <div class="info-btn">
+        <button class="btn btn-garis" type="button" id="btnDengar"><svg width="18" height="18" aria-hidden="true"><use href="#i-sound" id="ikonDengar"/></svg><span id="labelDengar" data-i18n="dengar_p">Dengar Penerangan</span></button>
+        <button class="btn btn-emas" type="button" id="btnSeterusnya"><span data-i18n="seterusnya_w">Warisan Seterusnya</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog QR besar -->
+<div class="modal qr-dialog" id="qrDialog" role="dialog" aria-modal="true" aria-labelledby="qrdTajuk">
+  <div class="panel-qr">
+    <button class="tutup" type="button" id="qrdTutup" data-i18n-aria="tutup"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="eyebrow" style="color:var(--perang)" id="qrdKat"></span>
+    <h3 id="qrdTajuk"></h3>
+    <div class="qr-kotak" id="qrdKotak"></div>
+    <p id="qrdPautan"></p>
+  </div>
+</div>
+
+<audio id="muzik" src="audio/muzik_canggung.mp3" preload="none" loop></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="data-warisan.js"></script>
+<script>
+/* =====================================================================
+   1. TEKS ANTARA MUKA — Bahasa Melayu (rasmi Malaysia), English, 中文, தமிழ்
+   ===================================================================== */
+const BAHASA = [
+  {id:"ms", label:"BM", html:"ms", suara:"ms-MY", nama:"Bahasa Melayu"},
+  {id:"en", label:"EN", html:"en", suara:"en-GB", nama:"English"},
+  {id:"zh", label:"中文", html:"zh-Hans", suara:"zh-CN", nama:"中文"},
+  {id:"ta", label:"தமிழ்", html:"ta", suara:"ta-IN", nama:"தமிழ்"}
+];
+const T = {
+ms:{
+  logo_sub:"Negeri Perlis", nav_label:"Navigasi utama", menu:"Buka menu", bahasa:"Pilih bahasa",
+  nav_cara:"Cara Guna", nav_koleksi:"Koleksi", nav_qr:"Imbas QR", nav_kuiz:"Kuiz", nav_tentang:"Tentang",
+  lencana:"{n}/{t} lencana",
+  hero_chip:"Realiti Terimbuh · Warisan Budaya",
+  hero_h1:"Warisan AR<br><em>di Perlis</em>",
+  hero_lead:"Terokai istana, gua, seni persembahan, muzik, busana dan hasil bumi Negeri Perlis dalam bentuk model 3D dan realiti terimbuh (AR) terus melalui pelayar telefon pintar anda. Dengar penerangan dalam empat bahasa, kumpulkan lencana dan uji pengetahuan anda.",
+  btn_teroka:"Teroka Koleksi", btn_imbas:"Imbas Kod QR",
+  stat1:"Warisan dalam 3D", stat2:"Kategori budaya", stat3:"Bahasa pencerita",
+  kanvas_hero:"Model 3D warisan Perlis yang berputar. Seret untuk memutar.",
+  pratonton:"Pratonton AR", buka_ar:"Buka dalam AR", prev:"Warisan sebelumnya", next:"Warisan seterusnya",
+  cara_h2:"Tiga langkah mudah",
+  cara_p:"Tiada aplikasi perlu dimuat turun. Anda hanya memerlukan telefon pintar yang mempunyai kamera dan sambungan Internet.",
+  l1_t:"Imbas kod QR", l1_p:"Imbas kod QR pada poster, kad atau pameran, atau pilih warisan daripada koleksi di bawah.",
+  l2_t:"Lihat dalam 3D dan AR", l2_p:"Seret untuk memutar model. Pada telefon, tekan “Lihat dalam AR” untuk meletakkan model pada lantai atau meja di hadapan anda.",
+  l3_t:"Dengar, kumpul dan uji", l3_p:"Dengar penerangan dalam empat bahasa, kumpulkan lencana bagi setiap warisan dan uji pengetahuan anda melalui kuiz.",
+  kol_eyebrow:"Koleksi Warisan", kol_h2:"Sebelas khazanah warisan Perlis",
+  kol_p:"Pilih warisan untuk membuka model 3D, membaca fakta dan mendengar penerangannya.",
+  tapis:"Tapis mengikut kategori", semua:"Semua",
+  k_tempat:"Tempat Bersejarah", k_seni:"Seni Persembahan", k_muzik:"Muzik Tradisional", k_busana:"Busana & Hasil Bumi", k_am:"Pengetahuan Am",
+  lihat_ar:"Lihat dalam AR", lencana_label:"Lencana", buka_label:"Buka {x} dalam 3D",
+  prog_h:"Koleksi lencana anda", prog0:"Buka warisan pertama untuk bermula.",
+  progN:"{n} daripada {t} warisan telah diterokai.", progAll:"Tahniah! Anda telah meneroka semua warisan Perlis.",
+  toast_lencana:"Lencana “{x}” diperoleh",
+  qr_eyebrow:"Imbas Kod QR", qr_h2:"Imbas dan buka AR pada telefon",
+  qr_p:"Halakan kamera telefon ke kod QR. Kod utama membuka laman ini, manakala setiap kod warisan membuka kamera AR bagi warisan tersebut secara terus.",
+  qr_main_t:"Kod QR utama", qr_main_p:"Imbas untuk membuka laman Warisan AR di Perlis.",
+  qr_s1:"Buka aplikasi kamera pada telefon.", qr_s2:"Halakan kamera ke kod QR.", qr_s3:"Ketik pautan yang muncul pada skrin.",
+  qr_item:"Imbas untuk membuka kamera AR", qr_ar_t:"Penanda AR (Hiro)", qr_ar_p:"Selepas mengimbas kod QR, halakan kamera ke penanda ini di belakang kad untuk memaparkan model 3D di atas kad.", qr_ar_muat:"Muat turun penanda", buka_kamera:"Buka Kamera AR", buka_kamera_p:"Paparkan model ini di atas kad menggunakan penanda Hiro.", video_h:"Video berkaitan", tonton_yt:"Tonton di YouTube", main_video:"Mainkan video", sumber_v:"Sumber: {s}", qr_besar:"Paparkan saiz besar", qr_salin:"Salin pautan", qr_disalin:"Pautan telah disalin.", qr_salin_x:"Pautan tidak dapat disalin. Sila salin secara manual.",
+  qr_tetapan:"Tetapan pautan QR (untuk pasukan)",
+  qr_tetapan_p:"Semua kod QR dijana daripada pautan ini. Tukarkan kepada alamat laman anda sendiri apabila laman ini dihoskan, contohnya di Netlify atau GitHub Pages.",
+  qr_label:"Pautan laman", qr_simpan:"Simpan pautan", qr_reset:"Guna pautan asal", qr_disimpan:"Pautan disimpan. Kod QR telah dikemas kini.",
+  qr_gagal:"Kod QR tidak dapat dijana. Semak sambungan Internet anda.", qr_buka_besar:"Paparkan kod QR {x} dalam saiz besar",
+  kuiz_eyebrow:"Kuiz Interaktif", kuiz_h2:"Betul atau Salah?",
+  kuiz_p:"Sepuluh kenyataan tentang warisan Perlis. Jawab dengan pantas untuk mendapat mata bonus dan kekalkan rentetan jawapan betul anda.",
+  intro_eyebrow:"Cabaran Warisan", intro_h:"Adakah kenyataan ini betul atau salah?",
+  intro_p:"Baca setiap kenyataan, kemudian pilih jawapan anda. Penjelasan ringkas akan dipaparkan selepas setiap soalan.",
+  r1:"soalan rawak bagi setiap pusingan", r2:"bagi setiap soalan; jawab dengan pantas untuk bonus", r3:"bonus bagi setiap rentetan jawapan betul",
+  mula:"Mula Kuiz", mod_masa:"Mod masa", bunyi:"Bunyi", terbaik:"Skor terbaik anda: <b>{x}</b> mata", tiada_skor:"Belum ada skor. Jadilah yang pertama!",
+  soalan:"Soalan {i} / {n}", mata:"mata", rentetan:"rentetan", betul:"BETUL", salah:"SALAH", baki_masa:"Baki masa",
+  dengar:"Dengar soalan", dengar_s:"Dengar penjelasan",
+  masa_tamat:"Masa tamat!", tepat:"Tepat sekali!", hebat:"Hebat! {n} betul berturut-turut", kurang:"Kurang tepat",
+  jawapan:"Jawapan", jfmt:"Jawapan: <b>{x}</b>.", jb:"Betul", js:"Salah", seterusnya:"Soalan Seterusnya", lihat_kep:"Lihat Keputusan",
+  kep_betul:"{b} daripada {n} betul",
+  gl3:"Penjaga Warisan", al3:"Cemerlang! Anda benar-benar mengenali khazanah Perlis.",
+  gl2:"Pengembara Warisan", al2:"Bagus! Sedikit lagi untuk menjadi Penjaga Warisan.",
+  gl1:"Peneroka Muda", al1:"Permulaan yang baik. Terokai koleksi, kemudian cuba lagi.",
+  gl0:"Pelawat Warisan", al0:"Buka warisan dalam koleksi untuk membaca faktanya, kemudian cuba lagi.",
+  rekod:" Ini skor terbaik baharu anda!", ketepatan:"Ketepatan", rentetan_terbaik:"Rentetan terbaik", skor_terbaik:"Skor terbaik",
+  cuba:"Cuba Lagi", teroka:"Teroka Koleksi", semak:"Semak semua jawapan anda", anda_pilih:"anda memilih {x}", masa_tamat_k:"masa tamat",
+  bintang:"{n} daripada 3 bintang",
+  tentang_eyebrow:"Tentang Projek", tentang_h2:"Memperkenalkan warisan Perlis kepada generasi digital",
+  tentang_p:"Warisan AR di Perlis ialah projek realiti terimbuh yang membawa tempat bersejarah, seni persembahan, muzik tradisional, busana dan hasil bumi Negeri Perlis ke skrin telefon pintar supaya warisan dapat dilihat, didengar dan dihayati di mana-mana sahaja.",
+  g1:"Sekolah", g1p:"Bahan bantu mengajar Sejarah dan Pendidikan Seni yang interaktif.",
+  g2:"Muzium", g2p:"Lapisan digital untuk pameran tanpa mengubah ruang fizikal.",
+  g3:"Pelancongan", g3p:"Pengalaman tambahan untuk pelawat ke Negeri Perlis.",
+  g4:"Cenderamata", g4p:"Kad dan poster AR yang boleh dibawa pulang.",
+  cta_h:"Bawa Warisan AR ke organisasi anda", cta_p:"Pakej bermula dari [HARGA]. Tempah demo atau hubungi kami di [EMEL] · [NO. TELEFON].",
+  cta_1:"Mulakan AR Sekarang", cta_2:"Tempah Demo", footer_tag:"Memelihara warisan, merentas zaman",
+  kanvas_modal:"Paparan model 3D", petunjuk:"Seret untuk memutar model", ar_aktif:"AR AKTIF",
+  ar_btn:"Lihat dalam AR", ar_gagal:"AR tidak dapat dibuka di sini. Imbas kod QR dengan telefon Android (ARCore) atau iPhone.", ar_imbas_t:"Lihat dalam AR pada telefon", ar_imbas:"Imbas kod ini dengan kamera telefon Android (ARCore) atau iPhone untuk meletakkan model di ruang anda.",
+  muat:"Memuatkan model 3D…", anim_jeda:"Jeda animasi", anim_main:"Main animasi", muzik_main:"Main Muzik Tarian", muzik_henti:"Hentikan Muzik", muzik_mula:"Muzik dan tarian dimainkan serentak.",
+  mod_ar:"Mod Kamera AR", tutup_kamera:"Tutup Kamera", putar:"Putar automatik", zum_masuk:"Zum masuk", zum_keluar:"Zum keluar", set_semula:"Set semula", tutup:"Tutup",
+  fakta:"Fakta penting", tahu:"Tahukah anda?", dengar_p:"Dengar Penerangan", henti:"Hentikan Suara", seterusnya_w:"Warisan Seterusnya",
+  main_suara:"Memainkan penerangan dalam Bahasa Melayu…",
+  tiada_suara:"Suara Bahasa Melayu tiada pada peranti ini. Pelayar akan menggunakan suara lalai.",
+  suara_x:"Penerangan suara tidak disokong oleh pelayar ini.",
+  kamera_x:"Pelayar ini tidak menyokong kamera. Teruskan dengan paparan 3D.",
+  kamera_ok:"Halakan kamera ke permukaan rata. Seret untuk memutar model.",
+  kamera_tolak:"Kamera tidak dapat dibuka di sini. Benarkan akses kamera dalam tetapan pelayar atau teruskan dengan paparan 3D.",
+  gagal3d:"Model 3D tidak dapat dimuatkan. Semak sambungan Internet anda."
+},
+en:{
+  logo_sub:"State of Perlis", nav_label:"Main navigation", menu:"Open menu", bahasa:"Choose language",
+  nav_cara:"How It Works", nav_koleksi:"Collection", nav_qr:"Scan QR", nav_kuiz:"Quiz", nav_tentang:"About",
+  lencana:"{n}/{t} badges",
+  hero_chip:"Augmented Reality · Cultural Heritage",
+  hero_h1:"Perlis Heritage<br><em>in AR</em>",
+  hero_lead:"Explore the palaces, caves, performing arts, music, attire and produce of Perlis as 3D models and augmented reality (AR), right in your smartphone browser. Listen to narration in four languages, collect badges and test your knowledge.",
+  btn_teroka:"Explore the Collection", btn_imbas:"Scan a QR Code",
+  stat1:"Heritage items in 3D", stat2:"Cultural categories", stat3:"Narration languages",
+  kanvas_hero:"A rotating 3D model of Perlis heritage. Drag to rotate.",
+  pratonton:"AR Preview", buka_ar:"Open in AR", prev:"Previous item", next:"Next item",
+  cara_h2:"Three simple steps",
+  cara_p:"No app to download. All you need is a smartphone with a camera and an Internet connection.",
+  l1_t:"Scan a QR code", l1_p:"Scan the QR code on a poster, card or exhibit, or choose an item from the collection below.",
+  l2_t:"View in 3D and AR", l2_p:"Drag to rotate the model. On a phone, tap “View in AR” to place it on the floor or a table in front of you.",
+  l3_t:"Listen, collect and test", l3_p:"Listen to narration in four languages, collect a badge for every item and test your knowledge with the quiz.",
+  kol_eyebrow:"Heritage Collection", kol_h2:"Eleven treasures of Perlis",
+  kol_p:"Choose an item to open its 3D model, read the facts and listen to its narration.",
+  tapis:"Filter by category", semua:"All",
+  k_tempat:"Historic Places", k_seni:"Performing Arts", k_muzik:"Traditional Music", k_busana:"Attire & Produce", k_am:"General Knowledge",
+  lihat_ar:"View in AR", lencana_label:"Badge", buka_label:"Open {x} in 3D",
+  prog_h:"Your badge collection", prog0:"Open your first item to begin.",
+  progN:"{n} of {t} items explored.", progAll:"Congratulations! You have explored every heritage item of Perlis.",
+  toast_lencana:"Badge earned: “{x}”",
+  qr_eyebrow:"Scan a QR Code", qr_h2:"Scan and open AR on your phone",
+  qr_p:"Point your phone camera at a QR code. The main code opens this site, while each item's code opens the AR camera for that item directly.",
+  qr_main_t:"Main QR code", qr_main_p:"Scan to open the Warisan AR di Perlis site.",
+  qr_s1:"Open the camera app on your phone.", qr_s2:"Point the camera at the QR code.", qr_s3:"Tap the link that appears on screen.",
+  qr_item:"Scan to open the AR camera", qr_ar_t:"AR marker (Hiro)", qr_ar_p:"After scanning the QR code, point the camera at this marker on the back of the card to display the 3D model on the card.", qr_ar_muat:"Download marker", buka_kamera:"Open AR Camera", buka_kamera_p:"Display this model on the card using the Hiro marker.", video_h:"Related video", tonton_yt:"Watch on YouTube", main_video:"Play video", sumber_v:"Source: {s}", qr_besar:"Show large", qr_salin:"Copy link", qr_disalin:"Link copied.", qr_salin_x:"The link could not be copied. Please copy it manually.",
+  qr_tetapan:"QR link settings (for the team)",
+  qr_tetapan_p:"Every QR code is generated from this link. Change it to your own site address once the page is hosted, for example on Netlify or GitHub Pages.",
+  qr_label:"Site link", qr_simpan:"Save link", qr_reset:"Use original link", qr_disimpan:"Link saved. QR codes updated.",
+  qr_gagal:"The QR code could not be generated. Check your Internet connection.", qr_buka_besar:"Show the QR code for {x} in large size",
+  kuiz_eyebrow:"Interactive Quiz", kuiz_h2:"True or False?",
+  kuiz_p:"Ten statements about Perlis heritage. Answer quickly for bonus points and keep your streak of correct answers going.",
+  intro_eyebrow:"Heritage Challenge", intro_h:"Is this statement true or false?",
+  intro_p:"Read each statement, then choose your answer. A short explanation appears after every question.",
+  r1:"random questions each round", r2:"per question; answer quickly for a bonus", r3:"bonus for every streak of correct answers",
+  mula:"Start Quiz", mod_masa:"Timed mode", bunyi:"Sound", terbaik:"Your best score: <b>{x}</b> points", tiada_skor:"No score yet. Be the first!",
+  soalan:"Question {i} / {n}", mata:"points", rentetan:"streak", betul:"TRUE", salah:"FALSE", baki_masa:"Time left",
+  dengar:"Listen to question", dengar_s:"Listen to explanation",
+  masa_tamat:"Time's up!", tepat:"Spot on!", hebat:"Brilliant! {n} correct in a row", kurang:"Not quite",
+  jawapan:"Answer", jfmt:"Answer: <b>{x}</b>.", jb:"True", js:"False", seterusnya:"Next Question", lihat_kep:"See Results",
+  kep_betul:"{b} of {n} correct",
+  gl3:"Heritage Guardian", al3:"Excellent! You truly know the treasures of Perlis.",
+  gl2:"Heritage Traveller", al2:"Great! You are close to becoming a Heritage Guardian.",
+  gl1:"Young Explorer", al1:"A good start. Explore the collection, then try again.",
+  gl0:"Heritage Visitor", al0:"Open the items in the collection to read their facts, then try again.",
+  rekod:" This is your new best score!", ketepatan:"Accuracy", rentetan_terbaik:"Best streak", skor_terbaik:"Best score",
+  cuba:"Try Again", teroka:"Explore the Collection", semak:"Review all your answers", anda_pilih:"you chose {x}", masa_tamat_k:"time ran out",
+  bintang:"{n} of 3 stars",
+  tentang_eyebrow:"About the Project", tentang_h2:"Introducing Perlis heritage to the digital generation",
+  tentang_p:"Warisan AR di Perlis is an augmented reality project that brings the historic places, performing arts, traditional music, attire and produce of Perlis to smartphone screens, so that heritage can be seen, heard and appreciated anywhere.",
+  g1:"Schools", g1p:"Interactive teaching aids for History and Art Education.",
+  g2:"Museums", g2p:"A digital layer for exhibitions without changing the physical space.",
+  g3:"Tourism", g3p:"An added experience for visitors to Perlis.",
+  g4:"Souvenirs", g4p:"AR cards and posters to take home.",
+  cta_h:"Bring Warisan AR to your organisation", cta_p:"Packages start from [PRICE]. Book a demo or contact us at [EMAIL] · [PHONE NO.].",
+  cta_1:"Start AR Now", cta_2:"Book a Demo", footer_tag:"Preserving heritage across generations",
+  kanvas_modal:"3D model view", petunjuk:"Drag to rotate the model", ar_aktif:"AR ON",
+  ar_btn:"View in AR", ar_gagal:"AR cannot open here. Scan the QR code with an Android (ARCore) phone or an iPhone.", ar_imbas_t:"View in AR on your phone", ar_imbas:"Scan this code with an Android (ARCore) phone or an iPhone camera to place the model in your space.",
+  muat:"Loading 3D model…", anim_jeda:"Pause animation", anim_main:"Play animation", muzik_main:"Play Dance Music", muzik_henti:"Stop Music", muzik_mula:"Music and dance now play together.",
+  mod_ar:"AR Camera Mode", tutup_kamera:"Close Camera", putar:"Auto-rotate", zum_masuk:"Zoom in", zum_keluar:"Zoom out", set_semula:"Reset", tutup:"Close",
+  fakta:"Key facts", tahu:"Did you know?", dengar_p:"Listen to Narration", henti:"Stop Narration", seterusnya_w:"Next Item",
+  main_suara:"Playing narration in English…",
+  tiada_suara:"No English voice on this device. The browser will use its default voice.",
+  suara_x:"Voice narration is not supported in this browser.",
+  kamera_x:"This browser does not support the camera. Continue with the 3D view.",
+  kamera_ok:"Point the camera at a flat surface. Drag to rotate the model.",
+  kamera_tolak:"The camera cannot be opened here. Allow camera access in your browser settings or continue with the 3D view.",
+  gagal3d:"The 3D model could not be loaded. Check your Internet connection."
+},
+zh:{
+  logo_sub:"玻璃市", nav_label:"主导航", menu:"打开菜单", bahasa:"选择语言",
+  nav_cara:"使用方法", nav_koleksi:"文化藏品", nav_qr:"扫描二维码", nav_kuiz:"问答", nav_tentang:"关于我们",
+  lencana:"{n}/{t} 枚徽章",
+  hero_chip:"增强现实 · 文化遗产",
+  hero_h1:"玻璃市<br><em>AR 文化遗产</em>",
+  hero_lead:"通过智能手机浏览器，以 3D 模型和增强现实（AR）探索玻璃市的皇宫、岩洞、表演艺术、音乐、服饰与农产品。聆听四种语言的讲解，收集徽章，并测试您的知识。",
+  btn_teroka:"探索藏品", btn_imbas:"扫描二维码",
+  stat1:"项 3D 文化遗产", stat2:"个文化类别", stat3:"种讲解语言",
+  kanvas_hero:"旋转中的玻璃市文化遗产 3D 模型，拖动即可旋转。",
+  pratonton:"AR 预览", buka_ar:"在 AR 中打开", prev:"上一项", next:"下一项",
+  cara_h2:"简单三步",
+  cara_p:"无需下载任何应用程序，只需一部配备相机并连接互联网的智能手机。",
+  l1_t:"扫描二维码", l1_p:"扫描海报、卡片或展品上的二维码，或从下方藏品中选择一项。",
+  l2_t:"以 3D 和 AR 观看", l2_p:"拖动即可旋转模型。在手机上点击“在 AR 中查看”，即可把模型放在您面前的地板或桌面上。",
+  l3_t:"聆听、收集、挑战", l3_p:"聆听四种语言的讲解，每探索一项即可获得一枚徽章，再通过问答测试您的知识。",
+  kol_eyebrow:"文化遗产藏品", kol_h2:"玻璃市十一项文化瑰宝",
+  kol_p:"选择一项文化遗产，即可打开 3D 模型、阅读相关资料并聆听讲解。",
+  tapis:"按类别筛选", semua:"全部",
+  k_tempat:"历史景点", k_seni:"表演艺术", k_muzik:"传统音乐", k_busana:"服饰与农产品", k_am:"常识",
+  lihat_ar:"在 AR 中观看", lencana_label:"徽章", buka_label:"以 3D 打开 {x}",
+  prog_h:"您的徽章收藏", prog0:"打开第一项文化遗产即可开始。",
+  progN:"已探索 {t} 项中的 {n} 项。", progAll:"恭喜！您已探索玻璃市所有文化遗产。",
+  toast_lencana:"获得徽章：“{x}”",
+  qr_eyebrow:"扫描二维码", qr_h2:"扫一扫，在手机上打开 AR",
+  qr_p:"将手机相机对准二维码。主二维码会打开本网站，而每项文化遗产的二维码则直接打开该项的 AR 相机。",
+  qr_main_t:"主二维码", qr_main_p:"扫描即可打开 Warisan AR di Perlis 网站。",
+  qr_s1:"打开手机的相机应用程序。", qr_s2:"将相机对准二维码。", qr_s3:"点击屏幕上出现的链接。",
+  qr_item:"扫描即可打开 AR 相机", qr_ar_t:"AR 标记（Hiro）", qr_ar_p:"扫描二维码后，将相机对准卡片背面的此标记，即可在卡片上显示 3D 模型。", qr_ar_muat:"下载标记", buka_kamera:"打开 AR 相机", buka_kamera_p:"使用 Hiro 标记在卡片上显示此模型。", video_h:"相关视频", tonton_yt:"在 YouTube 观看", main_video:"播放视频", sumber_v:"来源：{s}", qr_besar:"放大显示", qr_salin:"复制链接", qr_disalin:"链接已复制。", qr_salin_x:"无法复制链接，请手动复制。",
+  qr_tetapan:"二维码链接设置（供团队使用）",
+  qr_tetapan_p:"所有二维码都由此链接生成。网站托管后（例如 Netlify 或 GitHub Pages），请改为您自己的网址。",
+  qr_label:"网站链接", qr_simpan:"保存链接", qr_reset:"使用原始链接", qr_disimpan:"链接已保存，二维码已更新。",
+  qr_gagal:"无法生成二维码，请检查您的互联网连接。", qr_buka_besar:"放大显示 {x} 的二维码",
+  kuiz_eyebrow:"互动问答", kuiz_h2:"对还是错？",
+  kuiz_p:"十道关于玻璃市文化遗产的判断题。答得越快，奖励分越多，并尽量保持连续答对。",
+  intro_eyebrow:"文化遗产挑战", intro_h:"这个说法是对还是错？",
+  intro_p:"阅读每个说法，然后选择您的答案。每题作答后都会显示简短解释。",
+  r1:"每轮随机题目", r2:"每题限时；答得越快奖励越多", r3:"每次连续答对的奖励分",
+  mula:"开始问答", mod_masa:"限时模式", bunyi:"音效", terbaik:"您的最高分：<b>{x}</b> 分", tiada_skor:"还没有分数，快来抢头筹！",
+  soalan:"第 {i} / {n} 题", mata:"分", rentetan:"连对", betul:"对", salah:"错", baki_masa:"剩余时间",
+  dengar:"聆听题目", dengar_s:"聆听解释",
+  masa_tamat:"时间到！", tepat:"答对了！", hebat:"太棒了！连续答对 {n} 题", kurang:"答错了",
+  jawapan:"答案", jfmt:"答案：<b>{x}</b>。", jb:"对", js:"错", seterusnya:"下一题", lihat_kep:"查看成绩",
+  kep_betul:"答对 {n} 题中的 {b} 题",
+  gl3:"文化守护者", al3:"太出色了！您对玻璃市的文化瑰宝了如指掌。",
+  gl2:"文化旅人", al2:"很好！离“文化守护者”只差一步。",
+  gl1:"小小探索家", al1:"好的开始！先探索藏品，再来挑战吧。",
+  gl0:"文化访客", al0:"打开藏品中的文化遗产阅读资料，然后再试一次。",
+  rekod:" 这是您的新最高分！", ketepatan:"准确率", rentetan_terbaik:"最长连对", skor_terbaik:"最高分",
+  cuba:"再玩一次", teroka:"探索藏品", semak:"查看所有答案", anda_pilih:"您选了“{x}”", masa_tamat_k:"时间到",
+  bintang:"3 颗星中的 {n} 颗",
+  tentang_eyebrow:"关于项目", tentang_h2:"把玻璃市文化遗产带给数码一代",
+  tentang_p:"Warisan AR di Perlis 是一个增强现实项目，把玻璃市的历史景点、表演艺术、传统音乐、服饰与农产品带到智能手机屏幕上，让人们随时随地都能看见、听见并欣赏文化遗产。",
+  g1:"学校", g1p:"历史与美术教育的互动教具。",
+  g2:"博物馆", g2p:"为展览添加数码层面，无需改动实体空间。",
+  g3:"旅游", g3p:"为到访玻璃市的游客增添体验。",
+  g4:"纪念品", g4p:"可带回家的 AR 卡片与海报。",
+  cta_h:"把 Warisan AR 带到您的机构", cta_p:"配套价格由 [价格] 起。预约演示或联系我们：[电邮] · [电话号码]。",
+  cta_1:"立即体验 AR", cta_2:"预约演示", footer_tag:"守护文化遗产，跨越时代",
+  kanvas_modal:"3D 模型视图", petunjuk:"拖动即可旋转模型", ar_aktif:"AR 已开启",
+  ar_btn:"在 AR 中查看", ar_gagal:"无法在此打开 AR。请用安卓（ARCore）手机或 iPhone 扫描二维码。", ar_imbas_t:"在手机上以 AR 查看", ar_imbas:"用安卓（ARCore）手机或 iPhone 相机扫描此二维码，即可把模型放在您的空间里。",
+  muat:"正在加载 3D 模型…", anim_jeda:"暂停动画", anim_main:"播放动画", muzik_main:"播放舞蹈音乐", muzik_henti:"停止音乐", muzik_mula:"音乐与舞蹈同步播放。",
+  mod_ar:"AR 相机模式", tutup_kamera:"关闭相机", putar:"自动旋转", zum_masuk:"放大", zum_keluar:"缩小", set_semula:"重置", tutup:"关闭",
+  fakta:"重要资料", tahu:"您知道吗？", dengar_p:"聆听讲解", henti:"停止讲解", seterusnya_w:"下一项",
+  main_suara:"正在播放中文讲解…",
+  tiada_suara:"此设备没有中文语音，浏览器将使用默认语音。",
+  suara_x:"此浏览器不支持语音讲解。",
+  kamera_x:"此浏览器不支持相机，请继续使用 3D 视图。",
+  kamera_ok:"将相机对准平坦的表面，拖动即可旋转模型。",
+  kamera_tolak:"无法在此打开相机。请在浏览器设置中允许使用相机，或继续使用 3D 视图。",
+  gagal3d:"无法加载 3D 模型，请检查您的互联网连接。"
+},
+ta:{
+  logo_sub:"பெர்லிஸ் மாநிலம்", nav_label:"முதன்மை வழிசெலுத்தல்", menu:"பட்டியைத் திற", bahasa:"மொழியைத் தேர்ந்தெடுக்கவும்",
+  nav_cara:"பயன்படுத்தும் முறை", nav_koleksi:"தொகுப்பு", nav_qr:"QR வருடல்", nav_kuiz:"வினாடி வினா", nav_tentang:"எங்களைப் பற்றி",
+  lencana:"{n}/{t} பதக்கங்கள்",
+  hero_chip:"மிகை மெய்ம்மை (AR) · பண்பாட்டு மரபு",
+  hero_h1:"பெர்லிஸ்<br><em>AR மரபுச் செல்வங்கள்</em>",
+  hero_lead:"பெர்லிஸ் மாநிலத்தின் அரண்மனை, குகை, நிகழ்த்துக் கலைகள், இசை, உடை, விளைபொருள்கள் ஆகியவற்றை 3D மாதிரிகளாகவும் மிகை மெய்ம்மையாகவும் (AR) உங்கள் திறன்பேசி உலாவியிலேயே கண்டு மகிழுங்கள். நான்கு மொழிகளில் விளக்கத்தைக் கேட்டு, பதக்கங்களைச் சேகரித்து, உங்கள் அறிவைச் சோதியுங்கள்.",
+  btn_teroka:"தொகுப்பைக் காண்க", btn_imbas:"QR குறியீட்டை வருடுக",
+  stat1:"3D மரபுச் செல்வங்கள்", stat2:"பண்பாட்டுப் பிரிவுகள்", stat3:"விளக்க மொழிகள்",
+  kanvas_hero:"சுழலும் பெர்லிஸ் மரபு 3D மாதிரி. சுழற்ற இழுக்கவும்.",
+  pratonton:"AR முன்னோட்டம்", buka_ar:"AR-இல் திற", prev:"முந்தையது", next:"அடுத்தது",
+  cara_h2:"எளிய மூன்று படிகள்",
+  cara_p:"எந்தச் செயலியையும் பதிவிறக்க வேண்டியதில்லை. கேமராவும் இணைய இணைப்பும் உள்ள திறன்பேசி ஒன்றே போதும்.",
+  l1_t:"QR குறியீட்டை வருடுக", l1_p:"சுவரொட்டி, அட்டை அல்லது காட்சிப்பொருளில் உள்ள QR குறியீட்டை வருடுக, அல்லது கீழே உள்ள தொகுப்பிலிருந்து ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+  l2_t:"3D, AR-இல் காண்க", l2_p:"மாதிரியைச் சுழற்ற இழுக்கவும். திறன்பேசியில் ‘AR-இல் காண்க’ என்பதைத் தட்டி, உங்கள் முன் உள்ள தரை அல்லது மேசையில் மாதிரியை வைக்கவும்.",
+  l3_t:"கேளுங்கள், சேகரியுங்கள், சோதியுங்கள்", l3_p:"நான்கு மொழிகளில் விளக்கத்தைக் கேளுங்கள், ஒவ்வொரு மரபுக்கும் ஒரு பதக்கம் பெறுங்கள், வினாடி வினா மூலம் உங்கள் அறிவைச் சோதியுங்கள்.",
+  kol_eyebrow:"மரபுத் தொகுப்பு", kol_h2:"பெர்லிஸின் பதினொரு மரபுச் செல்வங்கள்",
+  kol_p:"3D மாதிரியைத் திறக்கவும், தகவல்களைப் படிக்கவும், விளக்கத்தைக் கேட்கவும் ஒரு மரபைத் தேர்ந்தெடுக்கவும்.",
+  tapis:"பிரிவு வாரியாக வடிகட்டு", semua:"அனைத்தும்",
+  k_tempat:"வரலாற்றுத் தலங்கள்", k_seni:"நிகழ்த்துக் கலைகள்", k_muzik:"பாரம்பரிய இசை", k_busana:"உடையும் விளைபொருளும்", k_am:"பொது அறிவு",
+  lihat_ar:"AR-இல் காண்க", lencana_label:"பதக்கம்", buka_label:"{x} 3D-இல் திற",
+  prog_h:"உங்கள் பதக்கத் தொகுப்பு", prog0:"தொடங்க முதல் மரபைத் திறக்கவும்.",
+  progN:"{t} மரபுகளில் {n} ஆராயப்பட்டுள்ளன.", progAll:"வாழ்த்துகள்! பெர்லிஸின் அனைத்து மரபுகளையும் ஆராய்ந்துவிட்டீர்கள்.",
+  toast_lencana:"பதக்கம் பெற்றீர்கள்: “{x}”",
+  qr_eyebrow:"QR குறியீட்டை வருடுக", qr_h2:"வருடி, திறன்பேசியில் AR-ஐத் திறக்கவும்",
+  qr_p:"திறன்பேசி கேமராவை QR குறியீட்டை நோக்கிக் காட்டவும். முதன்மைக் குறியீடு இந்தத் தளத்தைத் திறக்கும்; ஒவ்வொரு மரபின் குறியீடும் அதற்கான AR கேமராவை நேரடியாகத் திறக்கும்.",
+  qr_main_t:"முதன்மை QR குறியீடு", qr_main_p:"Warisan AR di Perlis தளத்தைத் திறக்க வருடவும்.",
+  qr_s1:"திறன்பேசியின் கேமரா செயலியைத் திறக்கவும்.", qr_s2:"கேமராவை QR குறியீட்டை நோக்கிக் காட்டவும்.", qr_s3:"திரையில் தோன்றும் இணைப்பைத் தட்டவும்.",
+  qr_item:"AR கேமராவைத் திறக்க வருடவும்", qr_ar_t:"AR குறி (Hiro)", qr_ar_p:"QR குறியீட்டை வருடிய பின், அட்டையின் பின்புறமுள்ள இந்தக் குறியை நோக்கிக் கேமராவைக் காட்டினால் அட்டையின் மேல் 3D மாதிரி தோன்றும்.", qr_ar_muat:"குறியைப் பதிவிறக்கு", buka_kamera:"AR கேமராவைத் திற", buka_kamera_p:"Hiro குறியைப் பயன்படுத்தி இந்த மாதிரியை அட்டையின் மேல் காட்டவும்.", video_h:"தொடர்புடைய காணொளி", tonton_yt:"YouTube-இல் பார்க்க", main_video:"காணொளியை இயக்கு", sumber_v:"மூலம்: {s}", qr_besar:"பெரிதாகக் காட்டு", qr_salin:"இணைப்பை நகலெடு", qr_disalin:"இணைப்பு நகலெடுக்கப்பட்டது.", qr_salin_x:"இணைப்பை நகலெடுக்க முடியவில்லை. கைமுறையாக நகலெடுக்கவும்.",
+  qr_tetapan:"QR இணைப்பு அமைப்புகள் (குழுவிற்கு)",
+  qr_tetapan_p:"அனைத்து QR குறியீடுகளும் இந்த இணைப்பிலிருந்து உருவாக்கப்படுகின்றன. தளம் Netlify அல்லது GitHub Pages போன்றவற்றில் வெளியிடப்பட்டதும், உங்கள் சொந்த முகவரிக்கு மாற்றவும்.",
+  qr_label:"தள இணைப்பு", qr_simpan:"இணைப்பைச் சேமி", qr_reset:"அசல் இணைப்பைப் பயன்படுத்து", qr_disimpan:"இணைப்பு சேமிக்கப்பட்டது. QR குறியீடுகள் புதுப்பிக்கப்பட்டன.",
+  qr_gagal:"QR குறியீட்டை உருவாக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.", qr_buka_besar:"{x} QR குறியீட்டைப் பெரிதாகக் காட்டு",
+  kuiz_eyebrow:"ஊடாடும் வினாடி வினா", kuiz_h2:"சரியா தவறா?",
+  kuiz_p:"பெர்லிஸ் மரபு பற்றிய பத்துக் கூற்றுகள். கூடுதல் புள்ளிகளுக்கு விரைவாகப் பதிலளித்து, தொடர்ச்சியான சரியான பதில்களைத் தக்கவையுங்கள்.",
+  intro_eyebrow:"மரபுச் சவால்", intro_h:"இந்தக் கூற்று சரியா தவறா?",
+  intro_p:"ஒவ்வொரு கூற்றையும் படித்து, உங்கள் பதிலைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு கேள்விக்குப் பிறகும் சுருக்கமான விளக்கம் தோன்றும்.",
+  r1:"ஒவ்வொரு சுற்றிலும் தற்போக்குக் கேள்விகள்", r2:"ஒவ்வொரு கேள்விக்கும்; விரைவாகப் பதிலளித்தால் கூடுதல் புள்ளி", r3:"தொடர்ச்சியான சரியான பதிலுக்குக் கூடுதல் புள்ளி",
+  mula:"வினாடி வினாவைத் தொடங்கு", mod_masa:"நேர முறை", bunyi:"ஒலி", terbaik:"உங்கள் சிறந்த மதிப்பெண்: <b>{x}</b> புள்ளிகள்", tiada_skor:"இன்னும் மதிப்பெண் இல்லை. முதலாவதாக வாருங்கள்!",
+  soalan:"கேள்வி {i} / {n}", mata:"புள்ளிகள்", rentetan:"தொடர்", betul:"சரி", salah:"தவறு", baki_masa:"மீதமுள்ள நேரம்",
+  dengar:"கேள்வியைக் கேள்", dengar_s:"விளக்கத்தைக் கேள்",
+  masa_tamat:"நேரம் முடிந்தது!", tepat:"மிகச் சரி!", hebat:"அருமை! தொடர்ந்து {n} சரி", kurang:"சரியில்லை",
+  jawapan:"பதில்", jfmt:"பதில்: <b>{x}</b>.", jb:"சரி", js:"தவறு", seterusnya:"அடுத்த கேள்வி", lihat_kep:"முடிவுகளைக் காண்க",
+  kep_betul:"{n} கேள்விகளில் {b} சரி",
+  gl3:"மரபுக் காவலர்", al3:"சிறப்பு! பெர்லிஸின் மரபுச் செல்வங்களை நீங்கள் நன்கு அறிந்திருக்கிறீர்கள்.",
+  gl2:"மரபுப் பயணி", al2:"நன்று! மரபுக் காவலர் ஆக இன்னும் சிறிது தூரமே.",
+  gl1:"இளம் ஆய்வாளர்", al1:"நல்ல தொடக்கம். தொகுப்பை ஆராய்ந்து மீண்டும் முயலுங்கள்.",
+  gl0:"மரபு வருகையாளர்", al0:"தொகுப்பில் உள்ள மரபுகளைத் திறந்து தகவல்களைப் படித்து, மீண்டும் முயலுங்கள்.",
+  rekod:" இது உங்கள் புதிய சிறந்த மதிப்பெண்!", ketepatan:"துல்லியம்", rentetan_terbaik:"சிறந்த தொடர்", skor_terbaik:"சிறந்த மதிப்பெண்",
+  cuba:"மீண்டும் முயல்க", teroka:"தொகுப்பைக் காண்க", semak:"உங்கள் அனைத்துப் பதில்களையும் சரிபார்க்கவும்", anda_pilih:"நீங்கள் ‘{x}’ எனத் தேர்ந்தெடுத்தீர்கள்", masa_tamat_k:"நேரம் முடிந்தது",
+  bintang:"3 நட்சத்திரங்களில் {n}",
+  tentang_eyebrow:"திட்டம் பற்றி", tentang_h2:"பெர்லிஸ் மரபை எண்ணிமத் தலைமுறைக்கு அறிமுகப்படுத்துதல்",
+  tentang_p:"Warisan AR di Perlis என்பது பெர்லிஸின் வரலாற்றுத் தலங்கள், நிகழ்த்துக் கலைகள், பாரம்பரிய இசை, உடை, விளைபொருள்கள் ஆகியவற்றைத் திறன்பேசித் திரைக்குக் கொண்டுவரும் மிகை மெய்ம்மைத் திட்டம். இதன் மூலம் மரபை எங்கும் காணலாம், கேட்கலாம், உணரலாம்.",
+  g1:"பள்ளிகள்", g1p:"வரலாறு, கலைக் கல்விக்கான ஊடாடும் கற்பித்தல் துணைக்கருவி.",
+  g2:"அருங்காட்சியகங்கள்", g2p:"இயல்பான இடத்தை மாற்றாமல் கண்காட்சிகளுக்கு ஓர் எண்ணிம அடுக்கு.",
+  g3:"சுற்றுலா", g3p:"பெர்லிஸுக்கு வருவோருக்குக் கூடுதல் அனுபவம்.",
+  g4:"நினைவுப் பொருள்கள்", g4p:"வீட்டிற்கு எடுத்துச் செல்லக்கூடிய AR அட்டைகளும் சுவரொட்டிகளும்.",
+  cta_h:"Warisan AR-ஐ உங்கள் நிறுவனத்திற்குக் கொண்டு வாருங்கள்", cta_p:"தொகுப்புகள் [விலை] முதல் தொடங்குகின்றன. செயல்விளக்கத்தை முன்பதிவு செய்ய அல்லது தொடர்புகொள்ள: [மின்னஞ்சல்] · [தொலைபேசி எண்].",
+  cta_1:"இப்போதே AR தொடங்கு", cta_2:"செயல்விளக்கம் முன்பதிவு", footer_tag:"தலைமுறைகள் தாண்டி மரபைப் பேணுதல்",
+  kanvas_modal:"3D மாதிரிக் காட்சி", petunjuk:"மாதிரியைச் சுழற்ற இழுக்கவும்", ar_aktif:"AR இயக்கத்தில்",
+  ar_btn:"AR-இல் காண்க", ar_gagal:"இங்கு AR-ஐத் திறக்க முடியவில்லை. Android (ARCore) திறன்பேசி அல்லது iPhone மூலம் QR குறியீட்டை வருடவும்.", ar_imbas_t:"திறன்பேசியில் AR-இல் காண்க", ar_imbas:"உங்கள் இடத்தில் மாதிரியை வைக்க, Android (ARCore) திறன்பேசி அல்லது iPhone கேமராவால் இந்தக் குறியீட்டை வருடவும்.",
+  muat:"3D மாதிரி ஏற்றப்படுகிறது…", anim_jeda:"அசைவை நிறுத்து", anim_main:"அசைவை இயக்கு", muzik_main:"நடன இசையை இயக்கு", muzik_henti:"இசையை நிறுத்து", muzik_mula:"இசையும் நடனமும் ஒன்றாக இயங்குகின்றன.",
+  mod_ar:"AR கேமரா முறை", tutup_kamera:"கேமராவை மூடு", putar:"தானியங்கிச் சுழற்சி", zum_masuk:"பெரிதாக்கு", zum_keluar:"சிறிதாக்கு", set_semula:"மீட்டமை", tutup:"மூடு",
+  fakta:"முக்கியத் தகவல்கள்", tahu:"உங்களுக்குத் தெரியுமா?", dengar_p:"விளக்கத்தைக் கேள்", henti:"விளக்கத்தை நிறுத்து", seterusnya_w:"அடுத்த மரபு",
+  main_suara:"தமிழில் விளக்கம் ஒலிக்கிறது…",
+  tiada_suara:"இந்தச் சாதனத்தில் தமிழ்க் குரல் இல்லை. உலாவி இயல்புநிலைக் குரலைப் பயன்படுத்தும்.",
+  suara_x:"இந்த உலாவியில் குரல் விளக்கம் ஆதரிக்கப்படவில்லை.",
+  kamera_x:"இந்த உலாவி கேமராவை ஆதரிக்கவில்லை. 3D காட்சியுடன் தொடரவும்.",
+  kamera_ok:"கேமராவைச் சமமான பரப்பை நோக்கிக் காட்டவும். மாதிரியைச் சுழற்ற இழுக்கவும்.",
+  kamera_tolak:"இங்கு கேமராவைத் திறக்க முடியவில்லை. உலாவி அமைப்புகளில் கேமரா அனுமதியை வழங்கவும் அல்லது 3D காட்சியுடன் தொடரவும்.",
+  gagal3d:"3D மாதிரியை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்."
+}};
+
+/* =====================================================================
+   2. DATA WARISAN (4 bahasa)
+   ===================================================================== */
+/* DATA, VIDEO & MUZIK dimuatkan daripada data-warisan.js */
+
+/* =====================================================================
+   3. SOALAN KUIZ BETUL/SALAH (4 bahasa): [kenyataan, penjelasan]
+   ===================================================================== */
+const SOALAN = [
+ {a:true, kat:"am", t:{
+  ms:["Perlis ialah negeri yang paling kecil di Malaysia dari segi keluasan.","Perlis terletak di hujung utara Semenanjung Malaysia dan merupakan negeri terkecil dari segi keluasan."],
+  en:["Perlis is the smallest state in Malaysia by area.","Perlis lies at the northern tip of Peninsular Malaysia and is the smallest state by area."],
+  zh:["玻璃市是马来西亚面积最小的州属。","玻璃市位于马来半岛最北端，是面积最小的州属。"],
+  ta:["பரப்பளவில் மலேசியாவின் மிகச் சிறிய மாநிலம் பெர்லிஸ் ஆகும்.","பெர்லிஸ் தீபகற்ப மலேசியாவின் வடமுனையில் அமைந்துள்ளது; பரப்பளவில் மிகச் சிறிய மாநிலம் இதுவே."]}},
+ {a:false, kat:"am", t:{
+  ms:["Ketua negeri Perlis bergelar Sultan.","Ketua negeri Perlis bergelar Raja. Perlis ialah satu-satunya negeri yang menggunakan gelaran ini."],
+  en:["The ruler of Perlis holds the title Sultan.","The ruler of Perlis holds the title Raja. Perlis is the only state that uses this title."],
+  zh:["玻璃市统治者的称号是“苏丹”。","玻璃市统治者的称号是“拉惹”（Raja），玻璃市是唯一使用此称号的州属。"],
+  ta:["பெர்லிஸ் ஆட்சியாளர் ‘சுல்தான்’ என்ற பட்டத்தைக் கொண்டவர்.","பெர்லிஸ் ஆட்சியாளரின் பட்டம் ‘ராஜா’. இந்தப் பட்டத்தைப் பயன்படுத்தும் ஒரே மாநிலம் பெர்லிஸ் ஆகும்."]}},
+ {a:true, kat:"am", t:{
+  ms:["Gelaran rasmi negeri Perlis ialah “Indera Kayangan”.","Gelaran ini berasal daripada nama Kota Indera Kayangan, kota bersejarah di Kuala Perlis."],
+  en:["The official title of Perlis is “Indera Kayangan”.","The title comes from Kota Indera Kayangan, a historic fort in Kuala Perlis."],
+  zh:["玻璃市的正式称号是 “Indera Kayangan”。","此称号源自瓜拉玻璃市的历史古城 Kota Indera Kayangan。"],
+  ta:["பெர்லிஸின் அதிகாரப்பூர்வப் பட்டம் ‘இந்திரா காயாங்கான்’ ஆகும்.","இந்தப் பட்டம் கோலா பெர்லிஸில் உள்ள வரலாற்றுக் கோட்டையான கோத்தா இந்திரா காயாங்கானின் பெயரிலிருந்து வந்தது."]}},
+ {a:false, kat:"tempat", t:{
+  ms:["Istana Arau terletak di bandar Kangar.","Istana Arau terletak di Arau, iaitu bandar diraja Perlis. Kangar pula ialah ibu negeri."],
+  en:["Istana Arau is located in the town of Kangar.","Istana Arau is in Arau, the royal town of Perlis. Kangar is the state capital."],
+  zh:["亚娄皇宫位于加央市。","亚娄皇宫位于玻璃市皇城亚娄，加央则是州首府。"],
+  ta:["ஆராவ் அரண்மனை கங்கார் நகரில் அமைந்துள்ளது.","ஆராவ் அரண்மனை, பெர்லிஸின் அரச நகரமான ஆராவில் உள்ளது. கங்கார் மாநிலத் தலைநகரம் ஆகும்."]}},
+ {a:true, kat:"tempat", t:{
+  ms:["Titian kayu di Gua Kelam merentasi sungai bawah tanah.","Titian sepanjang kira-kira 370 meter itu dahulu menjadi laluan mengangkut bijih timah."],
+  en:["The wooden walkway in Gua Kelam crosses an underground river.","The walkway, about 370 metres long, was once used to carry tin ore."],
+  zh:["暗洞内的木栈道横跨一条地下河。","这条约 370 米长的栈道昔日用来运送锡矿。"],
+  ta:["கெலாம் குகையின் மரப்பாலம் நிலத்தடி ஆற்றைக் கடக்கிறது.","சுமார் 370 மீட்டர் நீளமுள்ள இந்தப் பாலம் முன்பு ஈயத் தாதுவைக் கொண்டு செல்லப் பயன்பட்டது."]}},
+ {a:false, kat:"busana", t:{
+  ms:["Mangga Harumanis ialah hasil bumi ikonik negeri Pahang.","Harumanis ialah kebanggaan Perlis dan diiktiraf sebagai produk Petunjuk Geografi (GI) Perlis."],
+  en:["The Harumanis mango is an iconic produce of Pahang.","Harumanis is the pride of Perlis and is recognised as a Perlis Geographical Indication (GI) product."],
+  zh:["Harumanis 芒果是彭亨州的标志性农产品。","Harumanis 是玻璃市的骄傲，并获认证为玻璃市地理标志（GI）产品。"],
+  ta:["ஹருமானிஸ் மாம்பழம் பகாங் மாநிலத்தின் அடையாள விளைபொருள்.","ஹருமானிஸ் பெர்லிஸின் பெருமை; இது பெர்லிஸின் புவிசார் குறியீடு (GI) பெற்ற விளைபொருளாகும்."]}},
+ {a:true, kat:"seni", t:{
+  ms:["Awang Batil bercerita sambil memalu mangkuk tembaga yang dipanggil batil.","Batil dipalu sebagai iringan irama, dan pencerita kadangkala memakai topeng untuk menghidupkan watak."],
+  en:["Awang Batil tells stories while beating a brass bowl called a batil.","The batil provides the rhythm, and the storyteller sometimes wears masks to bring characters to life."],
+  zh:["Awang Batil 一边敲打名为 batil 的铜钵，一边讲故事。","铜钵用来打节奏，说书人有时还会戴上面具演绎角色。"],
+  ta:["அவாங் பாத்தில், ‘பாத்தில்’ எனப்படும் பித்தளைக் கிண்ணத்தைத் தட்டியபடி கதை சொல்கிறார்.","பாத்தில் தாளம் தருகிறது; கதாபாத்திரங்களுக்கு உயிரூட்டக் கதைசொல்லி சில சமயம் முகமூடி அணிவார்."]}},
+ {a:false, kat:"seni", t:{
+  ms:["Tarian Canggung hanya ditarikan secara solo.","Tarian Canggung ditarikan secara berpasangan dan diiringi lagu serta pantun."],
+  en:["The Canggung dance is performed solo only.","The Canggung dance is performed in pairs, accompanied by songs and pantun."],
+  zh:["Canggung 舞只能独舞。","Canggung 舞以双人形式表演，并以歌曲和班顿伴奏。"],
+  ta:["சங்குங் நடனம் தனியாக மட்டுமே ஆடப்படுகிறது.","சங்குங் நடனம் இணையாக ஆடப்படுகிறது; பாடல்களும் பந்துனும் துணையாக அமைகின்றன."]}},
+ {a:true, kat:"tempat", t:{
+  ms:["Masjid Terapung Al-Hussain terletak di Kuala Perlis.","Masjid ini dibina di atas air di muara Kuala Perlis, berhampiran jeti feri ke Langkawi."],
+  en:["The Al-Hussain Floating Mosque is in Kuala Perlis.","The mosque is built over the water at the Kuala Perlis estuary, near the ferry jetty to Langkawi."],
+  zh:["阿尔胡申浮动清真寺位于瓜拉玻璃市。","这座清真寺建于瓜拉玻璃市河口的水面上，邻近前往浮罗交怡的渡轮码头。"],
+  ta:["அல்-ஹுசைன் மிதக்கும் பள்ளிவாசல் கோலா பெர்லிஸில் அமைந்துள்ளது.","இப்பள்ளிவாசல் கோலா பெர்லிஸ் முகத்துவாரத்தில், லங்காவிப் படகுத்துறைக்கு அருகில் நீரின் மேல் கட்டப்பட்டுள்ளது."]}},
+ {a:true, kat:"muzik", t:{
+  ms:["Gendang Terinai lazimnya mengiringi majlis berinai pengantin.","Gendang Terinai dimainkan dengan gendang, serunai dan gong untuk memeriahkan majlis berinai."],
+  en:["Gendang Terinai usually accompanies the bridal henna ceremony.","Gendang Terinai is played with drums, serunai and gongs to liven up the henna ceremony."],
+  zh:["Gendang Terinai 通常在新娘涂指甲花仪式中演出。","Gendang Terinai 以鼓、唢呐和锣演奏，为涂指甲花仪式增添热闹气氛。"],
+  ta:["கெண்டாங் தெரினாய் வழக்கமாக மணமகளின் மருதாணிச் சடங்கிற்குத் துணையாக அமைகிறது.","மருதாணிச் சடங்கை உற்சாகப்படுத்த மேளம், செருனாய், காங் ஆகியவற்றுடன் கெண்டாங் தெரினாய் இசைக்கப்படுகிறது."]}},
+ {a:true, kat:"muzik", t:{
+  ms:["Alu Bunyi berasal daripada kerja menumbuk padi menggunakan alu dan lesung.","Irama Alu Bunyi lahir daripada kerja menumbuk padi secara bergotong-royong oleh masyarakat tani."],
+  en:["Alu Bunyi originated from pounding rice with a pestle and mortar.","The rhythm of Alu Bunyi was born from farming communities pounding rice together."],
+  zh:["Alu Bunyi 源自以木杵和臼舂米的劳作。","Alu Bunyi 的节奏源自农民合力舂米的劳作。"],
+  ta:["அலு புன்யி, உலக்கையும் உரலும் கொண்டு நெல் குத்தும் வேலையிலிருந்து தோன்றியது.","விவசாயச் சமூகம் கூட்டாக நெல் குத்தியதிலிருந்து அலு புன்யியின் தாளம் பிறந்தது."]}},
+ {a:false, kat:"seni", t:{
+  ms:["Hadrah menggunakan gitar elektrik sebagai alat muzik utama.","Alat muzik utama hadrah ialah rebana, dan persembahan ini berakar daripada tradisi selawat."],
+  en:["Hadrah uses the electric guitar as its main instrument.","The main instrument of hadrah is the rebana, and the performance is rooted in the selawat tradition."],
+  zh:["Hadrah 以电吉他为主要乐器。","Hadrah 的主要乐器是手鼓（rebana），这项表演源自赞颂传统。"],
+  ta:["ஹட்ரா நிகழ்ச்சியில் மின் கிட்டார் முதன்மை இசைக்கருவியாகும்.","ஹட்ராவின் முதன்மை இசைக்கருவி ரெபானா; இந்நிகழ்ச்சி செலவாட் மரபில் வேரூன்றியது."]}}
+];
+
+/* =====================================================================
+   4. PENGURUSAN BAHASA
+   ===================================================================== */
+let lang = "ms";
+try{ const s=localStorage.getItem("warisanAR_bahasa"); if(T[s]) lang=s; }catch(e){}
+function t(k,v){ let s=(T[lang]&&T[lang][k]!=null)?T[lang][k]:(T.ms[k]!=null?T.ms[k]:k); if(v) for(const a in v) s=s.split("{"+a+"}").join(v[a]); return s; }
+const L = d => d.t[lang] || d.t.ms;
+const katLabel = k => t("k_"+k);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderBahasa(){
+  document.querySelectorAll("[data-bahasa]").forEach(el=>{
+    el.setAttribute("aria-label",t("bahasa"));
+    el.innerHTML = BAHASA.map(b=>`<button type="button" lang="${b.html}" data-lang="${b.id}" aria-pressed="${b.id===lang}" title="${b.nama}">${b.label}</button>`).join("");
+  });
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-lang]"); if(b) tukarBahasa(b.dataset.lang); });
+
+function terapkanStatik(){
+  const b = BAHASA.find(x=>x.id===lang); document.documentElement.lang=b.html;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ el.setAttribute("aria-label",t(el.dataset.i18nAria)); });
+}
+function tukarBahasa(baru){
+  if(!T[baru] || baru===lang) return;
+  lang=baru; try{ localStorage.setItem("warisanAR_bahasa",lang); }catch(e){}
+  hentiSuara();
+  renderSemua();
+}
+function renderSemua(){
+  renderBahasa(); terapkanStatik(); renderPenapis(); renderGrid(); kemasKemajuan(); tunjukHero(heroI,false);
+  if(mvHero.getAttribute("src")) mvHero.setAttribute("alt",L(DATA[heroI]).nama);
+  renderQRGrid(false);
+  if(semasa && modal.classList.contains("buka")) isiInfo(semasa);
+  if(semasa){ setAnimLabel(!(modVideo()?vid.paused:mv.paused)); labelMuzik(); }
+  if(qrdAktif) bukaQRBesar(qrdAktif);
+  renderKuizSemasa();
+}
+
+/* =====================================================================
+   5. LENCANA, PENAPIS & KAD
+   ===================================================================== */
+let dilawati=[];
+try{ dilawati=JSON.parse(localStorage.getItem("warisanAR_lencana")||"[]")||[]; }catch(e){ dilawati=[]; }
+function simpanLencana(){ try{ localStorage.setItem("warisanAR_lencana",JSON.stringify(dilawati)); }catch(e){} }
+function kemasKemajuan(){
+  const n=dilawati.length, tt=DATA.length;
+  document.getElementById("pilLencana").textContent=t("lencana",{n,t:tt});
+  document.getElementById("isiBar").style.width=(n/tt*100)+"%";
+  document.getElementById("barKemajuan").setAttribute("aria-valuenow",n);
+  document.getElementById("teksKemajuan").textContent = n===0?t("prog0"):n===tt?t("progAll"):t("progN",{n,t:tt});
+  document.getElementById("barisLencana").innerHTML=DATA.map(d=>`<i class="${dilawati.includes(d.id)?"on":""}"></i>`).join("");
+}
+const KATEGORI=["semua","tempat","seni","muzik","busana"];
+let katKini="semua";
+function renderPenapis(){
+  document.getElementById("penapis").innerHTML=KATEGORI.map(k=>{
+    const n = k==="semua"?DATA.length:DATA.filter(d=>d.kat===k).length;
+    return `<button type="button" aria-pressed="${k===katKini}" data-kat="${k}">${k==="semua"?t("semua"):katLabel(k)}<span>${n}</span></button>`;
+  }).join("");
+}
+function nombor(d){ return String(DATA.indexOf(d)+1).padStart(2,"0"); }
+function namaAsal(d){ return lang==="ms"?"":(L(d).nama!==d.t.ms.nama?d.t.ms.nama:""); }
+function renderGrid(){
+  const senarai=DATA.filter(d=>katKini==="semua"||d.kat===katKini);
+  document.getElementById("grid").innerHTML=senarai.map(d=>{
+    const x=L(d), asal=namaAsal(d), dapat=dilawati.includes(d.id);
+    return `<button class="kad" type="button" data-buka="${d.id}" aria-label="${esc(t("buka_label",{x:x.nama}))}">
+      <span class="kad-vis">
+        ${dapat?`<span class="dapat"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg>${t("lencana_label")}</span>`:""}
+        <span class="no">${nombor(d)}</span>
+        <img src="poster/${d.id}.webp" alt="" loading="lazy" width="150" height="150">
+        <span class="ar"><svg width="13" height="13" aria-hidden="true"><use href="#i-ar"/></svg>3D · AR</span>
+      </span>
+      <span class="kad-isi">
+        <span class="kat">${katLabel(d.kat)} · ${x.lokasi}</span>
+        <h3>${x.nama}</h3>
+        ${asal?`<span class="asal">${asal}</span>`:""}
+        <p>${x.ringkas}</p>
+        <span class="lihat">${t("lihat_ar")} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </span>
+    </button>`;
+  }).join("");
+}
+document.getElementById("penapis").addEventListener("click",e=>{ const b=e.target.closest("[data-kat]"); if(!b) return; katKini=b.dataset.kat; renderPenapis(); renderGrid(); });
+document.getElementById("grid").addEventListener("click",e=>{ const b=e.target.closest("[data-buka]"); if(b) bukaPemapar(b.dataset.buka); });
+
+/* Menu mudah alih */
+const btnMenu=document.getElementById("btnMenu"), navUtama=document.getElementById("navUtama");
+btnMenu.onclick=()=>{ const b=!navUtama.classList.contains("buka"); navUtama.classList.toggle("buka",b); btnMenu.setAttribute("aria-expanded",b); };
+navUtama.addEventListener("click",e=>{ if(e.target.closest("a")){ navUtama.classList.remove("buka"); btnMenu.setAttribute("aria-expanded","false"); } });
+
+/* =====================================================================
+   6. MODEL 3D (GLB untuk web & Android, USDZ untuk iPhone)
+   ===================================================================== */
+const kurangGerak=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MODEL=id=>({src:`models/${id}.min.glb`, ios:`models/${id}.usdz`, poster:`poster/${id}.webp`});
+/* Dua mod paparan:
+   1) Dihoskan sendiri (Netlify / GitHub Pages): model 3D interaktif (GLB) + AR penuh pada Android dan iPhone (USDZ).
+   2) Pautan claude.ai yang dikongsi: hos ini hanya menerima gambar, video dan audio biasa,
+      jadi setiap model dipaparkan sebagai video 3D beranimasi (MP4). */
+let adaFail=null, adaUSDZ=false, mvDimuat=null;
+const semakFail=Promise.all([
+  fetch("models/canggung.min.glb",{method:"HEAD"}).then(r=>r.ok).catch(()=>false),
+  fetch("models/istana.usdz",{method:"HEAD"}).then(r=>r.ok).catch(()=>false)
+]).then(([g,u])=>{ adaFail=g; adaUSDZ=u; document.body.classList.toggle("mod-video",!g); if(g) muatMV(); });
+function muatMV(){
+  if(!mvDimuat){
+    self.ModelViewerElement={dracoDecoderLocation:new URL("lib/draco/",location.href).href};
+    mvDimuat=import("./lib/model-viewer.min.js").catch(()=>{});
+  }
+  return mvDimuat;
+}
+const modVideo=()=>adaFail===false;
+async function setModel(mv,id){
+  const m=MODEL(id); mv.dataset.id=id;
+  const vid=mv.nextElementSibling;
+  await semakFail;
+  if(mv.dataset.id!==id) return;
+  const nama=L(DATA.find(d=>d.id===id)).nama;
+  if(!adaFail){
+    mv.hidden=true; mv.style.display="none"; vid.hidden=false;
+    vid.poster=m.poster;
+    vid.src = (vid.id==="vidHero" && id==="canggung") ? "video/canggung_pendek.mp4" : `video/${id}.mp4`;
+    vid.muted=true; vid.setAttribute("aria-label",nama);
+    const pl=vid.play(); if(pl&&pl.catch) pl.catch(()=>{});
+    return;
+  }
+  vid.hidden=true; vid.removeAttribute("src"); mv.hidden=false; mv.style.display="";
+  await muatMV();
+  mv.setAttribute("poster",m.poster);
+  mv.setAttribute("ar",""); if(adaUSDZ) mv.setAttribute("ios-src",m.ios); else mv.removeAttribute("ios-src");
+  mv.setAttribute("src",m.src);
+  mv.setAttribute("alt",nama);
+}
+/* Hero telefon: model dimuat hanya apabila dipilih */
+const mvHero=document.getElementById("mvHero");
+let heroI=0;
+function tunjukHero(i,muat=true){
+  heroI=(i+DATA.length)%DATA.length; const d=DATA[heroI], x=L(d);
+  document.getElementById("heroKat").textContent=katLabel(d.kat);
+  document.getElementById("heroNama").textContent=x.nama;
+  document.getElementById("heroAsal").textContent=namaAsal(d);
+  if(muat) setModel(mvHero,d.id);
+}
+document.getElementById("heroPrev").onclick=()=>tunjukHero(heroI-1);
+document.getElementById("heroNext").onclick=()=>tunjukHero(heroI+1);
+document.getElementById("heroBuka").onclick=()=>bukaPemapar(DATA[heroI].id);
+
+/* =====================================================================
+   7. MODAL PEMAPAR, AR & PENCERITA
+   ===================================================================== */
+const modal=document.getElementById("modal"), pentas=document.getElementById("pentas"), mv=document.getElementById("mv"), muzik=document.getElementById("muzik");
+let semasa=null, fokusAsal=null;
+function isiInfo(d){
+  const x=L(d);
+  document.getElementById("mKat").textContent=`${nombor(d)} · ${katLabel(d.kat)} · ${x.lokasi}`;
+  document.getElementById("mNama").textContent=x.nama;
+  document.getElementById("mAsal").textContent=namaAsal(d);
+  document.getElementById("mDesc").textContent=x.desc;
+  document.getElementById("mFakta").innerHTML=x.fakta.map(f=>`<li>${esc(f)}</li>`).join("");
+  document.getElementById("mTahu").textContent=x.tahu;
+  const v=VIDEO[d.id];
+  document.getElementById("mKamera").href=pautanAR(d.id);
+  document.getElementById("mKamera").style.display=/claude|usercontent/.test(location.hostname)?"none":"";
+  const yt=document.getElementById("mVideo");
+  if(yt.dataset.id!==v.id || !yt.querySelector("iframe")){ yt.dataset.id=v.id;
+    yt.innerHTML=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><button class="yt-main" type="button" aria-label="${esc(t("main_video"))}"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>`; }
+  document.getElementById("mSumberV").textContent=t("sumber_v",{s:v.sumber});
+  document.getElementById("mYT").href=`https://www.youtube.com/watch?v=${v.id}`;
+  kemasButangDengar(false);
+}
+function setHash(id){ try{ history.replaceState(null,"",id?"#"+id:location.pathname+location.search); }catch(e){ if(id) location.hash=id; } }
+function bukaPemapar(id,dariHash){
+  const d=DATA.find(x=>x.id===id); if(!d) return;
+  if(!modal.classList.contains("buka")) fokusAsal=document.activeElement;
+  hentiSuara(); semasa=d; isiInfo(d);
+  modal.classList.add("buka"); document.body.style.overflow="hidden";
+  hentiMuzik();
+  document.getElementById("muat").style.display=""; setModel(mv,id); mv.cameraOrbit="auto auto auto"; mv.fieldOfView="auto";
+  mv.setAttribute("auto-rotate",""); document.getElementById("btnPutar").setAttribute("aria-pressed","true");
+  setAnimLabel(true);
+  document.getElementById("btnMuzik").hidden = (id!=="canggung");
+  kemasQrAr(id);
+  document.getElementById("petunjuk").style.display="";
+  if(!dariHash) setHash(id);
+  if(!dilawati.includes(id)){ dilawati.push(id); simpanLencana(); kemasKemajuan(); renderGrid(); tunjukToast(t("toast_lencana",{x:L(d).nama})); bunyi("lencana"); }
+  document.getElementById("btnTutup").focus({preventScroll:true});
+}
+function tutupPemapar(){
+  hentiMuzik(); hentiSuara(); modal.classList.remove("buka"); document.body.style.overflow=""; semasa=null; setHash("");
+  if(fokusAsal&&fokusAsal.focus) fokusAsal.focus({preventScroll:true});
+}
+let toastT, toastG;
+function tunjukToast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("ada"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("ada"),3000); }
+function toastGlobal(msg){ const el=document.getElementById("toastGlobal"); el.textContent=msg; el.classList.add("ada"); clearTimeout(toastG); toastG=setTimeout(()=>el.classList.remove("ada"),3000); }
+function maklumSuara(msg){ modal.classList.contains("buka")?tunjukToast(msg):toastGlobal(msg); }
+
+/* AR sebenar: model-viewer memilih WebXR (Android Chrome), Scene Viewer (Android) atau AR Quick Look (iPhone) */
+mv.addEventListener("ar-status",e=>{ if(e.detail.status==="failed") tunjukToast(t("ar_gagal")); });
+mv.addEventListener("progress",e=>{ const p=e.detail.totalProgress, el=document.getElementById("muatPeratus"); if(el) el.textContent=Math.round(p*100)+"%"; document.getElementById("muat").style.display = p>=1 ? "none" : ""; });
+mv.addEventListener("load",()=>{ kemasQrAr(semasa&&semasa.id); if(mv.hasAttribute("autoplay")) mv.play(); });
+mv.addEventListener("error",()=>{ document.getElementById("muat").style.display="none"; tunjukToast(t("gagal3d")); });
+mv.addEventListener("camera-change",e=>{ if(e.detail.source==="user-interaction") document.getElementById("petunjuk").style.display="none"; });
+function kemasQrAr(id){
+  const box=document.getElementById("qrAr");
+  const bolehAR = !modVideo() && mv.canActivateAR===true;
+  box.classList.toggle("ada", !!id && !bolehAR);
+  if(id && !bolehAR) janaQR(document.getElementById("qrArKotak"),pautanUntuk(id),180);
+}
+/* Animasi */
+function setAnimLabel(main){ document.getElementById("labelAnim").textContent=main?t("anim_jeda"):t("anim_main"); document.getElementById("btnAnim").setAttribute("aria-pressed",main); }
+const vid=document.getElementById("vid");
+document.getElementById("btnAnim").onclick=()=>{
+  const el=modVideo()?vid:mv;
+  if(el.paused){ el.play(); setAnimLabel(true); } else { el.pause(); setAnimLabel(false); }
+};
+document.getElementById("btnPutar").onclick=e=>{ const on=!mv.hasAttribute("auto-rotate"); on?mv.setAttribute("auto-rotate",""):mv.removeAttribute("auto-rotate"); e.currentTarget.setAttribute("aria-pressed",on); };
+function zum(f){ const o=mv.getCameraOrbit(); mv.cameraOrbit=`${o.theta}rad ${o.phi}rad ${Math.max(0.2,o.radius*f)}m`; }
+document.getElementById("btnZumMasuk").onclick=()=>zum(0.85);
+document.getElementById("btnZumKeluar").onclick=()=>zum(1.18);
+document.getElementById("btnSetSemula").onclick=()=>{ mv.cameraOrbit="auto auto auto"; mv.fieldOfView="auto"; mv.jumpCameraToGoal(); };
+/* Muzik Tarian Canggung: audio 60 s disegerakkan dengan animasi 60 s */
+let selarasT=null;
+const muzikMain=()=> modVideo() ? (!vid.muted && !vid.paused) : !muzik.paused;
+function labelMuzik(){ document.getElementById("labelMuzik").textContent= muzikMain()?t("muzik_henti"):t("muzik_main"); }
+function hentiMuzik(){ try{ muzik.pause(); }catch(e){} try{ vid.muted=true; }catch(e){} clearInterval(selarasT); labelMuzik(); }
+document.getElementById("btnMuzik").onclick=async()=>{
+  if(muzikMain()){ hentiMuzik(); return; }
+  hentiSuara();
+  if(modVideo()){
+    try{ vid.currentTime=0; vid.muted=false; await vid.play(); setAnimLabel(true); tunjukToast(t("muzik_mula")); }catch(e){ tunjukToast(t("suara_x")); }
+    labelMuzik(); return;
+  }
+  try{
+    muzik.currentTime=0; mv.currentTime=0; mv.play(); setAnimLabel(true);
+    await muzik.play(); tunjukToast(t("muzik_mula"));
+    clearInterval(selarasT);
+    selarasT=setInterval(()=>{ if(muzik.paused) return; const d=mv.currentTime-muzik.currentTime; if(Math.abs(d)>0.15) mv.currentTime=muzik.currentTime; },500);
+  }catch(e){ tunjukToast(t("suara_x")); }
+  labelMuzik();
+};
+muzik.addEventListener("pause",labelMuzik); muzik.addEventListener("play",labelMuzik);
+vid.addEventListener("volumechange",labelMuzik); vid.addEventListener("pause",()=>{ labelMuzik(); if(semasa) setAnimLabel(false); }); vid.addEventListener("play",()=>{ labelMuzik(); if(semasa) setAnimLabel(true); });
+
+/* Pencerita: suara mengikut bahasa terpilih (tidak sesekali beralih kepada suara Bahasa Indonesia) */
+let sedangCakap=false;
+function pilihSuara(){
+  if(!("speechSynthesis" in window)) return null;
+  const kod=BAHASA.find(b=>b.id===lang).suara, awal=kod.split("-")[0];
+  const semua=speechSynthesis.getVoices();
+  return semua.find(v=>v.lang.replace("_","-").toLowerCase()===kod.toLowerCase())
+      || semua.find(v=>v.lang.toLowerCase().startsWith(awal+"-")||v.lang.toLowerCase()===awal)
+      || null;
+}
+if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){} }
+function cakapSintetik(teks,selesai){
+  try{
+    if(!("speechSynthesis" in window)) throw 0;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(teks);
+    u.lang=BAHASA.find(b=>b.id===lang).suara; u.rate=1; u.pitch=1;
+    const v=pilihSuara();
+    if(v) u.voice=v; else if(speechSynthesis.getVoices().length) maklumSuara(t("tiada_suara"));
+    u.onend=u.onerror=()=>{ sedangCakap=false; if(selesai) selesai(); };
+    sedangCakap=true; speechSynthesis.speak(u); return true;
+  }catch(e){ maklumSuara(t("suara_x")); return false; }
+}
+/* Pencerita utama: rakaman suara neural (nada neutral, kelajuan biasa) bagi setiap bahasa.
+   Jika fail gagal dimuatkan, suara pelayar digunakan sebagai sandaran. */
+const pemain=new Audio(); pemain.preload="none";
+let selesaiAudio=null;
+pemain.addEventListener("ended",()=>{ sedangCakap=false; const f=selesaiAudio; selesaiAudio=null; if(f) f(); });
+function cakap(fail,teks,selesai){
+  hentiSuara();
+  const sandaran=()=>{ pemain.onerror=null; cakapSintetik(teks,selesai); };
+  pemain.onerror=sandaran;
+  pemain.src=`audio/${lang}/${fail}`;
+  selesaiAudio=selesai||null; sedangCakap=true;
+  const p=pemain.play();
+  if(p&&p.catch) p.catch(err=>{ if(err&&err.name==="NotAllowedError"){ sedangCakap=false; return; } if(err&&err.name==="AbortError") return; sandaran(); });
+  return true;
+}
+function hentiSuara(){
+  try{ pemain.onerror=null; pemain.pause(); selesaiAudio=null; }catch(e){}
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  sedangCakap=false; kemasButangDengar(false);
+}
+function kemasButangDengar(aktif){
+  document.getElementById("labelDengar").textContent=aktif?t("henti"):t("dengar_p");
+  document.getElementById("ikonDengar").setAttribute("href",aktif?"#i-stop":"#i-sound");
+}
+document.getElementById("btnDengar").onclick=()=>{
+  if(!semasa) return;
+  if(sedangCakap){ hentiSuara(); return; }
+  hentiMuzik();
+  const x=L(semasa);
+  const teks=`${x.nama}. ${x.desc} ${t("fakta")}: ${x.fakta.join(" ")} ${t("tahu")} ${x.tahu}`;
+  if(cakap(`${semasa.id}.mp3`,teks,()=>kemasButangDengar(false))){ kemasButangDengar(true); tunjukToast(t("main_suara")); }
+};
+document.getElementById("btnSeterusnya").onclick=()=>{ const i=DATA.indexOf(semasa); bukaPemapar(DATA[(i+1)%DATA.length].id); };
+document.getElementById("btnTutup").onclick=tutupPemapar;
+document.getElementById("mVideo").addEventListener("click",e=>{ if(!e.target.closest(".yt-main")||!semasa) return;
+  const v=VIDEO[semasa.id]; hentiMuzik&&hentiMuzik(); hentiSuara&&hentiSuara();
+  e.currentTarget.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&hl=${lang}" title="${esc(L(semasa).nama)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
+modal.addEventListener("click",e=>{ if(e.target===modal) tutupPemapar(); });
+
+/* =====================================================================
+   8. KOD QR
+   ===================================================================== */
+// Apabila laman dihoskan (cth. thewonderkidi.com/warisan/), pautan QR dikesan secara automatik.
+const DIHOS=/^https?:$/.test(location.protocol) && !/claude\.(ai|site)|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname);
+const PAUTAN_ASAL= DIHOS ? new URL(".",location.href).href : "https://claude.ai/artifact/WPQVydVApzxwMcgNyhStoJ";
+let pautanAsas=PAUTAN_ASAL;
+try{ const s=localStorage.getItem("warisanAR_pautan"); if(s) pautanAsas=s; }catch(e){}
+const asasFolder = u => u.replace(/[?#].*$/,"").replace(/[^/]*\.html?$/i,"").replace(/\/?$/,"/");
+const pautanArtifak = u => /claude\.ai\/artifact/.test(u);
+const pautanAR = id => (pautanArtifak(pautanAsas) ? "ar.html" : asasFolder(pautanAsas)+"ar.html") + "?m=" + id;
+const pautanUntuk = id => {
+  if(pautanArtifak(pautanAsas)) return pautanAsas.replace(/#.*$/,"") + (id&&id!=="utama" ? "#"+id : "");
+  return (!id||id==="utama") ? asasFolder(pautanAsas) : pautanAR(id);
+};
+function janaQR(el,teks,saiz){
+  el.innerHTML="";
+  if(!window.QRCode){ el.innerHTML=`<span class="gagal">${t("qr_gagal")}</span>`; return; }
+  try{ new QRCode(el,{text:teks,width:saiz,height:saiz,colorDark:"#0D1730",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M}); el.title=teks; }
+  catch(e){ el.innerHTML=`<span class="gagal">${t("qr_gagal")}</span>`; }
+}
+let qrSudah=false;
+function renderQRGrid(janaSemula=true){
+  if(janaSemula||!qrSudah) janaQR(document.getElementById("qrUtama"),pautanUntuk("utama"),256);
+  const grid=document.getElementById("qrGrid");
+  if(janaSemula||!qrSudah){
+    grid.innerHTML=DATA.map(d=>`<button class="qr-kad" type="button" data-qr-besar="${d.id}">
+      <div class="qr-kotak" data-qr-kotak="${d.id}"></div>
+      <span class="kat" data-qr-kat></span><b data-qr-nama></b><small data-qr-ket></small></button>`).join("");
+    DATA.forEach(d=>janaQR(grid.querySelector(`[data-qr-kotak="${d.id}"]`),pautanUntuk(d.id),200));
+    qrSudah=true;
+  }
+  DATA.forEach(d=>{
+    const k=grid.querySelector(`[data-qr-besar="${d.id}"]`), x=L(d);
+    k.setAttribute("aria-label",t("qr_buka_besar",{x:x.nama}));
+    k.querySelector("[data-qr-kat]").textContent=`${nombor(d)} · ${katLabel(d.kat)}`;
+    k.querySelector("[data-qr-nama]").textContent=x.nama;
+    k.querySelector("[data-qr-ket]").innerHTML=`<svg width="14" height="14" aria-hidden="true"><use href="#i-qr"/></svg>${esc(t("qr_item"))}`;
+  });
+  document.getElementById("pautanAsas").value=pautanAsas;
+}
+const qrDialog=document.getElementById("qrDialog"); let qrdAktif=null, qrdFokus=null;
+function bukaQRBesar(id){
+  if(!qrDialog.classList.contains("buka")) qrdFokus=document.activeElement;
+  qrdAktif=id; const d=DATA.find(x=>x.id===id);
+  document.getElementById("qrdKat").textContent = d ? `${nombor(d)} · ${katLabel(d.kat)}` : t("qr_main_t");
+  document.getElementById("qrdTajuk").textContent = d ? L(d).nama : "Warisan AR di Perlis";
+  const url=pautanUntuk(id); janaQR(document.getElementById("qrdKotak"),url,340);
+  document.getElementById("qrdPautan").textContent=url;
+  qrDialog.classList.add("buka"); document.getElementById("qrdTutup").focus({preventScroll:true});
+}
+function tutupQRBesar(){ qrDialog.classList.remove("buka"); qrdAktif=null; if(qrdFokus&&qrdFokus.focus) qrdFokus.focus({preventScroll:true}); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-qr-besar]"); if(b) bukaQRBesar(b.dataset.qrBesar); });
+document.getElementById("qrdTutup").onclick=tutupQRBesar;
+qrDialog.addEventListener("click",e=>{ if(e.target===qrDialog) tutupQRBesar(); });
+document.getElementById("btnSalin").onclick=async()=>{
+  try{ await navigator.clipboard.writeText(pautanUntuk("utama")); toastGlobal(t("qr_disalin")); }catch(e){ toastGlobal(t("qr_salin_x")); }
+};
+document.getElementById("borangPautan").addEventListener("submit",e=>{
+  e.preventDefault(); const v=document.getElementById("pautanAsas").value.trim(); if(!/^https?:\/\//i.test(v)) return;
+  pautanAsas=v; try{ localStorage.setItem("warisanAR_pautan",v); }catch(_){} renderQRGrid(true); toastGlobal(t("qr_disimpan"));
+});
+document.getElementById("btnPautanAsal").onclick=()=>{ pautanAsas=PAUTAN_ASAL; try{ localStorage.removeItem("warisanAR_pautan"); }catch(_){} renderQRGrid(true); toastGlobal(t("qr_disimpan")); };
+
+/* =====================================================================
+   9. BUNYI RINGKAS
+   ===================================================================== */
+let bunyiOn=true, actx=null;
+try{ bunyiOn=localStorage.getItem("warisanAR_bunyi")!=="0"; }catch(e){}
+function bunyi(jenis){
+  if(!bunyiOn) return;
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const nada={betul:[660,880],salah:[220,165],lencana:[784,1047],tamat:[523,659,784,1047]}[jenis]||[440];
+    nada.forEach((f,i)=>{ const o=actx.createOscillator(), g=actx.createGain(), tm=actx.currentTime+i*.11;
+      o.type=jenis==="salah"?"sawtooth":"triangle"; o.frequency.value=f;
+      g.gain.setValueAtTime(0,tm); g.gain.linearRampToValueAtTime(.12,tm+.02); g.gain.exponentialRampToValueAtTime(.001,tm+.22);
+      o.connect(g).connect(actx.destination); o.start(tm); o.stop(tm+.25); });
+  }catch(e){}
+}
+
+/* =====================================================================
+   10. KUIZ BETUL / SALAH
+   ===================================================================== */
+const JUMLAH=10, MASA=15, LILIT=2*Math.PI*32;
+const kuizApp=document.getElementById("kuizApp");
+let K={mod:"intro",urutan:[],i:0,mata:0,betul:0,rentetan:0,rentetanTerbaik:0,rekod:[],bermasa:true,baki:MASA,pemasa:null,mula:0,akhir:null};
+try{ K.bermasa=localStorage.getItem("warisanAR_masa")!=="0"; }catch(e){}
+function terbaik(){ try{ return +(localStorage.getItem("warisanAR_terbaik")||0); }catch(e){ return 0; } }
+function kocok(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const S = q => q.t[lang] || q.t.ms;
+
+function renderKuizSemasa(){
+  if(K.mod==="intro") renderIntro();
+  else if(K.mod==="soalan"||K.mod==="maklum") renderSoalan(false);
+  else if(K.mod==="keputusan") renderKeputusan(false);
+}
+function renderIntro(){
+  K.mod="intro"; const tb=terbaik();
+  kuizApp.innerHTML=`<div class="intro flip">
+    <div>
+      <span class="eyebrow">${t("intro_eyebrow")}</span>
+      <h3 style="margin-top:8px">${t("intro_h")}</h3>
+      <p>${t("intro_p")}</p>
+      <div class="peraturan">
+        <div><b>${JUMLAH}</b><span>${t("r1")}</span></div>
+        <div><b>${MASA} s</b><span>${t("r2")}</span></div>
+        <div><b>+20</b><span>${t("r3")}</span></div>
+      </div>
+      <div class="tetapan">
+        <button class="btn btn-emas" type="button" id="mulaKuiz">${t("mula")} <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <label class="suis" for="togolMasa"><input type="checkbox" id="togolMasa" ${K.bermasa?"checked":""}>${t("mod_masa")}</label>
+        <label class="suis" for="togolBunyi"><input type="checkbox" id="togolBunyi" ${bunyiOn?"checked":""}>${t("bunyi")}</label>
+      </div>
+      <p class="terbaik" style="margin-top:16px">${tb?t("terbaik",{x:tb}):t("tiada_skor")}</p>
+    </div>
+    <div class="medal" aria-hidden="true">
+      <svg viewBox="0 0 170 170">
+        <path d="M85 6 L164 85 L85 164 L6 85 Z" fill="none" stroke="#D4AF5A" stroke-width="1.5"/>
+        <path d="M85 28 L142 85 L85 142 L28 85 Z" fill="rgba(212,175,90,.08)" stroke="#D4AF5A" stroke-width="1.5"/>
+        <circle cx="85" cy="85" r="40" fill="#0D1730" stroke="#D4AF5A" stroke-width="2"/>
+        <g transform="translate(62 60)" stroke="#46BE86" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 12l8 8L22 4"/></g>
+        <g transform="translate(70 92)" stroke="#EC7466" stroke-width="5" fill="none" stroke-linecap="round"><path d="M0 0l16 16M16 0L0 16"/></g>
+      </svg>
+    </div>
+  </div>`;
+  document.getElementById("mulaKuiz").onclick=mulaKuiz;
+  document.getElementById("togolMasa").onchange=e=>{ K.bermasa=e.target.checked; try{ localStorage.setItem("warisanAR_masa",K.bermasa?"1":"0"); }catch(_){} };
+  document.getElementById("togolBunyi").onchange=e=>{ bunyiOn=e.target.checked; try{ localStorage.setItem("warisanAR_bunyi",bunyiOn?"1":"0"); }catch(_){} };
+}
+function mulaKuiz(){
+  hentiSuara();
+  Object.assign(K,{urutan:kocok(SOALAN).slice(0,JUMLAH),i:0,mata:0,betul:0,rentetan:0,rentetanTerbaik:0,rekod:[],akhir:null});
+  K.mod="soalan"; renderSoalan(true); bunyi("lencana");
+  document.getElementById("kuiz").scrollIntoView({behavior:kurangGerak?"auto":"smooth",block:"start"});
+}
+function segmenHTML(){ return K.urutan.map((_,j)=>{ const r=K.rekod[j]; return `<i class="${r?(r.ok?"ok":"ng"):(j===K.i?"kini":"")}"></i>`; }).join(""); }
+function renderSoalan(baru){
+  const q=K.urutan[K.i], [kenyataan,penjelasan]=S(q), dijawab=K.mod==="maklum", A=K.akhir;
+  let kelasB="", kelasS="";
+  if(dijawab){ const betulB=q.a; kelasB=betulB?"tepat":(A.pilihan===true?"silap":"malap"); kelasS=!betulB?"tepat":(A.pilihan===false?"silap":"malap"); }
+  const offset = K.bermasa ? LILIT*(1-K.baki/MASA) : 0;
+  const akhir=K.i===JUMLAH-1;
+  const tajuk = !dijawab?"": A.pilihan===null?t("masa_tamat"): A.ok?(K.rentetan>=3?t("hebat",{n:K.rentetan}):t("tepat")):t("kurang");
+  kuizApp.innerHTML=`<div class="${baru?"flip":""}">
+    <div class="q-atas">
+      <div class="segmen" aria-hidden="true">${segmenHTML()}</div>
+      <div class="q-meta">
+        <span class="pill api ${dijawab&&A.ok&&K.rentetan>1?"panas":""}"><svg width="15" height="15" aria-hidden="true"><use href="#i-flame"/></svg>${K.rentetan}<span class="sr"> ${t("rentetan")}</span></span>
+        <span class="pill">${K.mata} ${t("mata")}</span>
+      </div>
+    </div>
+    <div class="q-tengah">
+      <div>
+        <div class="q-no">${t("soalan",{i:K.i+1,n:JUMLAH})} <span class="tag">${katLabel(q.kat)}</span></div>
+        <h3 class="q-teks" id="qTeks">${esc(kenyataan)}</h3>
+        <button class="dengar-kecil" type="button" id="btnDengarSoalan"><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg>${t("dengar")}</button>
+      </div>
+      ${K.bermasa?`<div class="cincin ${K.baki<=5?"bahaya":""}" id="cincin" role="timer" aria-label="${t("baki_masa")}">
+        <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="rgba(244,236,219,.14)" stroke-width="6"/>
+        <circle id="arkMasa" cx="38" cy="38" r="32" fill="none" stroke="${K.baki<=5?"#EC7466":"#D4AF5A"}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${LILIT}" stroke-dashoffset="${offset}"/></svg>
+        <span id="angkaMasa">${Math.ceil(K.baki)}</span></div>`:""}
+    </div>
+    <div class="jawapan" role="group" aria-labelledby="qTeks">
+      <button class="pilih b ${kelasB}" type="button" data-j="1" ${dijawab?"disabled":""}><kbd>B</kbd><span class="ik"><svg width="28" height="28" aria-hidden="true"><use href="#i-check"/></svg></span>${t("betul")}</button>
+      <button class="pilih s ${kelasS}" type="button" data-j="0" ${dijawab?"disabled":""}><kbd>S</kbd><span class="ik"><svg width="28" height="28" aria-hidden="true"><use href="#i-x"/></svg></span>${t("salah")}</button>
+    </div>
+    <div aria-live="polite">${dijawab?`
+      <div class="maklum ${A.ok?"ok":"ng"}">
+        <span class="ik"><svg width="22" height="22" aria-hidden="true"><use href="#${A.ok?"i-check":"i-x"}"/></svg></span>
+        <div><h4>${tajuk} ${A.ok?`<span class="mata">+${A.dapat} ${t("mata")}</span>`:""}</h4>
+        <p>${t("jfmt",{x:q.a?t("jb"):t("js")})} ${esc(penjelasan)}</p></div>
+      </div>
+      <div class="q-bawah">
+        <button class="dengar-kecil" type="button" id="btnDengarPenjelasan"><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg>${t("dengar_s")}</button>
+        <button class="btn btn-emas" type="button" id="btnTerus">${akhir?t("lihat_kep"):t("seterusnya")} <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>`:""}</div>
+  </div>`;
+  kuizApp.querySelectorAll(".pilih").forEach(b=>b.onclick=()=>jawab(b.dataset.j==="1"));
+  const noQ=SOALAN.indexOf(q)+1;
+  document.getElementById("btnDengarSoalan").onclick=()=>cakap(`q${noQ}.mp3`,kenyataan);
+  if(dijawab){
+    document.getElementById("btnDengarPenjelasan").onclick=()=>cakap(`s${noQ}.mp3`,t("jfmt",{x:q.a?t("jb"):t("js")}).replace(/<\/?b>/g,"")+" "+penjelasan);
+    const b=document.getElementById("btnTerus"); b.onclick=teruskan; b.focus({preventScroll:true});
+  }
+  if(baru && K.mod==="soalan") mulaPemasa();
+}
+function mulaPemasa(){
+  clearInterval(K.pemasa); K.baki=MASA; if(!K.bermasa) return;
+  K.mula=performance.now();
+  K.pemasa=setInterval(()=>{
+    K.baki=Math.max(0,MASA-(performance.now()-K.mula)/1000);
+    const ark=document.getElementById("arkMasa"), ang=document.getElementById("angkaMasa"), cin=document.getElementById("cincin");
+    if(ark){ ark.setAttribute("stroke-dashoffset",LILIT*(1-K.baki/MASA)); ark.setAttribute("stroke",K.baki<=5?"#EC7466":"#D4AF5A"); }
+    if(ang) ang.textContent=Math.ceil(K.baki);
+    if(cin) cin.classList.toggle("bahaya",K.baki<=5);
+    if(K.baki<=0){ clearInterval(K.pemasa); jawab(null); }
+  },100);
+}
+function jawab(pilihan){
+  if(K.mod!=="soalan") return;
+  clearInterval(K.pemasa); hentiSuara();
+  const q=K.urutan[K.i], ok=pilihan===q.a; let dapat=0;
+  if(ok){ K.betul++; K.rentetan++; K.rentetanTerbaik=Math.max(K.rentetanTerbaik,K.rentetan);
+    dapat=100+(K.bermasa?Math.round(K.baki/MASA*50):0)+Math.min(100,(K.rentetan-1)*20); K.mata+=dapat; bunyi("betul");
+  } else { K.rentetan=0; bunyi("salah"); }
+  K.rekod[K.i]={ok,pilihan}; K.akhir={ok,pilihan,dapat}; K.mod="maklum";
+  renderSoalan(false);
+}
+function teruskan(){
+  if(K.mod!=="maklum") return; hentiSuara();
+  K.i++; K.akhir=null;
+  if(K.i>=JUMLAH) renderKeputusan(true); else { K.mod="soalan"; renderSoalan(true); }
+}
+function renderKeputusan(baru){
+  K.mod="keputusan";
+  const pct=K.betul/JUMLAH, aras=pct>=.9?3:pct>=.7?2:pct>=.5?1:0;
+  if(baru){ K.lamaTerbaik=terbaik(); K.rekodBaru=K.mata>K.lamaTerbaik; if(K.rekodBaru){ try{ localStorage.setItem("warisanAR_terbaik",K.mata); }catch(e){} } }
+  const st=[0,1,2].map(n=>`<svg class="${n<aras?"on":""}" aria-hidden="true" fill="${n<aras?"#D4AF5A":"rgba(244,236,219,.15)"}"><use href="#i-star"/></svg>`).join("");
+  kuizApp.innerHTML=`<div class="keputusan ${baru?"flip":""}">
+    <div class="bintang" role="img" aria-label="${t("bintang",{n:aras})}">${st}</div>
+    <span class="gelaran">${t("gl"+aras)}</span>
+    <div class="skor-besar">${K.mata}</div>
+    <h3>${t("kep_betul",{b:K.betul,n:JUMLAH})}</h3>
+    <p style="color:var(--teks-krim);max-width:52ch">${t("al"+aras)}${K.rekodBaru?t("rekod"):""}</p>
+    <div class="ringkasan">
+      <div><b>${Math.round(pct*100)}%</b><span>${t("ketepatan")}</span></div>
+      <div><b>${K.rentetanTerbaik}</b><span>${t("rentetan_terbaik")}</span></div>
+      <div><b>${Math.max(K.mata,K.lamaTerbaik||0)}</b><span>${t("skor_terbaik")}</span></div>
+    </div>
+    <div class="cta" style="justify-content:center;margin-top:8px">
+      <button class="btn btn-emas" type="button" id="ulangKuiz">${t("cuba")}</button>
+      <a class="btn btn-garis" href="#koleksi">${t("teroka")}</a>
+    </div>
+    <details class="semakan">
+      <summary>${t("semak")}</summary>
+      <ol>${K.urutan.map((q,j)=>{ const r=K.rekod[j], [k]=S(q);
+        const ket = r.pilihan===null?` · ${t("masa_tamat_k")}`:r.ok?"":` · ${t("anda_pilih",{x:r.pilihan?t("jb"):t("js")})}`;
+        return `<li><span class="tanda ${r.ok?"ok":"ng"}"><svg width="14" height="14" aria-hidden="true"><use href="#${r.ok?"i-check":"i-x"}"/></svg></span>
+        <span>${esc(k)}<small>${t("jfmt",{x:q.a?t("jb"):t("js")}).replace(/[.。]$/,"")}${ket}</small></span></li>`; }).join("")}</ol>
+    </details>
+  </div>`;
+  document.getElementById("ulangKuiz").onclick=mulaKuiz;
+  if(baru){ document.getElementById("ulangKuiz").focus({preventScroll:true}); bunyi("tamat"); if(pct>=.7) konfeti(); }
+}
+function konfeti(){
+  if(kurangGerak) return;
+  const c=document.getElementById("konfeti"), kad=document.getElementById("kuizKad"), dpr=Math.min(window.devicePixelRatio,2);
+  c.width=kad.clientWidth*dpr; c.height=kad.clientHeight*dpr; const x=c.getContext("2d"); x.scale(dpr,dpr);
+  const W=kad.clientWidth, H=kad.clientHeight, warna=["#D4AF5A","#E9CF8A","#46BE86","#F4ECDB","#7EA2EE"];
+  const p=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*120,y:120,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:Math.random()*7+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:warna[Math.random()*warna.length|0]}));
+  const t0=performance.now();
+  (function lukis(tm){ x.clearRect(0,0,W,H);
+    p.forEach(o=>{ o.vy+=.22; o.vx*=.99; o.x+=o.vx; o.y+=o.vy; o.r+=o.vr; x.save(); x.translate(o.x,o.y); x.rotate(o.r); x.fillStyle=o.c; x.fillRect(-o.s/2,-o.s/2,o.s,o.s*.6); x.restore(); });
+    if(tm-t0<3200) requestAnimationFrame(lukis); else x.clearRect(0,0,W,H); })(t0);
+}
+
+/* Papan kekunci */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ if(qrDialog.classList.contains("buka")){ tutupQRBesar(); return; } if(modal.classList.contains("buka")){ tutupPemapar(); return; } if(navUtama.classList.contains("buka")){ btnMenu.click(); return; } }
+  if(modal.classList.contains("buka")||qrDialog.classList.contains("buka")||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+  const kotak=document.getElementById("kuizKad").getBoundingClientRect();
+  if(kotak.bottom<0||kotak.top>window.innerHeight) return;
+  const k=e.key.toLowerCase();
+  if(K.mod==="soalan"&&(k==="b"||k==="s")){ e.preventDefault(); jawab(k==="b"); }
+});
+
+/* =====================================================================
+   11. MULA
+   ===================================================================== */
+renderSemua();
+tunjukHero(DATA.findIndex(d=>d.id==="canggung"));
+function bacaHash(){ const h=decodeURIComponent(location.hash.slice(1)); if(DATA.some(d=>d.id===h)){ if(!(semasa&&semasa.id===h&&modal.classList.contains("buka"))) bukaPemapar(h,true); } }
+window.addEventListener("hashchange",bacaHash);
+bacaHash();
+</script>
+</body>
+</html>

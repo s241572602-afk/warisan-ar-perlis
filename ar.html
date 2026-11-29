@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0D1730">
+<title>Warisan AR di Perlis · Kamera AR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1730'/%3E%3Cpath d='M32 10l18 12v20L32 54 14 42V22z' fill='none' stroke='%23D4AF5A' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --malam:#0D1730;--malam-2:#14223F;--malam-3:#1B2D52;
+  --emas:#D4AF5A;--emas-2:#E9CF8A;--krim:#F4ECDB;--redup:#B8B2A4;--hijau:#46BE86;--merah:#EC7466;
+  --kaca:rgba(13,23,48,.78);--garis:rgba(212,175,90,.32);
+  --f-papar:"Cormorant Garamond","Noto Sans SC","Noto Sans Tamil",Georgia,serif;
+  --f-isi:"Manrope","Noto Sans Tamil","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --atas:env(safe-area-inset-top,0px);--bawah:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#000}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--krim);font-family:var(--f-isi);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--emas-2);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Skrin mula ---------- */
+#mula{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#1B2D52 0%,#0D1730 60%,#080F22 100%);
+  background-image:repeating-linear-gradient(45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(212,175,90,.05) 0 1px,transparent 1px 26px),radial-gradient(120% 80% at 50% 0%,#1B2D52 0%,#0D1730 60%,#080F22 100%);
+  padding:calc(var(--atas) + 16px) 18px calc(var(--bawah) + 24px)}
+.mula-wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.bar-atas{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jenama{display:flex;align-items:center;gap:10px;text-decoration:none}
+.jenama svg{flex:none}
+.jenama b{white-space:nowrap;font-family:var(--f-papar);font-size:20px;font-weight:700;letter-spacing:.01em;line-height:1.1}
+.jenama small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--emas);font-weight:700}
+.bahasa{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid var(--garis);border-radius:999px;padding:3px}
+.bahasa button{min-width:36px;height:34px;padding:0 9px;border-radius:999px;font-size:12.5px;white-space:nowrap;font-weight:800;color:var(--redup)}
+.bahasa button[aria-pressed="true"]{background:var(--emas);color:#1a1405}
+.kad-model{position:relative;border-radius:22px;overflow:hidden;background:var(--malam-2);border:1px solid var(--garis);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.kad-model img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1B2D52}
+.kad-model .lapis{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(8,15,34,.92) 55%)}
+.kat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--emas);font-weight:800}
+:lang(zh) .kat,:lang(ta) .kat{letter-spacing:.04em}
+.kad-model h1{font-family:var(--f-papar);font-size:34px;line-height:1.05;margin:4px 0 2px;font-weight:700}
+.kad-model p{margin:0;color:var(--krim);opacity:.85;font-size:14px}
+.lokasi{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--emas-2);font-weight:700}
+.langkah{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.langkah li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;font-size:15px}
+.langkah li span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,90,.16);color:var(--emas-2);font-weight:800;font-size:14px}
+.btn-utama{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;background:linear-gradient(180deg,#E9CF8A,#D4AF5A);color:#1a1405;font-weight:800;font-size:18px;box-shadow:0 10px 28px rgba(212,175,90,.35);position:relative;overflow:hidden}
+.btn-utama:active{transform:translateY(1px)}
+.btn-utama .isi-muat{position:absolute;left:0;bottom:0;height:4px;background:#7A5A12;transition:width .25s}
+.btn-kedua{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1px solid var(--garis);background:rgba(255,255,255,.04);font-weight:700;font-size:15px;color:var(--krim);text-decoration:none;flex:1}
+.baris{display:flex;gap:10px}
+.nota{font-size:13px;color:var(--redup);text-align:center;margin:0}
+.nota-muat{font-size:13px;color:var(--emas-2);text-align:center;margin:-6px 0 0;min-height:20px;font-variant-numeric:tabular-nums}
+
+/* ---------- Grid pilih warisan ---------- */
+.grid-pilih{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid-pilih button{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--malam-2);text-align:left;padding:0}
+.grid-pilih button[aria-current="true"]{border-color:var(--emas);box-shadow:0 0 0 2px var(--emas) inset}
+.grid-pilih img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.grid-pilih span{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;font-size:13px;font-weight:800;line-height:1.2;background:linear-gradient(transparent,rgba(8,15,34,.95))}
+h2.tajuk-kecil{font-family:var(--f-papar);font-size:24px;margin:6px 0 0;font-weight:700}
+
+/* ---------- HUD AR ---------- */
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+#hud > *{pointer-events:auto}
+.hud-atas{position:absolute;left:0;right:0;top:0;padding:calc(var(--atas) + 10px) 12px 30px;display:flex;align-items:center;gap:8px;background:linear-gradient(rgba(8,15,34,.72),transparent);pointer-events:none}
+.hud-atas > *{pointer-events:auto}
+.bulat{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--kaca);border:1px solid var(--garis);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hud-tajuk{flex:1;min-width:0;text-align:center}
+.hud-tajuk b{display:block;font-family:var(--f-papar);font-size:22px;line-height:1.1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hud-tajuk small{font-size:12px;color:var(--emas-2);font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.btn-bahasa{min-width:44px;width:auto;padding:0 12px;border-radius:999px;font-weight:800;font-size:13px}
+#status{position:absolute;left:50%;top:calc(var(--atas) + 72px);transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--kaca);border:1px solid var(--garis);font-weight:700;font-size:14px;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+#status i{width:10px;height:10px;border-radius:50%;background:var(--emas);box-shadow:0 0 0 0 rgba(212,175,90,.7);animation:denyut 1.4s infinite}
+#status.jumpa{border-color:rgba(70,190,134,.6);background:rgba(17,58,42,.82)}
+#status.jumpa i{background:var(--hijau);animation:none}
+#status.ralat{border-color:rgba(236,116,102,.6);background:rgba(70,20,20,.85);white-space:normal;max-width:90vw;text-align:left}
+#status.ralat i{background:var(--merah);animation:none}
+@keyframes denyut{0%{box-shadow:0 0 0 0 rgba(212,175,90,.7)}70%{box-shadow:0 0 0 10px rgba(212,175,90,0)}100%{box-shadow:0 0 0 0 rgba(212,175,90,0)}}
+
+/* bingkai imbas */
+#bingkai{position:absolute;left:50%;top:50%;width:min(62vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .35s}
+#bingkai.sembunyi{opacity:0}
+#bingkai::before,#bingkai::after,#bingkai span::before,#bingkai span::after{content:"";position:absolute;width:38px;height:38px;border:4px solid var(--emas-2);filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
+#bingkai::before{left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+#bingkai::after{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+#bingkai span::before{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+#bingkai span::after{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+#bingkai em{position:absolute;left:8%;right:8%;height:2px;top:10%;background:linear-gradient(90deg,transparent,var(--emas-2),transparent);animation:imbas 2.2s ease-in-out infinite alternate;box-shadow:0 0 12px var(--emas)}
+@keyframes imbas{to{top:90%}}
+#petunjuk{position:absolute;left:16px;right:16px;bottom:calc(var(--bawah) + 118px);margin:0 auto;max-width:440px;padding:12px 14px;border-radius:14px;background:var(--kaca);border:1px solid var(--garis);font-size:14px;display:flex;gap:10px;align-items:flex-start;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#petunjuk button{margin-left:auto;flex:none;font-weight:800;color:var(--emas-2);font-size:13px;padding:2px 4px}
+
+/* muat model */
+#muat{position:absolute;left:50%;bottom:calc(var(--bawah) + 122px);transform:translateX(-50%);width:min(80vw,320px);padding:10px 14px;border-radius:14px;background:var(--kaca);border:1px solid var(--garis);font-size:13px;font-weight:700;backdrop-filter:blur(10px)}
+#muat .trek{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:7px;overflow:hidden}
+#muat .trek b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emas),var(--emas-2));transition:width .2s}
+
+/* dok bawah */
+.dok{position:absolute;left:0;right:0;bottom:0;padding:16px 10px calc(var(--bawah) + 12px);background:linear-gradient(transparent,rgba(8,15,34,.85) 40%)}
+.dok-isi{display:flex;justify-content:safe center;gap:5px;max-width:560px;margin:0 auto;overflow-x:auto;scrollbar-width:none;padding:2px}
+.dok-isi::-webkit-scrollbar{display:none}
+.dbtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;padding:8px 5px 7px;border-radius:16px;background:var(--kaca);border:1px solid rgba(255,255,255,.1);font-size:11.5px;font-weight:700;color:var(--krim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dbtn svg{width:24px;height:24px}
+.dbtn > span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:lang(ta) .dbtn,:lang(ta) .saiz button{font-size:10px}
+.dbtn[aria-pressed="true"]{background:rgba(212,175,90,.22);border-color:var(--emas);color:var(--emas-2)}
+.dbtn.utama{background:linear-gradient(180deg,#E9CF8A,#D4AF5A);color:#1a1405;border-color:transparent}
+.dbtn:disabled{opacity:.4}
+.saiz{display:flex;flex-direction:row;padding:0;overflow:hidden;min-width:0}
+.saiz button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 7px 7px;font-size:11.5px;font-weight:700}
+.saiz button+button{border-left:1px solid rgba(255,255,255,.1)}
+
+/* lembaran bawah */
+.latar{position:fixed;inset:0;z-index:60;background:rgba(4,8,20,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.latar.buka{opacity:1;pointer-events:auto}
+.lembaran{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;background:var(--malam);background-image:repeating-linear-gradient(45deg,rgba(212,175,90,.04) 0 1px,transparent 1px 26px);border-radius:24px 24px 0 0;border-top:1px solid var(--garis);box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-width:640px;margin:0 auto}
+.lembaran.buka{transform:none}
+.pemegang{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);margin:10px auto 4px;flex:none}
+.l-kepala{display:flex;align-items:flex-start;gap:12px;padding:6px 18px 12px;flex:none}
+.l-kepala h2{font-family:var(--f-papar);font-size:30px;line-height:1.05;margin:2px 0 4px;font-weight:700}
+.l-kepala .bulat{margin-left:auto}
+.l-isi{overflow-y:auto;padding:0 18px calc(var(--bawah) + 22px);-webkit-overflow-scrolling:touch}
+.l-isi p{margin:0 0 14px}
+.l-isi h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--emas);margin:20px 0 10px;font-weight:800}
+:lang(zh) .l-isi h3,:lang(ta) .l-isi h3{letter-spacing:.04em}
+.fakta{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fakta li{display:flex;gap:10px;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:15px}
+.fakta li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;transform:rotate(45deg);background:var(--emas)}
+.tahu{padding:14px 16px;border-radius:14px;background:rgba(212,175,90,.12);border:1px solid var(--garis);font-size:15px}
+.tahu b{display:block;color:var(--emas-2);font-size:13px;margin-bottom:3px}
+.video{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.08)}
+.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .main{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+.video .main span{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,90,.95);color:#1a1405;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.video-kaki{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--redup)}
+.video-kaki a{color:var(--emas-2);font-weight:800;text-decoration:none;white-space:nowrap}
+.penanda-img{display:block;width:min(70vw,280px);margin:4px auto 14px;border-radius:12px;background:#fff;padding:10px}
+
+/* toast */
+#toast{position:fixed;left:50%;top:calc(var(--atas) + 124px);z-index:70;transform:translate(-50%,-10px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:12px;background:rgba(20,34,63,.95);border:1px solid var(--garis);font-weight:700;font-size:14px;transition:.25s;max-width:88vw;text-align:center}
+#toast.tunjuk{opacity:1;transform:translate(-50%,0)}
+
+/* mod uji */
+.lencana-uji{position:fixed;right:12px;top:calc(var(--atas) + 120px);z-index:21;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 8px;border-radius:8px;background:rgba(212,175,90,.2);color:var(--emas-2);border:1px solid var(--garis)}
+@media (prefers-reduced-motion:reduce){#bingkai em,#status i{animation:none}.lembaran,.latar{transition:none}}
+@media (min-width:900px){.dbtn{min-width:72px}}
+/* AR.js memaksa video ke belakang */
+body > video{z-index:-2!important}
+a-scene{z-index:0}
+</style>
+</head>
+<body>
+
+<!-- ============ SKRIN MULA ============ -->
+<section id="mula" aria-labelledby="mNama">
+  <div class="mula-wrap">
+    <div class="bar-atas">
+      <a class="jenama" href="index.html" aria-label="Warisan AR di Perlis">
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14223F"/><path d="M32 10l18 12v20L32 54 14 42V22z" fill="none" stroke="#D4AF5A" stroke-width="4"/><path d="M32 22l8 5v10l-8 5-8-5V27z" fill="#D4AF5A"/></svg>
+        <span><small data-t="eyebrow"></small><b>Warisan AR di Perlis</b></span>
+      </a>
+      <div class="bahasa" role="group" aria-label="Bahasa"></div>
+    </div>
+
+    <article class="kad-model">
+      <img id="mPoster" alt="">
+      <div class="lapis">
+        <span class="kat" id="mKat"></span>
+        <h1 id="mNama"></h1>
+        <span class="lokasi"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="mLokasi"></span></span>
+        <p id="mRingkas"></p>
+      </div>
+    </article>
+
+    <ol class="langkah">
+      <li><span>1</span><div data-t="l1"></div></li>
+      <li><span>2</span><div data-t="l2"></div></li>
+      <li><span>3</span><div data-t="l3"></div></li>
+    </ol>
+
+    <button class="btn-utama" id="btnMula" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7l5 3v4l-5 3-5-3v-4z"/></svg>
+      <span data-t="mula"></span>
+      <i class="isi-muat" id="mulaMuat" style="width:0"></i>
+    </button>
+    <p class="nota-muat" id="notaMuat" aria-live="polite"></p>
+    <div class="baris">
+      <button class="btn-kedua" type="button" data-buka="lPenanda">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8"/></svg>
+        <span data-t="lihat_penanda"></span></button>
+      <a class="btn-kedua" href="index.html#koleksi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-t="utama"></span></a>
+    </div>
+
+    <h2 class="tajuk-kecil" data-t="pilih"></h2>
+    <div class="grid-pilih" id="gridPilih"></div>
+    <p class="nota" data-t="nota_https"></p>
+  </div>
+</section>
+
+<!-- ============ HUD AR ============ -->
+<div id="hud" hidden>
+  <div class="hud-atas">
+    <button class="bulat" type="button" id="btnKembali" data-label="kembali">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="hud-tajuk"><b id="hNama"></b><small id="hLokasi"></small></div>
+    <button class="bulat" type="button" data-buka="lPilih" data-label="tukar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="bulat btn-bahasa" type="button" id="btnBahasa" data-label="bahasa"></button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"><i></i><span></span></div>
+  <div id="bingkai" aria-hidden="true"><span></span><em></em></div>
+
+  <div id="muat" hidden><span id="muatTeks"></span><div class="trek"><b id="muatBar"></b></div></div>
+  <div id="petunjuk" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9CF8A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span data-t="petunjuk"></span><button type="button" data-buka="lPenanda" data-t="lihat"></button>
+  </div>
+
+  <div class="dok">
+    <div class="dok-isi">
+      <button class="dbtn utama" type="button" id="bAnim" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="ikAnim"></svg><span data-t="animasi"></span></button>
+      <button class="dbtn" type="button" id="bMuzik" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-t="muzik"></span></button>
+      <button class="dbtn" type="button" id="bNarasi" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span data-t="narasi"></span></button>
+      <button class="dbtn" type="button" data-buka="lInfo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg><span data-t="info"></span></button>
+      <div class="dbtn saiz">
+        <button type="button" id="bKecil" data-label="kecil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg><span>−</span></button>
+        <button type="button" id="bBesar" data-label="besar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg><span>+</span></button>
+      </div>
+      <button class="dbtn" type="button" id="bPutar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span data-t="putar"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LEMBARAN ============ -->
+<div class="latar" id="latar"></div>
+
+<section class="lembaran" id="lInfo" role="dialog" aria-modal="true" aria-labelledby="iNama" tabindex="-1">
+  <div class="pemegang"></div>
+  <div class="l-kepala">
+    <div><span class="kat" id="iKat"></span><h2 id="iNama"></h2><span class="lokasi" id="iLokasi"></span></div>
+    <button class="bulat" type="button" data-tutup data-label="tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="l-isi">
+    <p id="iDesc"></p>
+    <h3 data-t="fakta"></h3>
+    <ul class="fakta" id="iFakta"></ul>
+    <h3 data-t="tahu"></h3>
+    <div class="tahu" id="iTahu"></div>
+    <h3 data-t="video"></h3>
+    <div class="video" id="iVideo"></div>
+    <div class="video-kaki"><span id="iSumber"></span><a id="iYT" target="_blank" rel="noopener"><span data-t="tonton"></span> ↗</a></div>
+  </div>
+</section>
+
+<section class="lembaran" id="lPenanda" role="dialog" aria-modal="true" aria-labelledby="pTajuk" tabindex="-1">
+  <div class="pemegang"></div>
+  <div class="l-kepala">
+    <div><span class="kat">AR · Hiro</span><h2 id="pTajuk" data-t="penanda_h"></h2></div>
+    <button class="bulat" type="button" data-tutup data-label="tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="l-isi">
+    <img class="penanda-img" src="marker-hiro.jpg" alt="Penanda Hiro">
+    <p data-t="penanda_p"></p>
+    <a class="btn-utama" href="marker-hiro.jpg" download="penanda-hiro-warisan-ar.jpg" style="text-decoration:none;font-size:16px;min-height:52px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-t="muat_turun"></span></a>
+  </div>
+</section>
+
+<section class="lembaran" id="lPilih" role="dialog" aria-modal="true" aria-labelledby="sTajuk" tabindex="-1">
+  <div class="pemegang"></div>
+  <div class="l-kepala">
+    <div><span class="kat">Warisan AR di Perlis</span><h2 id="sTajuk" data-t="pilih"></h2></div>
+    <button class="bulat" type="button" data-tutup data-label="tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="l-isi"><div class="grid-pilih" id="gridPilih2" style="grid-template-columns:repeat(3,1fr)"></div></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data-warisan.js"></script>
+<script src="lib/aframe.min.js"></script>
+<script src="lib/aframe-extras.min.js"></script>
+<script>
+/* =========================================================
+   Warisan AR di Perlis — halaman kamera AR (penanda Hiro)
+   ========================================================= */
+const UI = {
+ ms:{eyebrow:"Realiti Terimbuh",l1:"Tekan <b>Mulakan AR</b> dan benarkan akses kamera.",l2:"Halakan kamera ke <b>penanda Hiro</b> di belakang kad.",l3:"Pastikan seluruh penanda kelihatan dan kawasan cukup terang.",
+  mula:"Mulakan AR",lihat_penanda:"Lihat penanda",utama:"Laman utama",pilih:"Pilih warisan",nota_https:"Kamera hanya berfungsi melalui sambungan selamat (https). Gunakan Chrome atau Safari terkini.",
+  cari:"Halakan kamera ke penanda Hiro",jumpa:"Penanda dikesan",pratonton:"Mod pratonton (tanpa penanda)",
+  muat:"Memuatkan model 3D… {p}",siap:"Model sedia",kamera_gagal:"Kamera tidak dapat dibuka. Benarkan akses kamera dalam tetapan pelayar, kemudian muat semula halaman.",
+  petunjuk:"Sukar dikesan? Gerakkan telefon perlahan-lahan, elakkan silau cahaya dan pastikan bingkai hitam penanda kelihatan sepenuhnya.",lihat:"Lihat",
+  animasi:"Animasi",jeda:"Jeda",muzik:"Muzik",narasi:"Narasi",info:"Info",putar:"Putar",tukar:"Tukar warisan",kembali:"Kembali",bahasa:"Tukar bahasa",kecil:"Kecilkan model",besar:"Besarkan model",tutup:"Tutup",
+  fakta:"Fakta menarik",tahu:"Tahukah anda?",video:"Video berkaitan",tonton:"Tonton di YouTube",sumber:"Sumber: {s}",main_video:"Mainkan video",
+  penanda_h:"Penanda AR",penanda_p:"Cetak penanda ini atau paparkannya pada skrin peranti lain. Kemudian halakan kamera telefon anda ke arahnya untuk memaparkan model 3D.",muat_turun:"Muat turun penanda",
+  t_muzik1:"Muzik tarian dimainkan",t_muzik0:"Muzik dihentikan",t_narasi1:"Narasi sedang dimainkan",t_narasi0:"Narasi dihentikan",t_putar1:"Putaran automatik dihidupkan",t_putar0:"Putaran automatik dimatikan",
+  t_lencana:"Lencana diperoleh: {x}",ralat_model:"Model gagal dimuatkan. Semak sambungan internet dan cuba lagi.",t_seret:"Seret untuk memutar, cubit untuk mengubah saiz",
+  kat:{tempat:"Tempat Bersejarah",seni:"Seni Persembahan",muzik:"Muzik Tradisional",busana:"Busana & Hasil Bumi"}},
+ en:{eyebrow:"Augmented Reality",l1:"Tap <b>Start AR</b> and allow camera access.",l2:"Point the camera at the <b>Hiro marker</b> on the back of the card.",l3:"Keep the whole marker in view and make sure the area is well lit.",
+  mula:"Start AR",lihat_penanda:"View marker",utama:"Home",pilih:"Choose a heritage",nota_https:"The camera only works over a secure connection (https). Use an up-to-date Chrome or Safari.",
+  cari:"Point the camera at the Hiro marker",jumpa:"Marker detected",pratonton:"Preview mode (no marker)",
+  muat:"Loading 3D model… {p}",siap:"Model ready",kamera_gagal:"The camera could not be opened. Allow camera access in your browser settings, then reload the page.",
+  petunjuk:"Having trouble? Move the phone slowly, avoid glare and keep the marker's black border fully visible.",lihat:"View",
+  animasi:"Animate",jeda:"Pause",muzik:"Music",narasi:"Narration",info:"Info",putar:"Rotate",tukar:"Switch heritage",kembali:"Back",bahasa:"Change language",kecil:"Make model smaller",besar:"Make model larger",tutup:"Close",
+  fakta:"Interesting facts",tahu:"Did you know?",video:"Related video",tonton:"Watch on YouTube",sumber:"Source: {s}",main_video:"Play video",
+  penanda_h:"AR marker",penanda_p:"Print this marker or show it on another device's screen, then point your phone camera at it to display the 3D model.",muat_turun:"Download marker",
+  t_muzik1:"Dance music playing",t_muzik0:"Music stopped",t_narasi1:"Narration playing",t_narasi0:"Narration stopped",t_putar1:"Auto-rotate on",t_putar0:"Auto-rotate off",
+  t_lencana:"Badge earned: {x}",ralat_model:"The model failed to load. Check your internet connection and try again.",t_seret:"Drag to rotate, pinch to resize",
+  kat:{tempat:"Historic Places",seni:"Performing Arts",muzik:"Traditional Music",busana:"Attire & Produce"}},
+ zh:{eyebrow:"增强现实",l1:"点击<b>开始 AR</b>并允许使用相机。",l2:"将相机对准卡片背面的 <b>Hiro 标记</b>。",l3:"确保整个标记都在画面内，并且光线充足。",
+  mula:"开始 AR",lihat_penanda:"查看标记",utama:"主页",pilih:"选择文化遗产",nota_https:"相机只能在安全连接（https）下使用。请使用最新版 Chrome 或 Safari。",
+  cari:"请将相机对准 Hiro 标记",jumpa:"已识别标记",pratonton:"预览模式（无标记）",
+  muat:"正在加载 3D 模型… {p}",siap:"模型已就绪",kamera_gagal:"无法打开相机。请在浏览器设置中允许相机权限，然后重新加载页面。",
+  petunjuk:"识别困难？请缓慢移动手机，避免反光，并让标记的黑色边框完整出现在画面中。",lihat:"查看",
+  animasi:"动画",jeda:"暂停",muzik:"音乐",narasi:"解说",info:"资料",putar:"旋转",tukar:"切换文化遗产",kembali:"返回",bahasa:"切换语言",kecil:"缩小模型",besar:"放大模型",tutup:"关闭",
+  fakta:"有趣的事实",tahu:"你知道吗？",video:"相关视频",tonton:"在 YouTube 观看",sumber:"来源：{s}",main_video:"播放视频",
+  penanda_h:"AR 标记",penanda_p:"打印此标记或在另一部设备的屏幕上显示，然后将手机相机对准它，即可显示 3D 模型。",muat_turun:"下载标记",
+  t_muzik1:"正在播放舞蹈音乐",t_muzik0:"音乐已停止",t_narasi1:"正在播放解说",t_narasi0:"解说已停止",t_putar1:"已开启自动旋转",t_putar0:"已关闭自动旋转",
+  t_lencana:"获得徽章：{x}",ralat_model:"模型加载失败。请检查网络连接后重试。",t_seret:"拖动可旋转，双指缩放可调整大小",
+  kat:{tempat:"历史景点",seni:"表演艺术",muzik:"传统音乐",busana:"服饰与农产品"}},
+ ta:{eyebrow:"மேம்படுத்தப்பட்ட மெய்ம்மை",l1:"<b>AR-ஐத் தொடங்கு</b> என்பதைத் தட்டி, கேமரா அனுமதியை வழங்கவும்.",l2:"அட்டையின் பின்புறமுள்ள <b>Hiro குறியை</b> நோக்கிக் கேமராவைக் காட்டவும்.",l3:"குறி முழுமையாகத் தெரிவதையும் போதிய வெளிச்சம் இருப்பதையும் உறுதிசெய்யவும்.",
+  mula:"AR-ஐத் தொடங்கு",lihat_penanda:"குறியைக் காண்க",utama:"முகப்பு",pilih:"மரபைத் தேர்ந்தெடுக்கவும்",nota_https:"கேமரா பாதுகாப்பான இணைப்பில் (https) மட்டுமே இயங்கும். புதிய Chrome அல்லது Safari-ஐப் பயன்படுத்தவும்.",
+  cari:"கேமராவை Hiro குறியை நோக்கிக் காட்டவும்",jumpa:"குறி கண்டறியப்பட்டது",pratonton:"முன்னோட்டப் பயன்முறை (குறி இல்லை)",
+  muat:"3D மாதிரி ஏற்றப்படுகிறது… {p}",siap:"மாதிரி தயார்",kamera_gagal:"கேமராவைத் திறக்க முடியவில்லை. உலாவி அமைப்புகளில் கேமரா அனுமதியை வழங்கி, பக்கத்தை மீண்டும் ஏற்றவும்.",
+  petunjuk:"கண்டறிவதில் சிரமமா? தொலைபேசியை மெதுவாக நகர்த்தி, ஒளிப் பிரதிபலிப்பைத் தவிர்த்து, குறியின் கருப்பு விளிம்பு முழுமையாகத் தெரியும்படி வைக்கவும்.",lihat:"காண்க",
+  animasi:"அசைவூட்டம்",jeda:"இடைநிறுத்து",muzik:"இசை",narasi:"விவரணை",info:"தகவல்",putar:"சுழற்று",tukar:"மரபை மாற்று",kembali:"பின்செல்",bahasa:"மொழியை மாற்று",kecil:"மாதிரியைச் சிறிதாக்கு",besar:"மாதிரியைப் பெரிதாக்கு",tutup:"மூடு",
+  fakta:"சுவையான தகவல்கள்",tahu:"உங்களுக்குத் தெரியுமா?",video:"தொடர்புடைய காணொளி",tonton:"YouTube-இல் பார்க்க",sumber:"மூலம்: {s}",main_video:"காணொளியை இயக்கு",
+  penanda_h:"AR குறி",penanda_p:"இந்தக் குறியை அச்சிடவும் அல்லது மற்றொரு சாதனத்தின் திரையில் காட்டவும். பின்னர் 3D மாதிரியைக் காண தொலைபேசி கேமராவை அதை நோக்கிக் காட்டவும்.",muat_turun:"குறியைப் பதிவிறக்கு",
+  t_muzik1:"நடன இசை ஒலிக்கிறது",t_muzik0:"இசை நிறுத்தப்பட்டது",t_narasi1:"விவரணை ஒலிக்கிறது",t_narasi0:"விவரணை நிறுத்தப்பட்டது",t_putar1:"தானியங்கிச் சுழற்சி இயக்கப்பட்டது",t_putar0:"தானியங்கிச் சுழற்சி நிறுத்தப்பட்டது",
+  t_lencana:"பதக்கம் பெற்றீர்கள்: {x}",ralat_model:"மாதிரியை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",t_seret:"சுழற்ற இழுக்கவும், அளவை மாற்ற இரு விரல்களால் கிள்ளவும்",
+  kat:{tempat:"வரலாற்றுத் தலங்கள்",seni:"நிகழ்த்துக் கலைகள்",muzik:"பாரம்பரிய இசை",busana:"உடையும் விளைபொருளும்"}}
+};
+const LANGS=[["ms","BM"],["en","EN"],["zh","中文"],["ta","தமிழ்"]];
+const Q=new URLSearchParams(location.search);
+const UJI=Q.has("uji");                    // mod pratonton tanpa kamera/penanda
+const $=s=>document.querySelector(s);
+const byId=Object.fromEntries(DATA.map(d=>[d.id,d]));
+let lang=(Q.get("lang")||localStorage.getItem("warisanAR_bahasa")||"ms"); if(!UI[lang]) lang="ms";
+let id=Q.get("m"); if(!byId[id]) id=DATA[0].id;
+const S={dalamAR:false,jumpa:false,anim:true,muzik:false,narasi:false,putar:false,skala:1,sudut:0,ada_anim:false,blob:null};
+const tx=(k,v={})=>{let s=UI[lang][k]??UI.ms[k]??k;for(const [a,b] of Object.entries(v))s=s.replace("{"+a+"}",b);return s};
+const D=()=>byId[id].t[lang]||byId[id].t.ms;
+
+/* ---------- Audio ---------- */
+const muzikEl=new Audio(); muzikEl.loop=true; muzikEl.preload="auto";
+const narasiEl=new Audio(); narasiEl.preload="none";
+narasiEl.addEventListener("ended",()=>{S.narasi=false;segarDok()});
+function sediaAudio(){
+  const m=(typeof MUZIK!=="undefined")&&MUZIK[id];
+  muzikEl.pause(); if(m){muzikEl.src=m;S.muzik=true}else{muzikEl.removeAttribute("src");S.muzik=false}
+  narasiEl.pause(); narasiEl.src=`audio/${lang}/${id}.mp3`; S.narasi=false;
+}
+function buka_kunci_audio(){ // panggil dalam gerak isyarat pengguna (iOS)
+  [muzikEl,narasiEl].forEach(a=>{ if(!a.src) return; const v=a.volume; a.volume=0; a.play().then(()=>{a.pause();a.volume=v}).catch(()=>{a.volume=v}); });
+}
+function kemasMuzik(){
+  const patut=S.muzik&&S.anim&&(S.jumpa||UJI)&&S.dalamAR&&!!muzikEl.src;
+  if(patut&&muzikEl.paused) muzikEl.play().catch(()=>{});
+  if(!patut&&!muzikEl.paused) muzikEl.pause();
+}
+
+/* ---------- Teks antara muka ---------- */
+function terapBahasa(){
+  document.documentElement.lang=lang==="zh"?"zh-Hans":lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=tx(e.dataset.t));
+  document.querySelectorAll("[data-label]").forEach(e=>{e.setAttribute("aria-label",tx(e.dataset.label));e.title=tx(e.dataset.label)});
+  document.querySelectorAll(".bahasa").forEach(g=>{g.innerHTML=LANGS.map(([k,n])=>`<button type="button" data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join("")});
+  $("#btnBahasa").textContent=LANGS.find(l=>l[0]===lang)[1];
+  isiModel(); binaGrid(); statusSegar(); segarDok();
+}
+function isiModel(){
+  const d=D(),k=byId[id].kat;
+  $("#mPoster").src=`poster/${id}.webp`; $("#mPoster").alt=d.nama;
+  $("#mKat").textContent=tx("kat")[k]; $("#mNama").textContent=d.nama; $("#mLokasi").textContent=d.lokasi; $("#mRingkas").textContent=d.ringkas;
+  $("#hNama").textContent=d.nama; $("#hLokasi").textContent=d.lokasi;
+  document.title=`${d.nama} · Warisan AR di Perlis`;
+  // info
+  $("#iKat").textContent=tx("kat")[k]; $("#iNama").textContent=d.nama; $("#iLokasi").textContent=d.lokasi;
+  $("#iDesc").textContent=d.desc;
+  $("#iFakta").innerHTML=d.fakta.map(f=>`<li>${esc(f)}</li>`).join("");
+  $("#iTahu").textContent=d.tahu;
+  const v=VIDEO[id];
+  if(!$("#iVideo").querySelector("iframe")||$("#iVideo").dataset.id!==v.id){
+    $("#iVideo").dataset.id=v.id;
+    $("#iVideo").innerHTML=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><button class="main" type="button" aria-label="${esc(tx("main_video"))}"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+  }
+  $("#iSumber").textContent=tx("sumber",{s:v.sumber});
+  $("#iYT").href=`https://www.youtube.com/watch?v=${v.id}`;
+  narasiEl.src=`audio/${lang}/${id}.mp3`; if(S.narasi){S.narasi=false;segarDok()}
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function binaGrid(){
+  const html=DATA.map(d=>{const t=d.t[lang]||d.t.ms;return `<button type="button" data-pilih="${d.id}" aria-current="${d.id===id}"><img src="poster/${d.id}.webp" alt="" loading="lazy"><span>${esc(t.nama)}</span></button>`}).join("");
+  $("#gridPilih").innerHTML=html; $("#gridPilih2").innerHTML=html;
+}
+let toastT; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("tunjuk");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("tunjuk"),2200)}
+
+/* ---------- Status ---------- */
+let ralatKamera=false, pTimer;
+function statusSegar(){
+  const st=$("#status");
+  st.classList.toggle("jumpa",S.jumpa||UJI); st.classList.toggle("ralat",ralatKamera);
+  st.querySelector("span").textContent= ralatKamera?tx("kamera_gagal"): UJI?tx("pratonton"): S.jumpa?tx("jumpa"):tx("cari");
+  $("#bingkai").classList.toggle("sembunyi",S.jumpa||UJI||ralatKamera);
+}
+function segarDok(){
+  const bA=$("#bAnim"); bA.setAttribute("aria-pressed",S.anim); bA.disabled=!S.ada_anim;
+  $("#ikAnim").innerHTML=S.anim?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+  bA.querySelector("span").textContent=tx("animasi"); bA.setAttribute("aria-label",S.anim?tx("jeda"):tx("animasi"));
+  const bM=$("#bMuzik"); bM.hidden=!muzikEl.src; bM.setAttribute("aria-pressed",S.muzik);
+  $("#bNarasi").setAttribute("aria-pressed",S.narasi);
+  $("#bPutar").setAttribute("aria-pressed",S.putar);
+}
+
+/* ---------- Muat model (fetch dengan kemajuan) ---------- */
+let muatSiri=0, modelSedia=false;
+async function muatModel(){
+  const siri=++muatSiri; modelSedia=false;
+  const tunjuk=(p)=>{const pct=p==null?"":Math.round(p*100)+"%";
+    $("#notaMuat").textContent=tx("muat",{p:pct}); $("#mulaMuat").style.width=(p==null?30:p*100)+"%";
+    $("#muat").hidden=!S.dalamAR; $("#muatTeks").textContent=tx("muat",{p:pct}); $("#muatBar").style.width=(p==null?30:p*100)+"%";};
+  tunjuk(0);
+  try{
+    const r=await fetch(`models/${id}.min.glb`); if(!r.ok) throw new Error(r.status);
+    const jumlah=+r.headers.get("content-length")||0; const rd=r.body.getReader(); const ketul=[]; let dapat=0;
+    for(;;){const {done,value}=await rd.read(); if(done)break; ketul.push(value); dapat+=value.length; if(siri!==muatSiri)return; tunjuk(jumlah?dapat/jumlah:null)}
+    if(S.blob) URL.revokeObjectURL(S.blob);
+    S.blob=URL.createObjectURL(new Blob(ketul,{type:"model/gltf-binary"}));
+    $("#notaMuat").textContent="✓ "+tx("siap"); $("#mulaMuat").style.width="100%";
+    pasangModel();
+  }catch(e){ if(siri!==muatSiri)return; console.error(e); $("#notaMuat").textContent=tx("ralat_model"); toast(tx("ralat_model")); }
+}
+function pasangModel(){
+  const el=document.getElementById("model"); if(!el||!S.blob||el.dataset.src===S.blob) return;
+  el.dataset.src=S.blob; el.removeAttribute("animation-mixer"); el.removeAttribute("gltf-model");
+  el.setAttribute("gltf-model",S.blob);
+}
+
+/* ---------- Komponen A-Frame ---------- */
+AFRAME.registerComponent("warisan-model",{
+  init(){
+    this.el.addEventListener("model-loaded",()=>{
+      const THREE=AFRAME.THREE, obj=this.el.getObject3D("mesh"); if(!obj) return;
+      obj.position.set(0,0,0); obj.scale.setScalar(1); obj.updateMatrixWorld(true);
+      const box=new THREE.Box3().setFromObject(obj), size=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
+      const s=1.55/Math.max(size.x,size.z,size.y*0.9,1e-3);
+      obj.scale.setScalar(s); obj.position.set(-c.x*s,-box.min.y*s,-c.z*s);
+      obj.traverse(o=>{ if(o.isMesh){o.frustumCulled=false; o.castShadow=false;
+        const ms=Array.isArray(o.material)?o.material:[o.material]; ms.forEach(m=>{if(m&&"envMapIntensity" in m) m.envMapIntensity=0.9});}});
+      const clips=obj.animations||[]; S.ada_anim=clips.length>0;
+      if(S.ada_anim) this.el.setAttribute("animation-mixer",{clip:"*",loop:"repeat",timeScale:S.anim?1:0});
+      $("#muat").hidden=true; modelSedia=true; segarDok();
+      if(S.dalamAR) toast(tx("t_seret"));
+    });
+    this.el.addEventListener("model-error",()=>toast(tx("ralat_model")));
+  },
+  tick(t,dt){
+    // selaraskan animasi tarian dengan muzik
+    const m=this.el.components["animation-mixer"];
+    if(m&&S.muzik&&!muzikEl.paused&&m.activeActions.length){
+      m.activeActions.forEach(a=>{const d=a.getClip().duration; if(d>0) a.time=muzikEl.currentTime%d});
+    }
+  }
+});
+AFRAME.registerComponent("warisan-pemutar",{
+  tick(t,dt){
+    if(S.putar) S.sudut+=(dt||16)*0.00035;
+    this.el.object3D.rotation.y+= (S.sudut-this.el.object3D.rotation.y)*0.25;
+    const s=this.el.object3D.scale.x+(S.skala-this.el.object3D.scale.x)*0.2; this.el.object3D.scale.setScalar(s);
+  }
+});
+AFRAME.registerComponent("persekitaran",{ // peta persekitaran lembut untuk logam & kilauan
+  init(){
+    const sc=this.el, go=()=>{
+      const THREE=AFRAME.THREE, cv=document.createElement("canvas"); cv.width=256; cv.height=128;
+      const g=cv.getContext("2d"), gr=g.createLinearGradient(0,0,0,128);
+      gr.addColorStop(0,"#dfe9ff"); gr.addColorStop(.45,"#fff6e4"); gr.addColorStop(.55,"#8a7b62"); gr.addColorStop(1,"#3a3026");
+      g.fillStyle=gr; g.fillRect(0,0,256,128);
+      g.fillStyle="rgba(255,255,255,.9)"; g.beginPath(); g.ellipse(64,26,22,10,0,0,7); g.fill();
+      const tex=new THREE.CanvasTexture(cv); tex.mapping=THREE.EquirectangularReflectionMapping; tex.colorSpace=THREE.SRGBColorSpace;
+      const pm=new THREE.PMREMGenerator(sc.renderer); sc.object3D.environment=pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
+    };
+    sc.renderer?go():sc.addEventListener("render-target-loaded",go);
+  }
+});
+function bayangTex(){ const cv=document.createElement("canvas");cv.width=cv.height=128;const g=cv.getContext("2d");
+  const r=g.createRadialGradient(64,64,4,64,64,64); r.addColorStop(0,"rgba(0,0,0,.55)"); r.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle=r; g.fillRect(0,0,128,128); return cv.toDataURL(); }
+
+/* ---------- Bina adegan ---------- */
+function binaAdegan(){
+  const kandungan=`
+    <a-entity warisan-pemutar id="pemutar">
+      <a-image src="${bayangTex()}" rotation="-90 0 0" position="0 0.002 0" width="1.9" height="1.9" material="transparent:true;depthWrite:false;shader:flat"></a-image>
+      <a-entity id="model" warisan-model></a-entity>
+    </a-entity>
+    <a-entity light="type:hemisphere;color:#fffaf0;groundColor:#5a4a38;intensity:1.1"></a-entity>
+    <a-entity light="type:directional;color:#fff3dc;intensity:1.6" position="1.5 3 2"></a-entity>
+    <a-entity light="type:directional;color:#cfe0ff;intensity:.5" position="-2 2 -1.5"></a-entity>`;
+  const renderer='antialias:true;colorManagement:true;toneMapping:ACESFilmic;exposure:1.05;physicallyCorrectLights:true;logarithmicDepthBuffer:true;precision:high;alpha:true';
+  const html = UJI ? `
+    <a-scene id="adegan" embedded vr-mode-ui="enabled:false" loading-screen="enabled:false" renderer="${renderer}" gltf-model="dracoDecoderPath:lib/draco/" persekitaran background="color:#0D1730">
+      <a-entity id="penanda">${kandungan}</a-entity>
+      <a-entity camera position="0 1.35 2.5" rotation="-20 0 0" look-controls="enabled:false" wasd-controls="enabled:false"></a-entity>
+    </a-scene>` : `
+    <a-scene id="adegan" embedded vr-mode-ui="enabled:false" loading-screen="enabled:false" renderer="${renderer}" gltf-model="dracoDecoderPath:lib/draco/" persekitaran
+      arjs="sourceType:webcam;debugUIEnabled:false;detectionMode:mono_and_matrix;matrixCodeType:3x3;cameraParametersUrl:lib/arjs/camera_para.dat;patternRatio:0.5;maxDetectionRate:60;sourceWidth:1280;sourceHeight:960;displayWidth:1280;displayHeight:960">
+      <a-marker id="penanda" type="pattern" url="lib/arjs/patt.hiro" emitevents="true" smooth="true" smoothCount="8" smoothTolerance=".01" smoothThreshold="5">${kandungan}</a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>`;
+  document.body.insertAdjacentHTML("afterbegin",html);
+  const sc=$("#adegan");
+  if(!UJI){
+    const mk=$("#penanda");
+    mk.addEventListener("markerFound",()=>{S.jumpa=true;$("#petunjuk").hidden=true;clearTimeout(pTimer);statusSegar();kemasMuzik();if(navigator.vibrate)navigator.vibrate(30)});
+    mk.addEventListener("markerLost",()=>{S.jumpa=false;statusSegar();kemasMuzik();jadualPetunjuk()});
+    window.addEventListener("arjs-video-loaded",()=>{ralatKamera=false;statusSegar()});
+    window.addEventListener("camera-error",()=>{ralatKamera=true;statusSegar()});
+  }
+  sc.addEventListener("loaded",()=>pasangModel());
+}
+function jadualPetunjuk(){clearTimeout(pTimer);pTimer=setTimeout(()=>{if(!S.jumpa&&!UJI)$("#petunjuk").hidden=false},9000)}
+
+/* ---------- Masuk AR ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function mulaAR(){
+  buka_kunci_audio();
+  if(!UJI && !window.isSecureContext){ralatKamera=true}
+  $("#mula").hidden=true; $("#hud").hidden=false; S.dalamAR=true;
+  if(!UJI && !window.THREEx) { try{ await loadScript("lib/aframe-ar.js"); }catch(e){ ralatKamera=true; } }
+  if(!$("#adegan")) binaAdegan();
+  $("#muat").hidden=modelSedia; statusSegar(); segarDok(); jadualPetunjuk();
+  if(modelSedia) toast(tx("t_seret"));
+  // lencana
+  try{const L=JSON.parse(localStorage.getItem("warisanAR_lencana")||"[]");if(!L.includes(id)){L.push(id);localStorage.setItem("warisanAR_lencana",JSON.stringify(L));setTimeout(()=>toast(tx("t_lencana",{x:D().nama})),2600)}}catch(e){}
+  history.replaceState(null,"",`?m=${id}${UJI?"&uji=1":""}`);
+}
+function tukarModel(baru){
+  if(baru===id){tutupSemua();return}
+  id=baru; S.skala=1; S.sudut=0; S.anim=true; S.ada_anim=false;
+  sediaAudio(); terapBahasa(); tutupSemua();
+  if(S.dalamAR){ history.replaceState(null,"",`?m=${id}${UJI?"&uji=1":""}`);
+    const el=$("#model"); if(el){el.removeAttribute("animation-mixer");el.removeObject3D("mesh")} $("#muat").hidden=false; }
+  else history.replaceState(null,"",`?m=${id}${UJI?"&uji=1":""}`);
+  muatModel(); kemasMuzik();
+  try{const L=JSON.parse(localStorage.getItem("warisanAR_lencana")||"[]");if(S.dalamAR&&!L.includes(id)){L.push(id);localStorage.setItem("warisanAR_lencana",JSON.stringify(L))}}catch(e){}
+}
+
+/* ---------- Lembaran ---------- */
+let terakhirFokus=null;
+function bukaL(idL){tutupSemua(true);terakhirFokus=document.activeElement;const l=document.getElementById(idL);l.classList.add("buka");$("#latar").classList.add("buka");setTimeout(()=>l.focus(),50)}
+function tutupSemua(senyap){document.querySelectorAll(".lembaran.buka").forEach(l=>{l.classList.remove("buka");const f=l.querySelector("iframe");if(f){f.remove();isiModel()}});$("#latar").classList.remove("buka");if(!senyap&&terakhirFokus)terakhirFokus.focus?.()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tutupSemua()});
+// seret ke bawah untuk tutup
+document.querySelectorAll(".lembaran").forEach(l=>{let y0=null;const h=l.querySelector(".pemegang");
+  const kep=l.querySelector(".l-kepala");[h,kep].forEach(z=>{z.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});
+  z.addEventListener("touchmove",e=>{if(y0==null)return;const dy=Math.max(0,e.touches[0].clientY-y0);l.style.transition="none";l.style.transform=`translateY(${dy}px)`},{passive:true});
+  z.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;l.style.transition="";l.style.transform="";y0=null;if(dy>90)tutupSemua()})})});
+
+/* ---------- Peristiwa ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a"); if(!b) return;
+  if(b.dataset.lang){lang=b.dataset.lang;localStorage.setItem("warisanAR_bahasa",lang);terapBahasa();return}
+  if(b.dataset.pilih){tukarModel(b.dataset.pilih);return}
+  if(b.dataset.buka){bukaL(b.dataset.buka);return}
+  if(b.hasAttribute("data-tutup")){tutupSemua();return}
+  if(b.classList.contains("main")&&b.closest("#iVideo")){
+    const v=VIDEO[id]; $("#iVideo").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=${lang}" title="${esc(D().nama)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if(!muzikEl.paused) muzikEl.pause(); if(!narasiEl.paused){narasiEl.pause();S.narasi=false;segarDok()} return}
+});
+$("#latar").addEventListener("click",()=>tutupSemua());
+$("#btnMula").addEventListener("click",mulaAR);
+$("#btnKembali").addEventListener("click",()=>{location.href="index.html#koleksi"});
+$("#btnBahasa").addEventListener("click",()=>{const i=LANGS.findIndex(l=>l[0]===lang);lang=LANGS[(i+1)%LANGS.length][0];localStorage.setItem("warisanAR_bahasa",lang);terapBahasa();toast(LANGS.find(l=>l[0]===lang)[1])});
+$("#bAnim").addEventListener("click",()=>{S.anim=!S.anim;const el=$("#model");if(el&&el.hasAttribute("animation-mixer"))el.setAttribute("animation-mixer","timeScale",S.anim?1:0);kemasMuzik();segarDok()});
+$("#bMuzik").addEventListener("click",()=>{S.muzik=!S.muzik;if(S.muzik&&!S.anim){S.anim=true;$("#model").setAttribute("animation-mixer","timeScale",1)}kemasMuzik();segarDok();toast(tx(S.muzik?"t_muzik1":"t_muzik0"))});
+$("#bNarasi").addEventListener("click",()=>{S.narasi=!S.narasi;if(S.narasi){narasiEl.currentTime=0;narasiEl.play().catch(()=>{S.narasi=false;segarDok()});muzikEl.volume=.25}else{narasiEl.pause();muzikEl.volume=1}segarDok();toast(tx(S.narasi?"t_narasi1":"t_narasi0"))});
+narasiEl.addEventListener("pause",()=>{muzikEl.volume=1});
+$("#bKecil").addEventListener("click",()=>{S.skala=Math.max(.35,S.skala/1.2)});
+$("#bBesar").addEventListener("click",()=>{S.skala=Math.min(3.5,S.skala*1.2)});
+$("#bPutar").addEventListener("click",()=>{S.putar=!S.putar;segarDok();toast(tx(S.putar?"t_putar1":"t_putar0"))});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){muzikEl.pause();narasiEl.pause();S.narasi=false;segarDok()}else kemasMuzik()});
+
+/* gerak isyarat: seret untuk putar, cubit untuk saiz (hanya di kawasan kamera) */
+(()=>{let t0=null,d0=0,s0=1,a0=0;
+  const dalamKamera=e=>S.dalamAR&&!e.target.closest(".dok,.hud-atas,.lembaran,#petunjuk,#toast,#status");
+  window.addEventListener("touchstart",e=>{if(!dalamKamera(e))return;
+    if(e.touches.length===1){t0=e.touches[0].clientX;a0=S.sudut}
+    if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);s0=S.skala;t0=null}},{passive:true});
+  window.addEventListener("touchmove",e=>{if(!S.dalamAR)return;
+    if(e.touches.length===1&&t0!=null){S.sudut=a0+(e.touches[0].clientX-t0)*0.012}
+    if(e.touches.length===2&&d0){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);S.skala=Math.min(3.5,Math.max(.35,s0*d/d0))}},{passive:true});
+  window.addEventListener("touchend",()=>{t0=null;d0=0});
+  let md=null;window.addEventListener("mousedown",e=>{if(dalamKamera(e)){md=e.clientX;a0=S.sudut}});
+  window.addEventListener("mousemove",e=>{if(md!=null)S.sudut=a0+(e.clientX-md)*0.01});
+  window.addEventListener("mouseup",()=>md=null);
+  window.addEventListener("wheel",e=>{if(S.dalamAR&&!e.target.closest(".lembaran"))S.skala=Math.min(3.5,Math.max(.35,S.skala*(e.deltaY<0?1.08:1/1.08)))},{passive:true});
+})();
+
+/* ---------- Mula ---------- */
+sediaAudio(); terapBahasa(); muatModel();
+if(Q.has("terus")) mulaAR();   // ?terus=1 : terus ke kamera (untuk QR)
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+WARISAN AR DI PERLIS — PANDUAN HOSTING DAN PENGGUNAAN AR PENANDA
+==================================================================
+
+Cara AR ini berfungsi (sama seperti contoh thewonderkidi.com/AR/ar.html)
+1. Pengguna mengimbas kod QR pada kad warisan.
+2. Telefon membuka  ar.html?m=<warisan>  (contoh: ar.html?m=canggung).
+3. Pengguna menekan "Mulakan AR" dan membenarkan akses kamera.
+4. Kamera dihalakan ke PENANDA HIRO di belakang kad (fail marker-hiro.jpg).
+5. Model 3D warisan tersebut muncul di atas kad, lengkap dengan animasi.
+
+Ciri halaman AR (ar.html)
+- 11 model 3D, setiap satu dibuka terus melalui kod QR masing-masing.
+- Muzik tarian dimainkan selari dengan animasi (Tarian Canggung).
+- Narasi dalam 4 bahasa: Bahasa Melayu, English, 中文 dan தமிழ்.
+- Butang Info: penerangan, fakta menarik, "Tahukah anda?" dan video YouTube berkaitan.
+- Kawalan: Animasi (main/jeda), Muzik, Narasi, Info, Saiz (− / +), Putar, Tukar warisan.
+- Gerak isyarat: seret untuk memutar model, cubit dengan dua jari untuk mengubah saiz.
+- Pengguna yang tiada kad boleh memuat turun penanda daripada butang "Lihat penanda".
+- Mod pratonton tanpa kamera untuk pembentangan: ar.html?m=canggung&uji=1
+
+SYARAT PENTING
+- Laman MESTI dibuka melalui HTTPS. Kamera tidak akan dibuka tanpa HTTPS.
+- Semua fail dalam folder ini mesti dimuat naik bersama-sama, dengan struktur folder yang sama.
+- Gunakan Chrome (Android) atau Safari (iPhone) versi terkini.
+
+CARA HOSTING
+Pilihan A — Hos yang sama seperti contoh anda (cth. thewonderkidi.com)
+1. Cipta satu folder baharu pada hos, contohnya  /warisan/
+2. Muat naik SEMUA kandungan folder ini ke dalamnya (index.html, ar.html, data-warisan.js,
+   marker-hiro.jpg, lib/, models/, audio/, poster/, video/).
+3. Alamat laman menjadi:  https://thewonderkidi.com/warisan/
+   Kod QR warisan menjadi: https://thewonderkidi.com/warisan/ar.html?m=canggung (dan lain-lain).
+
+Pilihan B — Netlify (percuma)
+1. https://app.netlify.com > "Add new site" > "Deploy manually".
+2. Seret SELURUH folder ini ke kotak muat naik.
+
+Pilihan C — GitHub Pages (percuma)
+1. Muat naik semua fail ke repositori baharu.
+2. Settings > Pages > "Deploy from a branch" > main, folder "/ (root)".
+
+KOD QR
+- Apabila laman telah dihoskan, kod QR pada bahagian "03 · Imbas Kod QR" dijana secara
+  automatik mengikut alamat hos tersebut. Tiada tetapan tambahan diperlukan.
+- Untuk mencetak kad: buka laman yang telah dihoskan, tekan kod QR sesuatu warisan untuk
+  memaparkannya dalam saiz besar, kemudian simpan atau cetak.
+- Jika perlu, alamat asas boleh ditukar di "Tetapan pautan QR (untuk pasukan)".
+
+KAD FIZIKAL
+- Depan kad: gambar model (folder poster/).
+- Belakang kad: kod QR warisan + penanda Hiro (marker-hiro.jpg).
+  Pastikan penanda dicetak dengan jidar putih di sekelilingnya dan tidak berkilat
+  (kertas matte) supaya mudah dikesan oleh kamera. Saiz yang disyorkan: 6–8 cm.
+
+Kandungan folder
+- index.html .............. laman utama (4 bahasa)
+- ar.html ................. kamera AR penanda Hiro (4 bahasa)
+- data-warisan.js ......... teks warisan, pautan video YouTube dan muzik (dikongsi)
+- marker-hiro.jpg ......... penanda AR untuk dicetak
+- lib/ .................... A-Frame 1.8, AR.js 3.4.8, aframe-extras, model-viewer, Draco (dihoskan sendiri)
+- models/*.min.glb ........ 11 model 3D beranimasi
+- models/*.usdz ........... 11 model untuk AR iPhone (butang "Lihat dalam AR" pada laman utama)
+- poster/ ................. gambar pratonton model
+- video/ .................. video putaran model
+- audio/<bahasa>/ ......... narasi (BM, EN, 中文, தமிழ்)
+- audio/muzik_canggung.mp3  muzik Tarian Canggung 60 saat (disegerakkan dengan animasi)
+
+Sumber video YouTube (dibenamkan, bukan dimuat turun):
+JKKN PerlisTV, Balai Seni Negara, JKKN, Jabatan Muzium Malaysia, Buletin TV3 dan lain-lain.
+Semua video dipaparkan melalui pemain YouTube rasmi dan kekal milik pemiliknya.
