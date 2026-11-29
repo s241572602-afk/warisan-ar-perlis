@@ -277,8 +277,6 @@ a-scene{z-index:0}
         <button type="button" id="bKecil" data-label="kecil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg><span>−</span></button>
         <button type="button" id="bBesar" data-label="besar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg><span>+</span></button>
       </div>
-      <button class="dbtn" type="button" id="bPutar" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span data-t="putar"></span></button>
     </div>
   </div>
 </div>
@@ -337,10 +335,10 @@ const UI = {
   sedia_kamera:"Menyediakan kamera dan pengecam kad…",
   muat:"Memuatkan model 3D… {p}",kamera_gagal:"Kamera tidak dapat dibuka. Benarkan akses kamera dalam tetapan pelayar, kemudian muat semula halaman.",
   petunjuk:"Sukar dikesan? Dekatkan telefon kepada kotak IMBAS, pastikan kawasan cukup terang dan elakkan silau cahaya pada kad.",faham:"Faham",
-  animasi:"Mainkan animasi",henti_anim:"Hentikan animasi",muzik:"Muzik",narasi:"Narasi",info:"Info",putar:"Putar",kembali:"Kembali",bahasa:"Tukar bahasa",kecil:"Kecilkan model",besar:"Besarkan model",tutup:"Tutup",
+  animasi:"Mainkan animasi",henti_anim:"Hentikan animasi",muzik:"Muzik",narasi:"Narasi",info:"Info",kembali:"Kembali",bahasa:"Tukar bahasa",kecil:"Kecilkan model",besar:"Besarkan model",tutup:"Tutup",
   fakta:"Fakta menarik",tahu:"Tahukah anda?",video:"Video berkaitan",tonton:"Tonton di YouTube",sumber:"Sumber: {s}",main_video:"Mainkan video",
   penanda_h:"Kotak IMBAS setiap kad",penanda_p:"Tiada kad fizikal? Buka kotak IMBAS di bawah pada skrin peranti lain atau cetak, kemudian halakan kamera telefon anda ke arahnya.",penanda_besar:"Halakan kamera telefon lain ke kotak IMBAS ini",
-  t_muzik1:"Muzik latar dimainkan",t_muzik0:"Muzik dihentikan",t_narasi1:"Narasi sedang dimainkan",t_narasi0:"Narasi dihentikan",t_putar1:"Putaran automatik dihidupkan",t_putar0:"Putaran automatik dimatikan",
+  t_muzik1:"Muzik latar dimainkan",t_muzik0:"Muzik dihentikan",t_narasi1:"Narasi sedang dimainkan",t_narasi0:"Narasi dihentikan",
   ralat_model:"Model gagal dimuatkan. Semak sambungan Internet dan cuba lagi.",t_seret:"Seret ke kiri atau kanan untuk memutar, ke atas atau bawah untuk mencondongkan, cubit untuk mengubah saiz",
   kat:{tempat:"Tempat Bersejarah",seni:"Seni Persembahan",muzik:"Muzik Tradisional",busana:"Busana & Hasil Bumi"}},
  en:{latar_h:"Background music",ketik_muzik:"Tap to play music",ralat_muzik:"Background music could not be played. Check your Internet connection.",eyebrow:"Augmented Reality",hero_kat:"Scan · Recognise · Explore",hero_h:"Explore the <em>AR Dimension</em>",hero_p:"Point the camera at the IMBAS (scan) box on the back of a Warisan AR card. The system recognises the heritage item automatically and shows its 3D model on the card.",
@@ -351,10 +349,10 @@ const UI = {
   sedia_kamera:"Preparing the camera and card recogniser…",
   muat:"Loading 3D model… {p}",kamera_gagal:"The camera could not be opened. Allow camera access in your browser settings, then reload the page.",
   petunjuk:"Having trouble? Move the phone closer to the IMBAS box, make sure the area is well lit and avoid glare on the card.",faham:"Got it",
-  animasi:"Play animation",henti_anim:"Stop animation",muzik:"Music",narasi:"Narration",info:"Info",putar:"Rotate",kembali:"Back",bahasa:"Change language",kecil:"Make model smaller",besar:"Make model larger",tutup:"Close",
+  animasi:"Play animation",henti_anim:"Stop animation",muzik:"Music",narasi:"Narration",info:"Info",kembali:"Back",bahasa:"Change language",kecil:"Make model smaller",besar:"Make model larger",tutup:"Close",
   fakta:"Interesting facts",tahu:"Did you know?",video:"Related video",tonton:"Watch on YouTube",sumber:"Source: {s}",main_video:"Play video",
   penanda_h:"IMBAS box of each card",penanda_p:"No physical card? Open an IMBAS box below on another device's screen or print it, then point your phone camera at it.",penanda_besar:"Point another phone's camera at this IMBAS box",
-  t_muzik1:"Background music playing",t_muzik0:"Music stopped",t_narasi1:"Narration playing",t_narasi0:"Narration stopped",t_putar1:"Auto-rotate on",t_putar0:"Auto-rotate off",
+  t_muzik1:"Background music playing",t_muzik0:"Music stopped",t_narasi1:"Narration playing",t_narasi0:"Narration stopped",
   ralat_model:"The model failed to load. Check your Internet connection and try again.",t_seret:"Drag left or right to rotate, up or down to tilt, pinch to resize",
   kat:{tempat:"Historic Places",seni:"Performing Arts",muzik:"Traditional Music",busana:"Attire & Produce"}},
  zh:{latar_h:"背景音乐",ketik_muzik:"点击播放音乐",ralat_muzik:"无法播放背景音乐。请检查网络连接。",eyebrow:"增强现实",hero_kat:"扫描 · 识别 · 探索",hero_h:"探索 <em>AR 维度</em>",hero_p:"将相机对准 Warisan AR 卡片背面的 IMBAS（扫描）方框。系统会自动识别该项文化遗产，并在卡片上显示 3D 模型。",
@@ -365,10 +363,10 @@ const UI = {
   sedia_kamera:"正在准备相机与卡片识别…",
   muat:"正在加载 3D 模型… {p}",kamera_gagal:"无法打开相机。请在浏览器设置中允许相机权限，然后重新加载页面。",
   petunjuk:"识别困难？请把手机靠近 IMBAS 方框，确保光线充足，并避免卡片反光。",faham:"知道了",
-  animasi:"播放动画",henti_anim:"停止动画",muzik:"音乐",narasi:"解说",info:"资料",putar:"旋转",kembali:"返回",bahasa:"切换语言",kecil:"缩小模型",besar:"放大模型",tutup:"关闭",
+  animasi:"播放动画",henti_anim:"停止动画",muzik:"音乐",narasi:"解说",info:"资料",kembali:"返回",bahasa:"切换语言",kecil:"缩小模型",besar:"放大模型",tutup:"关闭",
   fakta:"有趣的事实",tahu:"你知道吗？",video:"相关视频",tonton:"在 YouTube 观看",sumber:"来源：{s}",main_video:"播放视频",
   penanda_h:"每张卡片的 IMBAS 方框",penanda_p:"没有实体卡片？在另一部设备的屏幕上打开下方的 IMBAS 方框或将其打印，然后将手机相机对准它。",penanda_besar:"用另一部手机的相机对准此 IMBAS 方框",
-  t_muzik1:"正在播放背景音乐",t_muzik0:"音乐已停止",t_narasi1:"正在播放解说",t_narasi0:"解说已停止",t_putar1:"已开启自动旋转",t_putar0:"已关闭自动旋转",
+  t_muzik1:"正在播放背景音乐",t_muzik0:"音乐已停止",t_narasi1:"正在播放解说",t_narasi0:"解说已停止",
   ralat_model:"模型加载失败。请检查网络连接后重试。",t_seret:"左右拖动可旋转，上下拖动可倾斜，双指缩放可调整大小",
   kat:{tempat:"历史景点",seni:"表演艺术",muzik:"传统音乐",busana:"服饰与农产品"}},
  ta:{latar_h:"பின்னணி இசை",ketik_muzik:"இசையை இயக்கத் தட்டவும்",ralat_muzik:"பின்னணி இசையை இயக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",eyebrow:"மிகை மெய்ம்மை",hero_kat:"வருடு · கண்டறி · ஆராய்",hero_h:"<em>AR பரிமாணத்தை</em> ஆராயுங்கள்",hero_p:"Warisan AR அட்டையின் பின்புறமுள்ள IMBAS (வருடல்) பெட்டியை நோக்கிக் கேமராவைக் காட்டவும். அமைப்பு மரபைத் தானாகக் கண்டறிந்து, அட்டையின் மேல் 3D மாதிரியைக் காட்டும்.",
@@ -379,10 +377,10 @@ const UI = {
   sedia_kamera:"கேமராவும் அட்டை அடையாளங்காணியும் தயாராகின்றன…",
   muat:"3D மாதிரி ஏற்றப்படுகிறது… {p}",kamera_gagal:"கேமராவைத் திறக்க முடியவில்லை. உலாவி அமைப்புகளில் கேமரா அனுமதியை வழங்கி, பக்கத்தை மீண்டும் ஏற்றவும்.",
   petunjuk:"கண்டறிவதில் சிரமமா? தொலைபேசியை IMBAS பெட்டிக்கு அருகில் கொண்டு வாருங்கள், போதிய வெளிச்சம் இருப்பதை உறுதிசெய்து, அட்டையில் ஒளிப் பிரதிபலிப்பைத் தவிர்க்கவும்.",faham:"சரி",
-  animasi:"அசைவை இயக்கு",henti_anim:"அசைவை நிறுத்து",muzik:"இசை",narasi:"விவரணை",info:"தகவல்",putar:"சுழற்று",kembali:"பின்செல்",bahasa:"மொழியை மாற்று",kecil:"மாதிரியைச் சிறிதாக்கு",besar:"மாதிரியைப் பெரிதாக்கு",tutup:"மூடு",
+  animasi:"அசைவை இயக்கு",henti_anim:"அசைவை நிறுத்து",muzik:"இசை",narasi:"விவரணை",info:"தகவல்",kembali:"பின்செல்",bahasa:"மொழியை மாற்று",kecil:"மாதிரியைச் சிறிதாக்கு",besar:"மாதிரியைப் பெரிதாக்கு",tutup:"மூடு",
   fakta:"சுவையான தகவல்கள்",tahu:"உங்களுக்குத் தெரியுமா?",video:"தொடர்புடைய காணொளி",tonton:"YouTube-இல் பார்க்க",sumber:"மூலம்: {s}",main_video:"காணொளியை இயக்கு",
   penanda_h:"ஒவ்வொரு அட்டையின் IMBAS பெட்டி",penanda_p:"அட்டை இல்லையா? கீழேயுள்ள IMBAS பெட்டியை மற்றொரு சாதனத்தின் திரையில் திறக்கவும் அல்லது அச்சிடவும். பின்னர் உங்கள் தொலைபேசி கேமராவை அதை நோக்கிக் காட்டவும்.",penanda_besar:"மற்றொரு தொலைபேசியின் கேமராவை இந்த IMBAS பெட்டியை நோக்கிக் காட்டவும்",
-  t_muzik1:"பின்னணி இசை ஒலிக்கிறது",t_muzik0:"இசை நிறுத்தப்பட்டது",t_narasi1:"விவரணை ஒலிக்கிறது",t_narasi0:"விவரணை நிறுத்தப்பட்டது",t_putar1:"தானியங்கிச் சுழற்சி இயக்கப்பட்டது",t_putar0:"தானியங்கிச் சுழற்சி நிறுத்தப்பட்டது",
+  t_muzik1:"பின்னணி இசை ஒலிக்கிறது",t_muzik0:"இசை நிறுத்தப்பட்டது",t_narasi1:"விவரணை ஒலிக்கிறது",t_narasi0:"விவரணை நிறுத்தப்பட்டது",
   ralat_model:"மாதிரியை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",t_seret:"சுழற்ற இடம்-வலமாக இழுக்கவும், சாய்க்க மேல்-கீழாக இழுக்கவும், அளவை மாற்ற இரு விரல்களால் கிள்ளவும்",
   kat:{tempat:"வரலாற்றுத் தலங்கள்",seni:"நிகழ்த்துக் கலைகள்",muzik:"பாரம்பரிய இசை",busana:"உடையும் விளைபொருளும்"}}
 };
@@ -393,7 +391,7 @@ const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(DATA.map(d=>[d.id,d]));
 const SASARAN=Object.keys(PENANDA);            // susunan sama seperti fail penanda/kad.mind
 let lang=(Q.get("lang")||localStorage.getItem("warisanAR_bahasa")||"ms"); if(!UI[lang]) lang="ms";
-const S={dalamAR:false,id:null,nampak:null,anim:true,muzik:true,narasi:false,putar:true,skala:1,sudut:0,condong:0};
+const S={dalamAR:false,id:null,nampak:null,anim:true,muzik:true,narasi:false,skala:1,sudut:0,condong:0};
 const tx=(k,v={})=>{let s=UI[lang][k]??UI.ms[k]??k;for(const [a,b] of Object.entries(v))s=s.replace("{"+a+"}",b);return s};
 const D=id=>byId[id].t[lang]||byId[id].t.ms;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -524,7 +522,6 @@ function segarDok(){
   $("#lAnim").textContent=S.anim?tx("henti_anim"):tx("animasi");
   const bM=$("#bMuzik"); bM.hidden=!(S.id&&(MUZIK[S.id]||LATAR[S.id])); bM.setAttribute("aria-pressed",S.muzik);
   $("#bNarasi").setAttribute("aria-pressed",S.narasi);
-  $("#bPutar").setAttribute("aria-pressed",S.putar);
 }
 
 /* ---------- Muat model ikut keperluan ---------- */
@@ -579,7 +576,6 @@ AFRAME.registerComponent("warisan-model",{
 AFRAME.registerComponent("warisan-pemutar",{
   tick(t,dt){
     const o=this.el.object3D;
-    if(S.putar&&!this.seret) S.sudut+=(dt||16)*0.00052;   // 360° setiap ~12 saat
     o.rotation.y+=(S.sudut-o.rotation.y)*0.25;
     o.rotation.x+=(S.condong-o.rotation.x)*0.25;   // condong atas/bawah
     const s=o.scale.x+(S.skala-o.scale.x)*0.2; o.scale.setScalar(s);
@@ -695,7 +691,6 @@ $("#bNarasi").addEventListener("click",()=>{ if(!S.id) return;
 $("#ytKetik").addEventListener("click",()=>{ $("#ytKetik").hidden=true; if(Latar.yt&&Latar.mahu) Latar.yt.playVideo(); });
 $("#bKecil").addEventListener("click",()=>{S.skala=Math.max(.35,S.skala/1.2)});
 $("#bBesar").addEventListener("click",()=>{S.skala=Math.min(3.5,S.skala*1.2)});
-$("#bPutar").addEventListener("click",()=>{S.putar=!S.putar;segarDok();toast(tx(S.putar?"t_putar1":"t_putar0"))});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hentiNarasi();hentiLatar();segarDok()}else mainLatar()});
 
 /* gerak isyarat: seret untuk putar, cubit untuk saiz */

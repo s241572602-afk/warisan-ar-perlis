@@ -13,7 +13,8 @@ Ciri halaman AR (ar.html)
 - Muzik tarian dimainkan selari dengan animasi (Tarian Canggung).
 - Narasi dalam 4 bahasa: Bahasa Melayu, English, 中文 dan தமிழ்.
 - Butang Info: penerangan, fakta, "Tahukah anda?" dan video YouTube berkaitan.
-- Kawalan: Hentikan/Mainkan animasi, Muzik, Narasi, Info, Saiz (− / +), Putar.
+- Kawalan: Hentikan/Mainkan animasi, Muzik, Narasi, Info, Saiz (− / +).
+- Sentuhan: seret kiri/kanan untuk memutar 360°, atas/bawah untuk mencondongkan.
 - "Tiada kad?" memaparkan kotak IMBAS setiap kad untuk diimbas dari skrin lain.
 - Mod pratonton tanpa kamera: ar.html?uji=canggung
 
