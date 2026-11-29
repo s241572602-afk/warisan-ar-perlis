@@ -217,7 +217,8 @@ const SELARAS = { canggung:true };
 const PENANDA = {
   canggung:"penanda/canggung.jpg", awang:"penanda/awang.jpg", hadrah:"penanda/hadrah.jpg",
   terinai:"penanda/terinai.jpg", alu:"penanda/alu.jpg", baju:"penanda/baju.jpg",
-  harumanis:"penanda/harumanis.jpg", kayang:"penanda/kayang.jpg", masjid:"penanda/masjid.jpg", gua:"penanda/gua.jpg"
+  harumanis:"penanda/harumanis.jpg", kayang:"penanda/kayang.jpg", masjid:"penanda/masjid.jpg", gua:"penanda/gua.jpg",
+  istana:"penanda/istana.jpg"
 };
 
 // Muzik latar setiap kad (pemain YouTube rasmi; Tarian Canggung guna fail muzik sendiri)

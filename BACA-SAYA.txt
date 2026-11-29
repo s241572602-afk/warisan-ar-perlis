@@ -5,11 +5,11 @@ Cara AR ini berfungsi
 1. Pengguna menekan butang "Terokai Dimensi AR" di laman utama (atau membuka ar.html).
 2. Pengguna menekan "Mulakan Kamera AR" dan membenarkan akses kamera.
 3. Kamera dihalakan ke KOTAK IMBAS di belakang kad Warisan AR.
-4. Sistem mengenal pasti kad secara automatik (10 penanda unik) dan memaparkan model 3D
+4. Sistem mengenal pasti kad secara automatik (11 penanda unik) dan memaparkan model 3D
    warisan tersebut di atas kad, lengkap dengan animasi. Tukar kad untuk tukar model.
 
 Ciri halaman AR (ar.html)
-- Pengecaman kad automatik untuk 10 kad (penanda dalam folder penanda/, fail kad.mind).
+- Pengecaman kad automatik untuk 11 kad (penanda dalam folder penanda/, fail kad.mind).
 - Muzik tarian dimainkan selari dengan animasi (Tarian Canggung).
 - Narasi dalam 4 bahasa: Bahasa Melayu, English, 中文 dan தமிழ்.
 - Butang Info: penerangan, fakta, "Tahukah anda?" dan video YouTube berkaitan.
@@ -52,7 +52,7 @@ Kandungan folder
 - index.html .............. laman utama (4 bahasa)
 - ar.html ................. kamera AR penanda Hiro (4 bahasa)
 - data-warisan.js ......... teks warisan, pautan video YouTube dan muzik (dikongsi)
-- penanda/ ................ 10 kotak IMBAS + kad.mind (data pengecaman kad)
+- penanda/ ................ 11 kotak IMBAS + kad.mind (data pengecaman kad)
 - lib/ .................... A-Frame 1.8, MindAR 1.2.5, aframe-extras, model-viewer, Draco (dihoskan sendiri)
 - models/*.min.glb ........ 11 model 3D beranimasi
 - models/*.usdz ........... 11 model untuk AR iPhone (butang "Lihat dalam AR" pada laman utama)
