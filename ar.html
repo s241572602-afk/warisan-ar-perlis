@@ -572,7 +572,7 @@ AFRAME.registerComponent("warisan-model",{
   tick(){
     // selaraskan animasi tarian dengan muzik
     const m=this.el.components["animation-mixer"];
-    if(m&&S.anim&&this.data===S.id&&MUZIK[this.data]&&!muzikEl.paused&&m.activeActions.length)
+    if(m&&S.anim&&this.data===S.id&&SELARAS[this.data]&&muzikEl.src.endsWith(MUZIK[this.data])&&!muzikEl.paused&&m.activeActions.length)
       m.activeActions.forEach(a=>{const d=a.getClip().duration; if(d>0) a.time=muzikEl.currentTime%d});
   }
 });

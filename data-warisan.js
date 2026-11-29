@@ -204,7 +204,12 @@ const VIDEO = {
   baju:{id:"4OCLpMfwjZY", sumber:"mysenibudaya JKKN"}
 };
 // Muzik khas tarian (dimainkan selari dengan animasi)
-const MUZIK = { canggung:"audio/muzik_canggung.mp3" };
+const MUZIK = {
+  canggung:"audio/muzik_canggung.mp3",
+  awang:"audio/latar/awang.mp3", hadrah:"audio/latar/hadrah.mp3", alu:"audio/latar/alu.mp3"
+};
+// Muzik yang animasinya diselaraskan dengan masa lagu
+const SELARAS = { canggung:true };
 
 // Penanda AR: kotak IMBAS di belakang setiap kad (susunan = indeks dalam penanda/kad.mind)
 const PENANDA = {
@@ -215,7 +220,7 @@ const PENANDA = {
 
 // Muzik latar setiap kad (pemain YouTube rasmi; Tarian Canggung guna fail muzik sendiri)
 const LATAR = {
-  istana:"UEFJtmvN4us", awang:"PKo_OMJYyPE", hadrah:"WeNBjc9cIaE", terinai:"2rsBsCclFSM",
-  alu:"61C_2veDSms", gua:"zvtLDRVSJhA", kayang:"BVS0Z1PdY6E", masjid:"DV8-aFH3aD4",
+  istana:"UEFJtmvN4us", terinai:"2rsBsCclFSM",
+  gua:"zvtLDRVSJhA", kayang:"BVS0Z1PdY6E", masjid:"DV8-aFH3aD4",
   harumanis:"JVOme3nawHA", baju:"-Ksm4yTXnwE"
 };
