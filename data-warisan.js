@@ -205,3 +205,10 @@ const VIDEO = {
 };
 // Muzik khas tarian (dimainkan selari dengan animasi)
 const MUZIK = { canggung:"audio/muzik_canggung.mp3" };
+
+// Penanda AR: kotak IMBAS di belakang setiap kad (susunan = indeks dalam penanda/kad.mind)
+const PENANDA = {
+  canggung:"penanda/canggung.jpg", awang:"penanda/awang.jpg", hadrah:"penanda/hadrah.jpg",
+  terinai:"penanda/terinai.jpg", alu:"penanda/alu.jpg", baju:"penanda/baju.jpg",
+  harumanis:"penanda/harumanis.jpg", kayang:"penanda/kayang.jpg", masjid:"penanda/masjid.jpg", gua:"penanda/gua.jpg"
+};

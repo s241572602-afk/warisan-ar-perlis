@@ -67,9 +67,12 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(13,23,48,.94);backdr
 .bahasa button{min-height:40px;min-width:44px;padding:0 11px;border-radius:999px;border:0;background:transparent;color:#E6DDCB;font-weight:700;font-size:13px;white-space:nowrap}
 .bahasa button:hover{color:#fff;background:rgba(212,175,90,.14)}
 .bahasa button[aria-pressed="true"]{background:var(--emas);color:var(--malam)}
-.lencana-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,90,.14);color:var(--emas-2);border:1px solid rgba(212,175,90,.45);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none;font-variant-numeric:lining-nums tabular-nums}
+.btn-terokai{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#E9CF8A,#D4AF5A);color:#1a1405;border-radius:999px;padding:0 18px;min-height:44px;font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 6px 18px rgba(212,175,90,.35);position:relative}
+.btn-terokai::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid rgba(233,207,138,.55);animation:denyutAR 2.2s ease-out infinite;pointer-events:none}
+@keyframes denyutAR{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.btn-terokai::after{animation:none}}
 .btn-menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(212,175,90,.45);background:transparent;place-items:center;color:var(--emas)}
-@media (max-width:1080px){.lencana-pill{display:none}}
+@media (max-width:560px){.btn-terokai{padding:0 12px}.btn-terokai span{display:none}}
 @media (max-width:960px){
   .btn-menu{display:grid}
   .alat{margin-left:auto}
@@ -79,7 +82,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(13,23,48,.94);backdr
 }
 /* Tamil: label navigasi lebih panjang, jadi menu dilipat lebih awal */
 @media (max-width:1400px){
-  :lang(ta) .lencana-pill{display:none}
+  :lang(ta) .btn-terokai span{display:none}
   :lang(ta) .btn-menu{display:grid}
   :lang(ta) .alat{margin-left:auto}
   :lang(ta) .top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;background:var(--malam);border-bottom:1px solid rgba(212,175,90,.3);padding:8px 18px 16px}
@@ -185,9 +188,6 @@ model-viewer.mv{position:absolute;inset:0;width:100%;height:100%;background:tran
 .kemajuan span{color:var(--teks-krim);font-size:15px}
 .bar{flex:1;min-width:220px;height:12px;border-radius:999px;background:rgba(244,236,219,.14);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9963A,var(--emas-2));border-radius:999px;transition:width .6s}
-.lencana-row{display:flex;gap:6px;flex-wrap:wrap}
-.lencana-row i{width:14px;height:14px;transform:rotate(45deg);border:1.5px solid var(--emas);display:block}
-.lencana-row i.on{background:var(--emas)}
 
 /* 03 Imbas QR */
 .qr-susun{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:28px;align-items:start}
@@ -439,12 +439,11 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
     <nav id="navUtama" data-i18n-aria="nav_label" aria-label="Navigasi utama">
       <a href="#cara"><small>01</small><span data-i18n="nav_cara">Cara Guna</span></a>
       <a href="#koleksi"><small>02</small><span data-i18n="nav_koleksi">Koleksi</span></a>
-      <a href="#imbas"><small>03</small><span data-i18n="nav_qr">Imbas QR</span></a>
-      <a href="#kuiz"><small>04</small><span data-i18n="nav_kuiz">Kuiz</span></a>
-      <a href="#tentang"><small>05</small><span data-i18n="nav_tentang">Tentang</span></a>
+      <a href="#kuiz"><small>03</small><span data-i18n="nav_kuiz">Kuiz</span></a>
+      <a href="#tentang"><small>04</small><span data-i18n="nav_tentang">Tentang</span></a>
     </nav>
     <div class="alat">
-      <a class="lencana-pill" href="#koleksi"><svg width="14" height="14" aria-hidden="true"><use href="#i-diamond"/></svg><span id="pilLencana">0/11</span></a>
+      <a class="btn-terokai" href="ar.html" data-i18n-aria="terokai"><svg width="18" height="18" aria-hidden="true"><use href="#i-ar"/></svg><span data-i18n="terokai">Terokai Dimensi AR</span></a>
       <div class="bahasa" role="group" data-bahasa></div>
       <button class="btn-menu" type="button" id="btnMenu" aria-expanded="false" aria-controls="navUtama" data-i18n-aria="menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -459,8 +458,8 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
       <h1 data-i18n-html="hero_h1">Warisan AR<br><em>di Perlis</em></h1>
       <p class="lead" data-i18n="hero_lead"></p>
       <div class="cta">
-        <a class="btn btn-emas" href="#koleksi"><span data-i18n="btn_teroka">Teroka Koleksi</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-garis" href="#imbas"><svg width="18" height="18" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="btn_imbas">Imbas Kod QR</span></a>
+        <a class="btn btn-emas" href="ar.html"><svg width="18" height="18" aria-hidden="true"><use href="#i-ar"/></svg><span data-i18n="terokai">Terokai Dimensi AR</span></a>
+        <a class="btn btn-garis" href="#koleksi"><span data-i18n="btn_teroka">Teroka Koleksi</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="stat">
         <div><b>11</b><span data-i18n="stat1">Warisan dalam 3D</span></div>
@@ -481,7 +480,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
             <span class="asal" id="heroAsal"></span>
             <div class="skrin-baris">
               <button class="bulat" type="button" id="heroPrev" data-i18n-aria="prev"><svg width="20" height="20" aria-hidden="true"><use href="#i-left"/></svg></button>
-              <button class="btn btn-emas" type="button" id="heroBuka"><svg width="16" height="16" aria-hidden="true"><use href="#i-ar"/></svg><span data-i18n="buka_ar">Buka dalam AR</span></button>
+              <button class="btn btn-emas" type="button" id="heroBuka"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="buka_ar">Ketahui lebih lanjut</span></button>
               <button class="bulat" type="button" id="heroNext" data-i18n-aria="next"><svg width="20" height="20" aria-hidden="true"><use href="#i-right"/></svg></button>
             </div>
           </div>
@@ -503,11 +502,11 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
     </div>
     <div class="langkah">
       <article>
-        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="no">01</span></div>
+        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-ar"/></svg></span><span class="no">01</span></div>
         <h3 data-i18n="l1_t"></h3><p data-i18n="l1_p"></p>
       </article>
       <article>
-        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-ar"/></svg></span><span class="no">02</span></div>
+        <div class="atas"><span class="ikon-kotak"><svg width="26" height="26" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="no">02</span></div>
         <h3 data-i18n="l2_t"></h3><p data-i18n="l2_p"></p>
       </article>
       <article>
@@ -530,60 +529,6 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
       <div class="penapis" role="group" id="penapis" data-i18n-aria="tapis"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="kemajuan">
-      <div>
-        <h3 data-i18n="prog_h">Koleksi lencana anda</h3>
-        <span id="teksKemajuan"></span>
-      </div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="barKemajuan" data-i18n-aria="prog_h"><i id="isiBar"></i></div>
-      <div class="lencana-row" id="barisLencana" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 IMBAS QR -->
-<section class="blok" id="imbas">
-  <div class="wrap">
-    <div class="kepala">
-      <span class="eyebrow"><b>03</b><span data-i18n="qr_eyebrow">Imbas Kod QR</span></span>
-      <h2 data-i18n="qr_h2"></h2>
-      <p data-i18n="qr_p"></p>
-    </div>
-    <div class="qr-susun">
-      <div class="qr-utama">
-        <span class="eyebrow" style="color:var(--perang)" data-i18n="qr_main_t">Kod QR utama</span>
-        <div class="qr-kotak" id="qrUtama"></div>
-        <h3>Warisan AR di Perlis</h3>
-        <p data-i18n="qr_main_p"></p>
-        <ol class="qr-ringkas">
-          <li><b>1</b><span data-i18n="qr_s1"></span></li>
-          <li><b>2</b><span data-i18n="qr_s2"></span></li>
-          <li><b>3</b><span data-i18n="qr_s3"></span></li>
-        </ol>
-        <div class="qr-baris">
-          <button class="btn btn-malam" type="button" data-qr-besar="utama"><svg width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg><span data-i18n="qr_besar">Paparkan saiz besar</span></button>
-          <button class="btn btn-garis-gelap" type="button" id="btnSalin"><span data-i18n="qr_salin">Salin pautan</span></button>
-        </div>
-      </div>
-      <div>
-        <div class="qr-grid" id="qrGrid"></div>
-        <div class="penanda-blok">
-          <img src="marker-hiro.jpg" alt="Penanda Hiro" loading="lazy">
-          <div><b data-i18n="qr_ar_t">Penanda AR (Hiro)</b><p data-i18n="qr_ar_p"></p>
-            <a class="btn btn-emas" href="marker-hiro.jpg" download="penanda-hiro-warisan-ar.jpg" data-i18n="qr_ar_muat">Muat turun penanda</a></div>
-        </div>
-        <details class="qr-tetapan">
-          <summary data-i18n="qr_tetapan">Tetapan pautan QR (untuk pasukan)</summary>
-          <p data-i18n="qr_tetapan_p"></p>
-          <form id="borangPautan">
-            <label for="pautanAsas" data-i18n="qr_label">Pautan laman</label>
-            <input id="pautanAsas" type="url" inputmode="url" autocomplete="url" required>
-            <button class="btn btn-emas" type="submit" data-i18n="qr_simpan">Simpan pautan</button>
-            <button class="btn btn-garis" type="button" id="btnPautanAsal" data-i18n="qr_reset">Guna pautan asal</button>
-          </form>
-        </details>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -591,7 +536,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
 <section class="blok" id="kuiz" style="padding-top:0">
   <div class="wrap">
     <div class="kepala tengah">
-      <span class="eyebrow"><b>04</b><span data-i18n="kuiz_eyebrow">Kuiz Interaktif</span></span>
+      <span class="eyebrow"><b>03</b><span data-i18n="kuiz_eyebrow">Kuiz Interaktif</span></span>
       <h2 data-i18n="kuiz_h2">Betul atau Salah?</h2>
       <p data-i18n="kuiz_p"></p>
     </div>
@@ -611,7 +556,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
   <div class="wrap">
     <div class="tentang">
       <div>
-        <span class="eyebrow"><b>05</b><span data-i18n="tentang_eyebrow">Tentang Projek</span></span>
+        <span class="eyebrow"><b>04</b><span data-i18n="tentang_eyebrow">Tentang Projek</span></span>
         <h2 data-i18n="tentang_h2"></h2>
         <p data-i18n="tentang_p"></p>
         <p>[Nama pasukan] · Universiti Malaysia Perlis (UniMAP)</p>
@@ -626,20 +571,6 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
   </div>
 </section>
 
-<section id="hubungi" style="padding-bottom:96px">
-  <div class="wrap">
-    <div class="cta-blok">
-      <div>
-        <h2 data-i18n="cta_h"></h2>
-        <p data-i18n="cta_p"></p>
-      </div>
-      <div class="cta">
-        <a class="btn btn-malam" href="#koleksi" data-i18n="cta_1">Mulakan AR Sekarang</a>
-        <a class="btn btn-garis-gelap" href="#hubungi" data-i18n="cta_2">Tempah Demo</a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -663,7 +594,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
       <div class="toast" id="toast" role="status"></div>
       <div class="kawalan">
         <button class="ctl utama" id="btnMuzik" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg><span id="labelMuzik" data-i18n="muzik_main">Main Muzik Tarian</span></button>
-        <button class="ctl" id="btnAnim" type="button" aria-pressed="true"><span id="labelAnim" data-i18n="anim_jeda">Jeda animasi</span></button>
+        <button class="ctl" id="btnAnim" type="button" aria-pressed="true"><span id="labelAnim" data-i18n="anim_jeda">Hentikan animasi</span></button>
         <button class="ctl hanya-3d" id="btnPutar" type="button" aria-pressed="true" data-i18n="putar">Putar automatik</button>
         <button class="ctl hanya-3d" id="btnZumMasuk" type="button" data-i18n-aria="zum_masuk" style="min-width:44px;font-size:20px">+</button>
         <button class="ctl hanya-3d" id="btnZumKeluar" type="button" data-i18n-aria="zum_keluar" style="min-width:44px;font-size:20px">−</button>
@@ -682,11 +613,10 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
       <h4 data-i18n="fakta">Fakta penting</h4>
       <ul id="mFakta"></ul>
       <div class="tahu"><b data-i18n="tahu">Tahukah anda?</b><span id="mTahu"></span></div>
-      <a class="kamera-ar" id="mKamera" href="ar.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7l5 3v4l-5 3-5-3v-4z"/></svg><span><b data-i18n="buka_kamera">Buka Kamera AR</b><small data-i18n="buka_kamera_p"></small></span></a>
+      <a class="kamera-ar" id="mKamera" href="ar.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 7l5 3v4l-5 3-5-3v-4z"/></svg><span><b data-i18n="terokai">Terokai Dimensi AR</b><small data-i18n="buka_kamera_p"></small></span></a>
       <h4 data-i18n="video_h">Video berkaitan</h4>
       <div class="yt" id="mVideo"></div>
       <div class="yt-kaki"><span id="mSumberV"></span><a id="mYT" target="_blank" rel="noopener"><span data-i18n="tonton_yt">Tonton di YouTube</span> ↗</a></div>
-      <div class="qr-ar" id="qrAr"><div class="qr-kotak" id="qrArKotak"></div><span><b data-i18n="ar_imbas_t">Lihat dalam AR pada telefon</b><span data-i18n="ar_imbas">Imbas kod ini dengan kamera telefon Android (ARCore) atau iPhone untuk meletakkan model di ruang anda.</span></span></div>
       <div class="info-btn">
         <button class="btn btn-garis" type="button" id="btnDengar"><svg width="18" height="18" aria-hidden="true"><use href="#i-sound" id="ikonDengar"/></svg><span id="labelDengar" data-i18n="dengar_p">Dengar Penerangan</span></button>
         <button class="btn btn-emas" type="button" id="btnSeterusnya"><span data-i18n="seterusnya_w">Warisan Seterusnya</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -695,19 +625,8 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
   </div>
 </div>
 
-<!-- Dialog QR besar -->
-<div class="modal qr-dialog" id="qrDialog" role="dialog" aria-modal="true" aria-labelledby="qrdTajuk">
-  <div class="panel-qr">
-    <button class="tutup" type="button" id="qrdTutup" data-i18n-aria="tutup"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <span class="eyebrow" style="color:var(--perang)" id="qrdKat"></span>
-    <h3 id="qrdTajuk"></h3>
-    <div class="qr-kotak" id="qrdKotak"></div>
-    <p id="qrdPautan"></p>
-  </div>
-</div>
 
 <audio id="muzik" src="audio/muzik_canggung.mp3" preload="none" loop></audio>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="data-warisan.js"></script>
 <script>
 /* =====================================================================
@@ -721,38 +640,32 @@ const BAHASA = [
 ];
 const T = {
 ms:{
+  terokai:"Terokai Dimensi AR",
   logo_sub:"Negeri Perlis", nav_label:"Navigasi utama", menu:"Buka menu", bahasa:"Pilih bahasa",
-  nav_cara:"Cara Guna", nav_koleksi:"Koleksi", nav_qr:"Imbas QR", nav_kuiz:"Kuiz", nav_tentang:"Tentang",
-  lencana:"{n}/{t} lencana",
+  nav_cara:"Cara Guna", nav_koleksi:"Koleksi", nav_kuiz:"Kuiz", nav_tentang:"Tentang",
   hero_chip:"Realiti Terimbuh · Warisan Budaya",
   hero_h1:"Warisan AR<br><em>di Perlis</em>",
-  hero_lead:"Terokai istana, gua, seni persembahan, muzik, busana dan hasil bumi Negeri Perlis dalam bentuk model 3D dan realiti terimbuh (AR) terus melalui pelayar telefon pintar anda. Dengar penerangan dalam empat bahasa, kumpulkan lencana dan uji pengetahuan anda.",
-  btn_teroka:"Teroka Koleksi", btn_imbas:"Imbas Kod QR",
+  hero_lead:"Terokai istana, gua, seni persembahan, muzik, busana dan hasil bumi Negeri Perlis dalam bentuk model 3D dan realiti terimbuh (AR) terus melalui pelayar telefon pintar anda. Dengar penerangan dalam empat bahasa, tonton video berkaitan dan uji pengetahuan anda.",
+  btn_teroka:"Teroka Koleksi", 
   stat1:"Warisan dalam 3D", stat2:"Kategori budaya", stat3:"Bahasa pencerita",
   kanvas_hero:"Model 3D warisan Perlis yang berputar. Seret untuk memutar.",
-  pratonton:"Pratonton AR", buka_ar:"Buka dalam AR", prev:"Warisan sebelumnya", next:"Warisan seterusnya",
+  pratonton:"Pratonton AR", buka_ar:"Ketahui lebih lanjut", prev:"Warisan sebelumnya", next:"Warisan seterusnya",
   cara_h2:"Tiga langkah mudah",
-  cara_p:"Tiada aplikasi perlu dimuat turun. Anda hanya memerlukan telefon pintar yang mempunyai kamera dan sambungan Internet.",
-  l1_t:"Imbas kod QR", l1_p:"Imbas kod QR pada poster, kad atau pameran, atau pilih warisan daripada koleksi di bawah.",
-  l2_t:"Lihat dalam 3D dan AR", l2_p:"Seret untuk memutar model. Pada telefon, tekan “Lihat dalam AR” untuk meletakkan model pada lantai atau meja di hadapan anda.",
-  l3_t:"Dengar, kumpul dan uji", l3_p:"Dengar penerangan dalam empat bahasa, kumpulkan lencana bagi setiap warisan dan uji pengetahuan anda melalui kuiz.",
+  cara_p:"Tiada aplikasi perlu dimuat turun. Anda hanya memerlukan kad Warisan AR dan telefon pintar yang mempunyai kamera serta sambungan Internet.",
+  l1_t:"Tekan “Terokai Dimensi AR”", l1_p:"Tekan butang Terokai Dimensi AR di bahagian atas laman, kemudian benarkan akses kamera.",
+  l2_t:"Imbas kotak IMBAS pada kad", l2_p:"Halakan kamera ke kotak IMBAS di belakang kad Warisan AR. Sistem mengenal pasti warisan secara automatik dan memaparkan model 3D di atas kad.",
+  l3_t:"Dengar, tonton dan uji", l3_p:"Dengar penerangan dalam empat bahasa, tonton video berkaitan dan uji pengetahuan anda melalui kuiz.",
   kol_eyebrow:"Koleksi Warisan", kol_h2:"Sebelas khazanah warisan Perlis",
-  kol_p:"Pilih warisan untuk membuka model 3D, membaca fakta dan mendengar penerangannya.",
+  kol_p:"Pilih warisan untuk membuka model 3D, membaca fakta, mendengar penerangan dan menonton video berkaitan.",
   tapis:"Tapis mengikut kategori", semua:"Semua",
   k_tempat:"Tempat Bersejarah", k_seni:"Seni Persembahan", k_muzik:"Muzik Tradisional", k_busana:"Busana & Hasil Bumi", k_am:"Pengetahuan Am",
-  lihat_ar:"Lihat dalam AR", lencana_label:"Lencana", buka_label:"Buka {x} dalam 3D",
-  prog_h:"Koleksi lencana anda", prog0:"Buka warisan pertama untuk bermula.",
-  progN:"{n} daripada {t} warisan telah diterokai.", progAll:"Tahniah! Anda telah meneroka semua warisan Perlis.",
-  toast_lencana:"Lencana “{x}” diperoleh",
-  qr_eyebrow:"Imbas Kod QR", qr_h2:"Imbas dan buka AR pada telefon",
-  qr_p:"Halakan kamera telefon ke kod QR. Kod utama membuka laman ini, manakala setiap kod warisan membuka kamera AR bagi warisan tersebut secara terus.",
-  qr_main_t:"Kod QR utama", qr_main_p:"Imbas untuk membuka laman Warisan AR di Perlis.",
-  qr_s1:"Buka aplikasi kamera pada telefon.", qr_s2:"Halakan kamera ke kod QR.", qr_s3:"Ketik pautan yang muncul pada skrin.",
-  qr_item:"Imbas untuk membuka kamera AR", qr_ar_t:"Penanda AR (Hiro)", qr_ar_p:"Selepas mengimbas kod QR, halakan kamera ke penanda ini di belakang kad untuk memaparkan model 3D di atas kad.", qr_ar_muat:"Muat turun penanda", buka_kamera:"Buka Kamera AR", buka_kamera_p:"Paparkan model ini di atas kad menggunakan penanda Hiro.", video_h:"Video berkaitan", tonton_yt:"Tonton di YouTube", main_video:"Mainkan video", sumber_v:"Sumber: {s}", qr_besar:"Paparkan saiz besar", qr_salin:"Salin pautan", qr_disalin:"Pautan telah disalin.", qr_salin_x:"Pautan tidak dapat disalin. Sila salin secara manual.",
-  qr_tetapan:"Tetapan pautan QR (untuk pasukan)",
-  qr_tetapan_p:"Semua kod QR dijana daripada pautan ini. Tukarkan kepada alamat laman anda sendiri apabila laman ini dihoskan, contohnya di Netlify atau GitHub Pages.",
-  qr_label:"Pautan laman", qr_simpan:"Simpan pautan", qr_reset:"Guna pautan asal", qr_disimpan:"Pautan disimpan. Kod QR telah dikemas kini.",
-  qr_gagal:"Kod QR tidak dapat dijana. Semak sambungan Internet anda.", qr_buka_besar:"Paparkan kod QR {x} dalam saiz besar",
+  lihat_ar:"Ketahui lebih lanjut", buka_label:"Buka {x} dalam 3D",
+  
+  
+  
+  buka_kamera_p:"Imbas kotak IMBAS pada kad untuk melihat model ini di atas kad.", video_h:"Video berkaitan", tonton_yt:"Tonton di YouTube", main_video:"Mainkan video", sumber_v:"Sumber: {s}", 
+  
+  
   kuiz_eyebrow:"Kuiz Interaktif", kuiz_h2:"Betul atau Salah?",
   kuiz_p:"Sepuluh kenyataan tentang warisan Perlis. Jawab dengan pantas untuk mendapat mata bonus dan kekalkan rentetan jawapan betul anda.",
   intro_eyebrow:"Cabaran Warisan", intro_h:"Adakah kenyataan ini betul atau salah?",
@@ -777,11 +690,10 @@ ms:{
   g2:"Muzium", g2p:"Lapisan digital untuk pameran tanpa mengubah ruang fizikal.",
   g3:"Pelancongan", g3p:"Pengalaman tambahan untuk pelawat ke Negeri Perlis.",
   g4:"Cenderamata", g4p:"Kad dan poster AR yang boleh dibawa pulang.",
-  cta_h:"Bawa Warisan AR ke organisasi anda", cta_p:"Pakej bermula dari [HARGA]. Tempah demo atau hubungi kami di [EMEL] · [NO. TELEFON].",
-  cta_1:"Mulakan AR Sekarang", cta_2:"Tempah Demo", footer_tag:"Memelihara warisan, merentas zaman",
+  footer_tag:"Memelihara warisan, merentas zaman",
   kanvas_modal:"Paparan model 3D", petunjuk:"Seret untuk memutar model", ar_aktif:"AR AKTIF",
-  ar_btn:"Lihat dalam AR", ar_gagal:"AR tidak dapat dibuka di sini. Imbas kod QR dengan telefon Android (ARCore) atau iPhone.", ar_imbas_t:"Lihat dalam AR pada telefon", ar_imbas:"Imbas kod ini dengan kamera telefon Android (ARCore) atau iPhone untuk meletakkan model di ruang anda.",
-  muat:"Memuatkan model 3D…", anim_jeda:"Jeda animasi", anim_main:"Main animasi", muzik_main:"Main Muzik Tarian", muzik_henti:"Hentikan Muzik", muzik_mula:"Muzik dan tarian dimainkan serentak.",
+  ar_btn:"Lihat dalam AR", ar_gagal:"AR tidak dapat dibuka pada peranti ini. Tekan Terokai Dimensi AR dan imbas kad Warisan AR.", 
+  muat:"Memuatkan model 3D…", anim_jeda:"Hentikan animasi", anim_main:"Mainkan animasi", muzik_main:"Main Muzik Tarian", muzik_henti:"Hentikan Muzik", muzik_mula:"Muzik dan tarian dimainkan serentak.",
   mod_ar:"Mod Kamera AR", tutup_kamera:"Tutup Kamera", putar:"Putar automatik", zum_masuk:"Zum masuk", zum_keluar:"Zum keluar", set_semula:"Set semula", tutup:"Tutup",
   fakta:"Fakta penting", tahu:"Tahukah anda?", dengar_p:"Dengar Penerangan", henti:"Hentikan Suara", seterusnya_w:"Warisan Seterusnya",
   main_suara:"Memainkan penerangan dalam Bahasa Melayu…",
@@ -793,38 +705,32 @@ ms:{
   gagal3d:"Model 3D tidak dapat dimuatkan. Semak sambungan Internet anda."
 },
 en:{
+  terokai:"Explore the AR Dimension",
   logo_sub:"State of Perlis", nav_label:"Main navigation", menu:"Open menu", bahasa:"Choose language",
-  nav_cara:"How It Works", nav_koleksi:"Collection", nav_qr:"Scan QR", nav_kuiz:"Quiz", nav_tentang:"About",
-  lencana:"{n}/{t} badges",
+  nav_cara:"How It Works", nav_koleksi:"Collection", nav_kuiz:"Quiz", nav_tentang:"About",
   hero_chip:"Augmented Reality · Cultural Heritage",
   hero_h1:"Perlis Heritage<br><em>in AR</em>",
-  hero_lead:"Explore the palaces, caves, performing arts, music, attire and produce of Perlis as 3D models and augmented reality (AR), right in your smartphone browser. Listen to narration in four languages, collect badges and test your knowledge.",
-  btn_teroka:"Explore the Collection", btn_imbas:"Scan a QR Code",
+  hero_lead:"Explore the palaces, caves, performing arts, music, attire and produce of Perlis as 3D models and augmented reality (AR), right in your smartphone browser. Listen to narration in four languages, watch related videos and test your knowledge.",
+  btn_teroka:"Explore the Collection", 
   stat1:"Heritage items in 3D", stat2:"Cultural categories", stat3:"Narration languages",
   kanvas_hero:"A rotating 3D model of Perlis heritage. Drag to rotate.",
-  pratonton:"AR Preview", buka_ar:"Open in AR", prev:"Previous item", next:"Next item",
+  pratonton:"AR Preview", buka_ar:"Learn more", prev:"Previous item", next:"Next item",
   cara_h2:"Three simple steps",
-  cara_p:"No app to download. All you need is a smartphone with a camera and an Internet connection.",
-  l1_t:"Scan a QR code", l1_p:"Scan the QR code on a poster, card or exhibit, or choose an item from the collection below.",
-  l2_t:"View in 3D and AR", l2_p:"Drag to rotate the model. On a phone, tap “View in AR” to place it on the floor or a table in front of you.",
-  l3_t:"Listen, collect and test", l3_p:"Listen to narration in four languages, collect a badge for every item and test your knowledge with the quiz.",
+  cara_p:"No app to download. All you need is a Warisan AR card and a smartphone with a camera and an Internet connection.",
+  l1_t:"Tap “Explore the AR Dimension”", l1_p:"Tap the Explore the AR Dimension button at the top of the page, then allow camera access.",
+  l2_t:"Scan the IMBAS box on the card", l2_p:"Point the camera at the IMBAS (scan) box on the back of a Warisan AR card. The system recognises the heritage item automatically and shows its 3D model on the card.",
+  l3_t:"Listen, watch and test", l3_p:"Listen to narration in four languages, watch a related video and test your knowledge with the quiz.",
   kol_eyebrow:"Heritage Collection", kol_h2:"Eleven treasures of Perlis",
-  kol_p:"Choose an item to open its 3D model, read the facts and listen to its narration.",
+  kol_p:"Choose an item to open its 3D model, read the facts, listen to its narration and watch a related video.",
   tapis:"Filter by category", semua:"All",
   k_tempat:"Historic Places", k_seni:"Performing Arts", k_muzik:"Traditional Music", k_busana:"Attire & Produce", k_am:"General Knowledge",
-  lihat_ar:"View in AR", lencana_label:"Badge", buka_label:"Open {x} in 3D",
-  prog_h:"Your badge collection", prog0:"Open your first item to begin.",
-  progN:"{n} of {t} items explored.", progAll:"Congratulations! You have explored every heritage item of Perlis.",
-  toast_lencana:"Badge earned: “{x}”",
-  qr_eyebrow:"Scan a QR Code", qr_h2:"Scan and open AR on your phone",
-  qr_p:"Point your phone camera at a QR code. The main code opens this site, while each item's code opens the AR camera for that item directly.",
-  qr_main_t:"Main QR code", qr_main_p:"Scan to open the Warisan AR di Perlis site.",
-  qr_s1:"Open the camera app on your phone.", qr_s2:"Point the camera at the QR code.", qr_s3:"Tap the link that appears on screen.",
-  qr_item:"Scan to open the AR camera", qr_ar_t:"AR marker (Hiro)", qr_ar_p:"After scanning the QR code, point the camera at this marker on the back of the card to display the 3D model on the card.", qr_ar_muat:"Download marker", buka_kamera:"Open AR Camera", buka_kamera_p:"Display this model on the card using the Hiro marker.", video_h:"Related video", tonton_yt:"Watch on YouTube", main_video:"Play video", sumber_v:"Source: {s}", qr_besar:"Show large", qr_salin:"Copy link", qr_disalin:"Link copied.", qr_salin_x:"The link could not be copied. Please copy it manually.",
-  qr_tetapan:"QR link settings (for the team)",
-  qr_tetapan_p:"Every QR code is generated from this link. Change it to your own site address once the page is hosted, for example on Netlify or GitHub Pages.",
-  qr_label:"Site link", qr_simpan:"Save link", qr_reset:"Use original link", qr_disimpan:"Link saved. QR codes updated.",
-  qr_gagal:"The QR code could not be generated. Check your Internet connection.", qr_buka_besar:"Show the QR code for {x} in large size",
+  lihat_ar:"Learn more", buka_label:"Open {x} in 3D",
+  
+  
+  
+  buka_kamera_p:"Scan the IMBAS box on the card to see this model on the card.", video_h:"Related video", tonton_yt:"Watch on YouTube", main_video:"Play video", sumber_v:"Source: {s}", 
+  
+  
   kuiz_eyebrow:"Interactive Quiz", kuiz_h2:"True or False?",
   kuiz_p:"Ten statements about Perlis heritage. Answer quickly for bonus points and keep your streak of correct answers going.",
   intro_eyebrow:"Heritage Challenge", intro_h:"Is this statement true or false?",
@@ -849,11 +755,10 @@ en:{
   g2:"Museums", g2p:"A digital layer for exhibitions without changing the physical space.",
   g3:"Tourism", g3p:"An added experience for visitors to Perlis.",
   g4:"Souvenirs", g4p:"AR cards and posters to take home.",
-  cta_h:"Bring Warisan AR to your organisation", cta_p:"Packages start from [PRICE]. Book a demo or contact us at [EMAIL] · [PHONE NO.].",
-  cta_1:"Start AR Now", cta_2:"Book a Demo", footer_tag:"Preserving heritage across generations",
+  footer_tag:"Preserving heritage across generations",
   kanvas_modal:"3D model view", petunjuk:"Drag to rotate the model", ar_aktif:"AR ON",
-  ar_btn:"View in AR", ar_gagal:"AR cannot open here. Scan the QR code with an Android (ARCore) phone or an iPhone.", ar_imbas_t:"View in AR on your phone", ar_imbas:"Scan this code with an Android (ARCore) phone or an iPhone camera to place the model in your space.",
-  muat:"Loading 3D model…", anim_jeda:"Pause animation", anim_main:"Play animation", muzik_main:"Play Dance Music", muzik_henti:"Stop Music", muzik_mula:"Music and dance now play together.",
+  ar_btn:"View in AR", ar_gagal:"AR cannot open on this device. Tap Explore the AR Dimension and scan a Warisan AR card.", 
+  muat:"Loading 3D model…", anim_jeda:"Stop animation", anim_main:"Play animation", muzik_main:"Play Dance Music", muzik_henti:"Stop Music", muzik_mula:"Music and dance now play together.",
   mod_ar:"AR Camera Mode", tutup_kamera:"Close Camera", putar:"Auto-rotate", zum_masuk:"Zoom in", zum_keluar:"Zoom out", set_semula:"Reset", tutup:"Close",
   fakta:"Key facts", tahu:"Did you know?", dengar_p:"Listen to Narration", henti:"Stop Narration", seterusnya_w:"Next Item",
   main_suara:"Playing narration in English…",
@@ -865,38 +770,32 @@ en:{
   gagal3d:"The 3D model could not be loaded. Check your Internet connection."
 },
 zh:{
+  terokai:"探索 AR 维度",
   logo_sub:"玻璃市", nav_label:"主导航", menu:"打开菜单", bahasa:"选择语言",
-  nav_cara:"使用方法", nav_koleksi:"文化藏品", nav_qr:"扫描二维码", nav_kuiz:"问答", nav_tentang:"关于我们",
-  lencana:"{n}/{t} 枚徽章",
+  nav_cara:"使用方法", nav_koleksi:"文化藏品", nav_kuiz:"问答", nav_tentang:"关于我们",
   hero_chip:"增强现实 · 文化遗产",
   hero_h1:"玻璃市<br><em>AR 文化遗产</em>",
-  hero_lead:"通过智能手机浏览器，以 3D 模型和增强现实（AR）探索玻璃市的皇宫、岩洞、表演艺术、音乐、服饰与农产品。聆听四种语言的讲解，收集徽章，并测试您的知识。",
-  btn_teroka:"探索藏品", btn_imbas:"扫描二维码",
+  hero_lead:"通过智能手机浏览器，以 3D 模型和增强现实（AR）探索玻璃市的皇宫、岩洞、表演艺术、音乐、服饰与农产品。聆听四种语言的讲解，观看相关视频，并测试您的知识。",
+  btn_teroka:"探索藏品", 
   stat1:"项 3D 文化遗产", stat2:"个文化类别", stat3:"种讲解语言",
   kanvas_hero:"旋转中的玻璃市文化遗产 3D 模型，拖动即可旋转。",
-  pratonton:"AR 预览", buka_ar:"在 AR 中打开", prev:"上一项", next:"下一项",
+  pratonton:"AR 预览", buka_ar:"了解更多", prev:"上一项", next:"下一项",
   cara_h2:"简单三步",
-  cara_p:"无需下载任何应用程序，只需一部配备相机并连接互联网的智能手机。",
-  l1_t:"扫描二维码", l1_p:"扫描海报、卡片或展品上的二维码，或从下方藏品中选择一项。",
-  l2_t:"以 3D 和 AR 观看", l2_p:"拖动即可旋转模型。在手机上点击“在 AR 中查看”，即可把模型放在您面前的地板或桌面上。",
-  l3_t:"聆听、收集、挑战", l3_p:"聆听四种语言的讲解，每探索一项即可获得一枚徽章，再通过问答测试您的知识。",
+  cara_p:"无需下载任何应用程序，只需一张 Warisan AR 卡片，以及一部配备相机并连接互联网的智能手机。",
+  l1_t:"点击“探索 AR 维度”", l1_p:"点击页面顶部的“探索 AR 维度”按钮，然后允许使用相机。",
+  l2_t:"扫描卡片上的 IMBAS 方框", l2_p:"将相机对准 Warisan AR 卡片背面的 IMBAS（扫描）方框。系统会自动识别该项文化遗产，并在卡片上显示 3D 模型。",
+  l3_t:"聆听、观看、挑战", l3_p:"聆听四种语言的讲解，观看相关视频，再通过问答测试您的知识。",
   kol_eyebrow:"文化遗产藏品", kol_h2:"玻璃市十一项文化瑰宝",
-  kol_p:"选择一项文化遗产，即可打开 3D 模型、阅读相关资料并聆听讲解。",
+  kol_p:"选择一项文化遗产，即可打开 3D 模型、阅读相关资料、聆听讲解并观看相关视频。",
   tapis:"按类别筛选", semua:"全部",
   k_tempat:"历史景点", k_seni:"表演艺术", k_muzik:"传统音乐", k_busana:"服饰与农产品", k_am:"常识",
-  lihat_ar:"在 AR 中观看", lencana_label:"徽章", buka_label:"以 3D 打开 {x}",
-  prog_h:"您的徽章收藏", prog0:"打开第一项文化遗产即可开始。",
-  progN:"已探索 {t} 项中的 {n} 项。", progAll:"恭喜！您已探索玻璃市所有文化遗产。",
-  toast_lencana:"获得徽章：“{x}”",
-  qr_eyebrow:"扫描二维码", qr_h2:"扫一扫，在手机上打开 AR",
-  qr_p:"将手机相机对准二维码。主二维码会打开本网站，而每项文化遗产的二维码则直接打开该项的 AR 相机。",
-  qr_main_t:"主二维码", qr_main_p:"扫描即可打开 Warisan AR di Perlis 网站。",
-  qr_s1:"打开手机的相机应用程序。", qr_s2:"将相机对准二维码。", qr_s3:"点击屏幕上出现的链接。",
-  qr_item:"扫描即可打开 AR 相机", qr_ar_t:"AR 标记（Hiro）", qr_ar_p:"扫描二维码后，将相机对准卡片背面的此标记，即可在卡片上显示 3D 模型。", qr_ar_muat:"下载标记", buka_kamera:"打开 AR 相机", buka_kamera_p:"使用 Hiro 标记在卡片上显示此模型。", video_h:"相关视频", tonton_yt:"在 YouTube 观看", main_video:"播放视频", sumber_v:"来源：{s}", qr_besar:"放大显示", qr_salin:"复制链接", qr_disalin:"链接已复制。", qr_salin_x:"无法复制链接，请手动复制。",
-  qr_tetapan:"二维码链接设置（供团队使用）",
-  qr_tetapan_p:"所有二维码都由此链接生成。网站托管后（例如 Netlify 或 GitHub Pages），请改为您自己的网址。",
-  qr_label:"网站链接", qr_simpan:"保存链接", qr_reset:"使用原始链接", qr_disimpan:"链接已保存，二维码已更新。",
-  qr_gagal:"无法生成二维码，请检查您的互联网连接。", qr_buka_besar:"放大显示 {x} 的二维码",
+  lihat_ar:"了解更多", buka_label:"以 3D 打开 {x}",
+  
+  
+  
+  buka_kamera_p:"扫描卡片上的 IMBAS 方框，即可在卡片上看到此模型。", video_h:"相关视频", tonton_yt:"在 YouTube 观看", main_video:"播放视频", sumber_v:"来源：{s}", 
+  
+  
   kuiz_eyebrow:"互动问答", kuiz_h2:"对还是错？",
   kuiz_p:"十道关于玻璃市文化遗产的判断题。答得越快，奖励分越多，并尽量保持连续答对。",
   intro_eyebrow:"文化遗产挑战", intro_h:"这个说法是对还是错？",
@@ -921,11 +820,10 @@ zh:{
   g2:"博物馆", g2p:"为展览添加数码层面，无需改动实体空间。",
   g3:"旅游", g3p:"为到访玻璃市的游客增添体验。",
   g4:"纪念品", g4p:"可带回家的 AR 卡片与海报。",
-  cta_h:"把 Warisan AR 带到您的机构", cta_p:"配套价格由 [价格] 起。预约演示或联系我们：[电邮] · [电话号码]。",
-  cta_1:"立即体验 AR", cta_2:"预约演示", footer_tag:"守护文化遗产，跨越时代",
+  footer_tag:"守护文化遗产，跨越时代",
   kanvas_modal:"3D 模型视图", petunjuk:"拖动即可旋转模型", ar_aktif:"AR 已开启",
-  ar_btn:"在 AR 中查看", ar_gagal:"无法在此打开 AR。请用安卓（ARCore）手机或 iPhone 扫描二维码。", ar_imbas_t:"在手机上以 AR 查看", ar_imbas:"用安卓（ARCore）手机或 iPhone 相机扫描此二维码，即可把模型放在您的空间里。",
-  muat:"正在加载 3D 模型…", anim_jeda:"暂停动画", anim_main:"播放动画", muzik_main:"播放舞蹈音乐", muzik_henti:"停止音乐", muzik_mula:"音乐与舞蹈同步播放。",
+  ar_btn:"在 AR 中查看", ar_gagal:"此设备无法打开 AR。请点击“探索 AR 维度”并扫描 Warisan AR 卡片。", 
+  muat:"正在加载 3D 模型…", anim_jeda:"停止动画", anim_main:"播放动画", muzik_main:"播放舞蹈音乐", muzik_henti:"停止音乐", muzik_mula:"音乐与舞蹈同步播放。",
   mod_ar:"AR 相机模式", tutup_kamera:"关闭相机", putar:"自动旋转", zum_masuk:"放大", zum_keluar:"缩小", set_semula:"重置", tutup:"关闭",
   fakta:"重要资料", tahu:"您知道吗？", dengar_p:"聆听讲解", henti:"停止讲解", seterusnya_w:"下一项",
   main_suara:"正在播放中文讲解…",
@@ -937,38 +835,32 @@ zh:{
   gagal3d:"无法加载 3D 模型，请检查您的互联网连接。"
 },
 ta:{
+  terokai:"AR பரிமாணத்தை ஆராயுங்கள்",
   logo_sub:"பெர்லிஸ் மாநிலம்", nav_label:"முதன்மை வழிசெலுத்தல்", menu:"பட்டியைத் திற", bahasa:"மொழியைத் தேர்ந்தெடுக்கவும்",
-  nav_cara:"பயன்படுத்தும் முறை", nav_koleksi:"தொகுப்பு", nav_qr:"QR வருடல்", nav_kuiz:"வினாடி வினா", nav_tentang:"எங்களைப் பற்றி",
-  lencana:"{n}/{t} பதக்கங்கள்",
+  nav_cara:"பயன்படுத்தும் முறை", nav_koleksi:"தொகுப்பு", nav_kuiz:"வினாடி வினா", nav_tentang:"எங்களைப் பற்றி",
   hero_chip:"மிகை மெய்ம்மை (AR) · பண்பாட்டு மரபு",
   hero_h1:"பெர்லிஸ்<br><em>AR மரபுச் செல்வங்கள்</em>",
-  hero_lead:"பெர்லிஸ் மாநிலத்தின் அரண்மனை, குகை, நிகழ்த்துக் கலைகள், இசை, உடை, விளைபொருள்கள் ஆகியவற்றை 3D மாதிரிகளாகவும் மிகை மெய்ம்மையாகவும் (AR) உங்கள் திறன்பேசி உலாவியிலேயே கண்டு மகிழுங்கள். நான்கு மொழிகளில் விளக்கத்தைக் கேட்டு, பதக்கங்களைச் சேகரித்து, உங்கள் அறிவைச் சோதியுங்கள்.",
-  btn_teroka:"தொகுப்பைக் காண்க", btn_imbas:"QR குறியீட்டை வருடுக",
+  hero_lead:"பெர்லிஸ் மாநிலத்தின் அரண்மனை, குகை, நிகழ்த்துக் கலைகள், இசை, உடை, விளைபொருள்கள் ஆகியவற்றை 3D மாதிரிகளாகவும் மிகை மெய்ம்மையாகவும் (AR) உங்கள் திறன்பேசி உலாவியிலேயே கண்டு மகிழுங்கள். நான்கு மொழிகளில் விளக்கத்தைக் கேட்டு, தொடர்புடைய காணொளிகளைப் பார்த்து, உங்கள் அறிவைச் சோதியுங்கள்.",
+  btn_teroka:"தொகுப்பைக் காண்க", 
   stat1:"3D மரபுச் செல்வங்கள்", stat2:"பண்பாட்டுப் பிரிவுகள்", stat3:"விளக்க மொழிகள்",
   kanvas_hero:"சுழலும் பெர்லிஸ் மரபு 3D மாதிரி. சுழற்ற இழுக்கவும்.",
-  pratonton:"AR முன்னோட்டம்", buka_ar:"AR-இல் திற", prev:"முந்தையது", next:"அடுத்தது",
+  pratonton:"AR முன்னோட்டம்", buka_ar:"மேலும் அறிக", prev:"முந்தையது", next:"அடுத்தது",
   cara_h2:"எளிய மூன்று படிகள்",
-  cara_p:"எந்தச் செயலியையும் பதிவிறக்க வேண்டியதில்லை. கேமராவும் இணைய இணைப்பும் உள்ள திறன்பேசி ஒன்றே போதும்.",
-  l1_t:"QR குறியீட்டை வருடுக", l1_p:"சுவரொட்டி, அட்டை அல்லது காட்சிப்பொருளில் உள்ள QR குறியீட்டை வருடுக, அல்லது கீழே உள்ள தொகுப்பிலிருந்து ஒன்றைத் தேர்ந்தெடுக்கவும்.",
-  l2_t:"3D, AR-இல் காண்க", l2_p:"மாதிரியைச் சுழற்ற இழுக்கவும். திறன்பேசியில் ‘AR-இல் காண்க’ என்பதைத் தட்டி, உங்கள் முன் உள்ள தரை அல்லது மேசையில் மாதிரியை வைக்கவும்.",
-  l3_t:"கேளுங்கள், சேகரியுங்கள், சோதியுங்கள்", l3_p:"நான்கு மொழிகளில் விளக்கத்தைக் கேளுங்கள், ஒவ்வொரு மரபுக்கும் ஒரு பதக்கம் பெறுங்கள், வினாடி வினா மூலம் உங்கள் அறிவைச் சோதியுங்கள்.",
+  cara_p:"எந்தச் செயலியையும் பதிவிறக்க வேண்டியதில்லை. Warisan AR அட்டையும், கேமராவும் இணைய இணைப்பும் உள்ள திறன்பேசியும் போதும்.",
+  l1_t:"“AR பரிமாணத்தை ஆராயுங்கள்” என்பதைத் தட்டவும்", l1_p:"பக்கத்தின் மேலுள்ள ‘AR பரிமாணத்தை ஆராயுங்கள்’ பொத்தானைத் தட்டி, கேமரா அனுமதியை வழங்கவும்.",
+  l2_t:"அட்டையிலுள்ள IMBAS பெட்டியை வருடவும்", l2_p:"Warisan AR அட்டையின் பின்புறமுள்ள IMBAS (வருடல்) பெட்டியை நோக்கிக் கேமராவைக் காட்டவும். அமைப்பு மரபைத் தானாகக் கண்டறிந்து, அட்டையின் மேல் 3D மாதிரியைக் காட்டும்.",
+  l3_t:"கேளுங்கள், பாருங்கள், சோதியுங்கள்", l3_p:"நான்கு மொழிகளில் விளக்கத்தைக் கேளுங்கள், தொடர்புடைய காணொளியைப் பாருங்கள், வினாடி வினா மூலம் உங்கள் அறிவைச் சோதியுங்கள்.",
   kol_eyebrow:"மரபுத் தொகுப்பு", kol_h2:"பெர்லிஸின் பதினொரு மரபுச் செல்வங்கள்",
-  kol_p:"3D மாதிரியைத் திறக்கவும், தகவல்களைப் படிக்கவும், விளக்கத்தைக் கேட்கவும் ஒரு மரபைத் தேர்ந்தெடுக்கவும்.",
+  kol_p:"3D மாதிரியைத் திறக்கவும், தகவல்களைப் படிக்கவும், விளக்கத்தைக் கேட்கவும், தொடர்புடைய காணொளியைப் பார்க்கவும் ஒரு மரபைத் தேர்ந்தெடுக்கவும்.",
   tapis:"பிரிவு வாரியாக வடிகட்டு", semua:"அனைத்தும்",
   k_tempat:"வரலாற்றுத் தலங்கள்", k_seni:"நிகழ்த்துக் கலைகள்", k_muzik:"பாரம்பரிய இசை", k_busana:"உடையும் விளைபொருளும்", k_am:"பொது அறிவு",
-  lihat_ar:"AR-இல் காண்க", lencana_label:"பதக்கம்", buka_label:"{x} 3D-இல் திற",
-  prog_h:"உங்கள் பதக்கத் தொகுப்பு", prog0:"தொடங்க முதல் மரபைத் திறக்கவும்.",
-  progN:"{t} மரபுகளில் {n} ஆராயப்பட்டுள்ளன.", progAll:"வாழ்த்துகள்! பெர்லிஸின் அனைத்து மரபுகளையும் ஆராய்ந்துவிட்டீர்கள்.",
-  toast_lencana:"பதக்கம் பெற்றீர்கள்: “{x}”",
-  qr_eyebrow:"QR குறியீட்டை வருடுக", qr_h2:"வருடி, திறன்பேசியில் AR-ஐத் திறக்கவும்",
-  qr_p:"திறன்பேசி கேமராவை QR குறியீட்டை நோக்கிக் காட்டவும். முதன்மைக் குறியீடு இந்தத் தளத்தைத் திறக்கும்; ஒவ்வொரு மரபின் குறியீடும் அதற்கான AR கேமராவை நேரடியாகத் திறக்கும்.",
-  qr_main_t:"முதன்மை QR குறியீடு", qr_main_p:"Warisan AR di Perlis தளத்தைத் திறக்க வருடவும்.",
-  qr_s1:"திறன்பேசியின் கேமரா செயலியைத் திறக்கவும்.", qr_s2:"கேமராவை QR குறியீட்டை நோக்கிக் காட்டவும்.", qr_s3:"திரையில் தோன்றும் இணைப்பைத் தட்டவும்.",
-  qr_item:"AR கேமராவைத் திறக்க வருடவும்", qr_ar_t:"AR குறி (Hiro)", qr_ar_p:"QR குறியீட்டை வருடிய பின், அட்டையின் பின்புறமுள்ள இந்தக் குறியை நோக்கிக் கேமராவைக் காட்டினால் அட்டையின் மேல் 3D மாதிரி தோன்றும்.", qr_ar_muat:"குறியைப் பதிவிறக்கு", buka_kamera:"AR கேமராவைத் திற", buka_kamera_p:"Hiro குறியைப் பயன்படுத்தி இந்த மாதிரியை அட்டையின் மேல் காட்டவும்.", video_h:"தொடர்புடைய காணொளி", tonton_yt:"YouTube-இல் பார்க்க", main_video:"காணொளியை இயக்கு", sumber_v:"மூலம்: {s}", qr_besar:"பெரிதாகக் காட்டு", qr_salin:"இணைப்பை நகலெடு", qr_disalin:"இணைப்பு நகலெடுக்கப்பட்டது.", qr_salin_x:"இணைப்பை நகலெடுக்க முடியவில்லை. கைமுறையாக நகலெடுக்கவும்.",
-  qr_tetapan:"QR இணைப்பு அமைப்புகள் (குழுவிற்கு)",
-  qr_tetapan_p:"அனைத்து QR குறியீடுகளும் இந்த இணைப்பிலிருந்து உருவாக்கப்படுகின்றன. தளம் Netlify அல்லது GitHub Pages போன்றவற்றில் வெளியிடப்பட்டதும், உங்கள் சொந்த முகவரிக்கு மாற்றவும்.",
-  qr_label:"தள இணைப்பு", qr_simpan:"இணைப்பைச் சேமி", qr_reset:"அசல் இணைப்பைப் பயன்படுத்து", qr_disimpan:"இணைப்பு சேமிக்கப்பட்டது. QR குறியீடுகள் புதுப்பிக்கப்பட்டன.",
-  qr_gagal:"QR குறியீட்டை உருவாக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.", qr_buka_besar:"{x} QR குறியீட்டைப் பெரிதாகக் காட்டு",
+  lihat_ar:"மேலும் அறிக", buka_label:"{x} 3D-இல் திற",
+  
+  
+  
+  buka_kamera_p:"இந்த மாதிரியை அட்டையின் மேல் காண, அட்டையிலுள்ள IMBAS பெட்டியை வருடவும்.", video_h:"தொடர்புடைய காணொளி", tonton_yt:"YouTube-இல் பார்க்க", main_video:"காணொளியை இயக்கு", sumber_v:"மூலம்: {s}", 
+  
+  
   kuiz_eyebrow:"ஊடாடும் வினாடி வினா", kuiz_h2:"சரியா தவறா?",
   kuiz_p:"பெர்லிஸ் மரபு பற்றிய பத்துக் கூற்றுகள். கூடுதல் புள்ளிகளுக்கு விரைவாகப் பதிலளித்து, தொடர்ச்சியான சரியான பதில்களைத் தக்கவையுங்கள்.",
   intro_eyebrow:"மரபுச் சவால்", intro_h:"இந்தக் கூற்று சரியா தவறா?",
@@ -993,10 +885,9 @@ ta:{
   g2:"அருங்காட்சியகங்கள்", g2p:"இயல்பான இடத்தை மாற்றாமல் கண்காட்சிகளுக்கு ஓர் எண்ணிம அடுக்கு.",
   g3:"சுற்றுலா", g3p:"பெர்லிஸுக்கு வருவோருக்குக் கூடுதல் அனுபவம்.",
   g4:"நினைவுப் பொருள்கள்", g4p:"வீட்டிற்கு எடுத்துச் செல்லக்கூடிய AR அட்டைகளும் சுவரொட்டிகளும்.",
-  cta_h:"Warisan AR-ஐ உங்கள் நிறுவனத்திற்குக் கொண்டு வாருங்கள்", cta_p:"தொகுப்புகள் [விலை] முதல் தொடங்குகின்றன. செயல்விளக்கத்தை முன்பதிவு செய்ய அல்லது தொடர்புகொள்ள: [மின்னஞ்சல்] · [தொலைபேசி எண்].",
-  cta_1:"இப்போதே AR தொடங்கு", cta_2:"செயல்விளக்கம் முன்பதிவு", footer_tag:"தலைமுறைகள் தாண்டி மரபைப் பேணுதல்",
+  footer_tag:"தலைமுறைகள் தாண்டி மரபைப் பேணுதல்",
   kanvas_modal:"3D மாதிரிக் காட்சி", petunjuk:"மாதிரியைச் சுழற்ற இழுக்கவும்", ar_aktif:"AR இயக்கத்தில்",
-  ar_btn:"AR-இல் காண்க", ar_gagal:"இங்கு AR-ஐத் திறக்க முடியவில்லை. Android (ARCore) திறன்பேசி அல்லது iPhone மூலம் QR குறியீட்டை வருடவும்.", ar_imbas_t:"திறன்பேசியில் AR-இல் காண்க", ar_imbas:"உங்கள் இடத்தில் மாதிரியை வைக்க, Android (ARCore) திறன்பேசி அல்லது iPhone கேமராவால் இந்தக் குறியீட்டை வருடவும்.",
+  ar_btn:"AR-இல் காண்க", ar_gagal:"இந்தச் சாதனத்தில் AR-ஐத் திறக்க முடியவில்லை. ‘AR பரிமாணத்தை ஆராயுங்கள்’ என்பதைத் தட்டி, Warisan AR அட்டையை வருடவும்.", 
   muat:"3D மாதிரி ஏற்றப்படுகிறது…", anim_jeda:"அசைவை நிறுத்து", anim_main:"அசைவை இயக்கு", muzik_main:"நடன இசையை இயக்கு", muzik_henti:"இசையை நிறுத்து", muzik_mula:"இசையும் நடனமும் ஒன்றாக இயங்குகின்றன.",
   mod_ar:"AR கேமரா முறை", tutup_kamera:"கேமராவை மூடு", putar:"தானியங்கிச் சுழற்சி", zum_masuk:"பெரிதாக்கு", zum_keluar:"சிறிதாக்கு", set_semula:"மீட்டமை", tutup:"மூடு",
   fakta:"முக்கியத் தகவல்கள்", tahu:"உங்களுக்குத் தெரியுமா?", dengar_p:"விளக்கத்தைக் கேள்", henti:"விளக்கத்தை நிறுத்து", seterusnya_w:"அடுத்த மரபு",
@@ -1111,29 +1002,16 @@ function tukarBahasa(baru){
   renderSemua();
 }
 function renderSemua(){
-  renderBahasa(); terapkanStatik(); renderPenapis(); renderGrid(); kemasKemajuan(); tunjukHero(heroI,false);
+  renderBahasa(); terapkanStatik(); renderPenapis(); renderGrid(); tunjukHero(heroI,false);
   if(mvHero.getAttribute("src")) mvHero.setAttribute("alt",L(DATA[heroI]).nama);
-  renderQRGrid(false);
   if(semasa && modal.classList.contains("buka")) isiInfo(semasa);
   if(semasa){ setAnimLabel(!(modVideo()?vid.paused:mv.paused)); labelMuzik(); }
-  if(qrdAktif) bukaQRBesar(qrdAktif);
   renderKuizSemasa();
 }
 
 /* =====================================================================
    5. LENCANA, PENAPIS & KAD
    ===================================================================== */
-let dilawati=[];
-try{ dilawati=JSON.parse(localStorage.getItem("warisanAR_lencana")||"[]")||[]; }catch(e){ dilawati=[]; }
-function simpanLencana(){ try{ localStorage.setItem("warisanAR_lencana",JSON.stringify(dilawati)); }catch(e){} }
-function kemasKemajuan(){
-  const n=dilawati.length, tt=DATA.length;
-  document.getElementById("pilLencana").textContent=t("lencana",{n,t:tt});
-  document.getElementById("isiBar").style.width=(n/tt*100)+"%";
-  document.getElementById("barKemajuan").setAttribute("aria-valuenow",n);
-  document.getElementById("teksKemajuan").textContent = n===0?t("prog0"):n===tt?t("progAll"):t("progN",{n,t:tt});
-  document.getElementById("barisLencana").innerHTML=DATA.map(d=>`<i class="${dilawati.includes(d.id)?"on":""}"></i>`).join("");
-}
 const KATEGORI=["semua","tempat","seni","muzik","busana"];
 let katKini="semua";
 function renderPenapis(){
@@ -1147,10 +1025,9 @@ function namaAsal(d){ return lang==="ms"?"":(L(d).nama!==d.t.ms.nama?d.t.ms.nama
 function renderGrid(){
   const senarai=DATA.filter(d=>katKini==="semua"||d.kat===katKini);
   document.getElementById("grid").innerHTML=senarai.map(d=>{
-    const x=L(d), asal=namaAsal(d), dapat=dilawati.includes(d.id);
+    const x=L(d), asal=namaAsal(d);
     return `<button class="kad" type="button" data-buka="${d.id}" aria-label="${esc(t("buka_label",{x:x.nama}))}">
       <span class="kad-vis">
-        ${dapat?`<span class="dapat"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg>${t("lencana_label")}</span>`:""}
         <span class="no">${nombor(d)}</span>
         <img src="poster/${d.id}.webp" alt="" loading="lazy" width="150" height="150">
         <span class="ar"><svg width="13" height="13" aria-hidden="true"><use href="#i-ar"/></svg>3D · AR</span>
@@ -1244,8 +1121,8 @@ function isiInfo(d){
   document.getElementById("mFakta").innerHTML=x.fakta.map(f=>`<li>${esc(f)}</li>`).join("");
   document.getElementById("mTahu").textContent=x.tahu;
   const v=VIDEO[d.id];
-  document.getElementById("mKamera").href=pautanAR(d.id);
-  document.getElementById("mKamera").style.display=/claude|usercontent/.test(location.hostname)?"none":"";
+  document.getElementById("mKamera").href="ar.html";
+  document.getElementById("mKamera").style.display=(/claude|usercontent/.test(location.hostname)||!ADA_KAD.has(d.id))?"none":"";
   const yt=document.getElementById("mVideo");
   if(yt.dataset.id!==v.id || !yt.querySelector("iframe")){ yt.dataset.id=v.id;
     yt.innerHTML=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><button class="yt-main" type="button" aria-label="${esc(t("main_video"))}"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>`; }
@@ -1264,10 +1141,8 @@ function bukaPemapar(id,dariHash){
   mv.setAttribute("auto-rotate",""); document.getElementById("btnPutar").setAttribute("aria-pressed","true");
   setAnimLabel(true);
   document.getElementById("btnMuzik").hidden = (id!=="canggung");
-  kemasQrAr(id);
   document.getElementById("petunjuk").style.display="";
   if(!dariHash) setHash(id);
-  if(!dilawati.includes(id)){ dilawati.push(id); simpanLencana(); kemasKemajuan(); renderGrid(); tunjukToast(t("toast_lencana",{x:L(d).nama})); bunyi("lencana"); }
   document.getElementById("btnTutup").focus({preventScroll:true});
 }
 function tutupPemapar(){
@@ -1282,15 +1157,9 @@ function maklumSuara(msg){ modal.classList.contains("buka")?tunjukToast(msg):toa
 /* AR sebenar: model-viewer memilih WebXR (Android Chrome), Scene Viewer (Android) atau AR Quick Look (iPhone) */
 mv.addEventListener("ar-status",e=>{ if(e.detail.status==="failed") tunjukToast(t("ar_gagal")); });
 mv.addEventListener("progress",e=>{ const p=e.detail.totalProgress, el=document.getElementById("muatPeratus"); if(el) el.textContent=Math.round(p*100)+"%"; document.getElementById("muat").style.display = p>=1 ? "none" : ""; });
-mv.addEventListener("load",()=>{ kemasQrAr(semasa&&semasa.id); if(mv.hasAttribute("autoplay")) mv.play(); });
+mv.addEventListener("load",()=>{ if(mv.hasAttribute("autoplay")) mv.play(); });
 mv.addEventListener("error",()=>{ document.getElementById("muat").style.display="none"; tunjukToast(t("gagal3d")); });
 mv.addEventListener("camera-change",e=>{ if(e.detail.source==="user-interaction") document.getElementById("petunjuk").style.display="none"; });
-function kemasQrAr(id){
-  const box=document.getElementById("qrAr");
-  const bolehAR = !modVideo() && mv.canActivateAR===true;
-  box.classList.toggle("ada", !!id && !bolehAR);
-  if(id && !bolehAR) janaQR(document.getElementById("qrArKotak"),pautanUntuk(id),180);
-}
 /* Animasi */
 function setAnimLabel(main){ document.getElementById("labelAnim").textContent=main?t("anim_jeda"):t("anim_main"); document.getElementById("btnAnim").setAttribute("aria-pressed",main); }
 const vid=document.getElementById("vid");
@@ -1389,68 +1258,10 @@ document.getElementById("mVideo").addEventListener("click",e=>{ if(!e.target.clo
 modal.addEventListener("click",e=>{ if(e.target===modal) tutupPemapar(); });
 
 /* =====================================================================
-   8. KOD QR
+   8. PAUTAN KAMERA AR
    ===================================================================== */
-// Apabila laman dihoskan (cth. thewonderkidi.com/warisan/), pautan QR dikesan secara automatik.
-const DIHOS=/^https?:$/.test(location.protocol) && !/claude\.(ai|site)|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname);
-const PAUTAN_ASAL= DIHOS ? new URL(".",location.href).href : "https://claude.ai/artifact/WPQVydVApzxwMcgNyhStoJ";
-let pautanAsas=PAUTAN_ASAL;
-try{ const s=localStorage.getItem("warisanAR_pautan"); if(s) pautanAsas=s; }catch(e){}
-const asasFolder = u => u.replace(/[?#].*$/,"").replace(/[^/]*\.html?$/i,"").replace(/\/?$/,"/");
-const pautanArtifak = u => /claude\.ai\/artifact/.test(u);
-const pautanAR = id => (pautanArtifak(pautanAsas) ? "ar.html" : asasFolder(pautanAsas)+"ar.html") + "?m=" + id;
-const pautanUntuk = id => {
-  if(pautanArtifak(pautanAsas)) return pautanAsas.replace(/#.*$/,"") + (id&&id!=="utama" ? "#"+id : "");
-  return (!id||id==="utama") ? asasFolder(pautanAsas) : pautanAR(id);
-};
-function janaQR(el,teks,saiz){
-  el.innerHTML="";
-  if(!window.QRCode){ el.innerHTML=`<span class="gagal">${t("qr_gagal")}</span>`; return; }
-  try{ new QRCode(el,{text:teks,width:saiz,height:saiz,colorDark:"#0D1730",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M}); el.title=teks; }
-  catch(e){ el.innerHTML=`<span class="gagal">${t("qr_gagal")}</span>`; }
-}
-let qrSudah=false;
-function renderQRGrid(janaSemula=true){
-  if(janaSemula||!qrSudah) janaQR(document.getElementById("qrUtama"),pautanUntuk("utama"),256);
-  const grid=document.getElementById("qrGrid");
-  if(janaSemula||!qrSudah){
-    grid.innerHTML=DATA.map(d=>`<button class="qr-kad" type="button" data-qr-besar="${d.id}">
-      <div class="qr-kotak" data-qr-kotak="${d.id}"></div>
-      <span class="kat" data-qr-kat></span><b data-qr-nama></b><small data-qr-ket></small></button>`).join("");
-    DATA.forEach(d=>janaQR(grid.querySelector(`[data-qr-kotak="${d.id}"]`),pautanUntuk(d.id),200));
-    qrSudah=true;
-  }
-  DATA.forEach(d=>{
-    const k=grid.querySelector(`[data-qr-besar="${d.id}"]`), x=L(d);
-    k.setAttribute("aria-label",t("qr_buka_besar",{x:x.nama}));
-    k.querySelector("[data-qr-kat]").textContent=`${nombor(d)} · ${katLabel(d.kat)}`;
-    k.querySelector("[data-qr-nama]").textContent=x.nama;
-    k.querySelector("[data-qr-ket]").innerHTML=`<svg width="14" height="14" aria-hidden="true"><use href="#i-qr"/></svg>${esc(t("qr_item"))}`;
-  });
-  document.getElementById("pautanAsas").value=pautanAsas;
-}
-const qrDialog=document.getElementById("qrDialog"); let qrdAktif=null, qrdFokus=null;
-function bukaQRBesar(id){
-  if(!qrDialog.classList.contains("buka")) qrdFokus=document.activeElement;
-  qrdAktif=id; const d=DATA.find(x=>x.id===id);
-  document.getElementById("qrdKat").textContent = d ? `${nombor(d)} · ${katLabel(d.kat)}` : t("qr_main_t");
-  document.getElementById("qrdTajuk").textContent = d ? L(d).nama : "Warisan AR di Perlis";
-  const url=pautanUntuk(id); janaQR(document.getElementById("qrdKotak"),url,340);
-  document.getElementById("qrdPautan").textContent=url;
-  qrDialog.classList.add("buka"); document.getElementById("qrdTutup").focus({preventScroll:true});
-}
-function tutupQRBesar(){ qrDialog.classList.remove("buka"); qrdAktif=null; if(qrdFokus&&qrdFokus.focus) qrdFokus.focus({preventScroll:true}); }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-qr-besar]"); if(b) bukaQRBesar(b.dataset.qrBesar); });
-document.getElementById("qrdTutup").onclick=tutupQRBesar;
-qrDialog.addEventListener("click",e=>{ if(e.target===qrDialog) tutupQRBesar(); });
-document.getElementById("btnSalin").onclick=async()=>{
-  try{ await navigator.clipboard.writeText(pautanUntuk("utama")); toastGlobal(t("qr_disalin")); }catch(e){ toastGlobal(t("qr_salin_x")); }
-};
-document.getElementById("borangPautan").addEventListener("submit",e=>{
-  e.preventDefault(); const v=document.getElementById("pautanAsas").value.trim(); if(!/^https?:\/\//i.test(v)) return;
-  pautanAsas=v; try{ localStorage.setItem("warisanAR_pautan",v); }catch(_){} renderQRGrid(true); toastGlobal(t("qr_disimpan"));
-});
-document.getElementById("btnPautanAsal").onclick=()=>{ pautanAsas=PAUTAN_ASAL; try{ localStorage.removeItem("warisanAR_pautan"); }catch(_){} renderQRGrid(true); toastGlobal(t("qr_disimpan")); };
+// Warisan yang mempunyai kad fizikal dengan penanda IMBAS
+const ADA_KAD = new Set(typeof PENANDA!=="undefined"?Object.keys(PENANDA):[]);
 
 /* =====================================================================
    9. BUNYI RINGKAS
@@ -1646,8 +1457,8 @@ function konfeti(){
 
 /* Papan kekunci */
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ if(qrDialog.classList.contains("buka")){ tutupQRBesar(); return; } if(modal.classList.contains("buka")){ tutupPemapar(); return; } if(navUtama.classList.contains("buka")){ btnMenu.click(); return; } }
-  if(modal.classList.contains("buka")||qrDialog.classList.contains("buka")||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==="Escape"){ if(modal.classList.contains("buka")){ tutupPemapar(); return; } if(navUtama.classList.contains("buka")){ btnMenu.click(); return; } }
+  if(modal.classList.contains("buka")||e.ctrlKey||e.metaKey||e.altKey) return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
   const kotak=document.getElementById("kuizKad").getBoundingClientRect();
   if(kotak.bottom<0||kotak.top>window.innerHeight) return;
