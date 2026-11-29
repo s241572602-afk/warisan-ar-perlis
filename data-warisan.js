@@ -206,7 +206,9 @@ const VIDEO = {
 // Muzik khas tarian (dimainkan selari dengan animasi)
 const MUZIK = {
   canggung:"audio/muzik_canggung.mp3",
-  awang:"audio/latar/awang.mp3", hadrah:"audio/latar/hadrah.mp3", alu:"audio/latar/alu.mp3"
+  awang:"audio/latar/awang.mp3", hadrah:"audio/latar/hadrah.mp3", alu:"audio/latar/alu.mp3",
+  terinai:"audio/latar/terinai.mp3", kayang:"audio/latar/kayang.mp3", harumanis:"audio/latar/harumanis.mp3",
+  istana:"audio/latar/istana.mp3", baju:"audio/latar/baju.mp3", masjid:"audio/latar/masjid.mp3", gua:"audio/latar/gua.mp3"
 };
 // Muzik yang animasinya diselaraskan dengan masa lagu
 const SELARAS = { canggung:true };
@@ -219,8 +221,4 @@ const PENANDA = {
 };
 
 // Muzik latar setiap kad (pemain YouTube rasmi; Tarian Canggung guna fail muzik sendiri)
-const LATAR = {
-  istana:"UEFJtmvN4us", terinai:"2rsBsCclFSM",
-  gua:"zvtLDRVSJhA", kayang:"BVS0Z1PdY6E", masjid:"DV8-aFH3aD4",
-  harumanis:"JVOme3nawHA", baju:"-Ksm4yTXnwE"
-};
+const LATAR = {};   // (kosong) semua kad kini guna fail muzik sendiri

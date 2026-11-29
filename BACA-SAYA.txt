@@ -64,3 +64,16 @@ Kandungan folder
 Sumber video YouTube (dibenamkan, bukan dimuat turun):
 JKKN PerlisTV, Balai Seni Negara, JKKN, Jabatan Muzium Malaysia, Buletin TV3 dan lain-lain.
 Semua video dipaparkan melalui pemain YouTube rasmi dan kekal milik pemiliknya.
+
+MUZIK LATAR (audio/latar/ dan audio/muzik_canggung.mp3)
+- Dimainkan apabila kad diimbas (Terokai Dimensi AR) dan apabila warisan dibuka dalam Koleksi.
+- Narasi menghentikan muzik; muzik bersambung selepas narasi tamat. Muzik berulang.
+- Awang Batil, Hadrah Perlis, Alu Bunyi: fail yang dibekalkan oleh pasukan.
+- Muzik lain daripada Pixabay (Lesen Kandungan Pixabay, boleh digunakan secara komersial):
+  Gendang Terinai  - "Rentak Meriah" oleh LunarBoomMusic
+  Muzium Kota Kayang - "Zapin" oleh LunarBoomMusic
+  Harumanis        - "Atlas • Malaysia" oleh Vadim_Makes_Sound
+  Istana Arau      - "Peaceful Gamelan" oleh FASSounds
+  Baju Tradisional - "Beautiful Ambient Gamelan Music" oleh fiikuri
+  Masjid Al-Hussain - "Medina Lights – Soft Oud & Kanun" oleh djovan
+  Gua Kelam        - "3D Cave Water Drops Zen Healing" oleh MeditativeTiger

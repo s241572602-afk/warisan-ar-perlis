@@ -600,7 +600,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
       <span class="petunjuk" id="petunjuk" data-i18n="petunjuk">Seret untuk memutar model</span>
       <div class="toast" id="toast" role="status"></div>
       <div class="kawalan">
-        <button class="ctl utama" id="btnMuzik" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg><span id="labelMuzik" data-i18n="muzik_main">Main Muzik Tarian</span></button>
+        <button class="ctl utama" id="btnMuzik" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-sound"/></svg><span id="labelMuzik" data-i18n="muzik_main">Mainkan muzik latar</span></button>
         <button class="ctl" id="btnAnim" type="button" aria-pressed="true"><span id="labelAnim" data-i18n="anim_jeda">Hentikan animasi</span></button>
         <button class="ctl hanya-3d" id="btnPutar" type="button" aria-pressed="true" data-i18n="putar">Putar automatik</button>
         <button class="ctl hanya-3d" id="btnZumMasuk" type="button" data-i18n-aria="zum_masuk" style="min-width:44px;font-size:20px">+</button>
@@ -633,7 +633,7 @@ footer b{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var
 </div>
 
 
-<audio id="muzik" src="audio/muzik_canggung.mp3" preload="none" loop></audio>
+<audio id="muzik" preload="none" loop></audio>
 <script src="data-warisan.js"></script>
 <script>
 /* =====================================================================
@@ -700,7 +700,7 @@ ms:{
   footer_tag:"Memelihara warisan, merentas zaman",
   kanvas_modal:"Paparan model 3D", petunjuk:"Seret untuk memutar model", ar_aktif:"AR AKTIF",
   ar_btn:"Lihat dalam AR", ar_gagal:"AR tidak dapat dibuka pada peranti ini. Tekan Terokai Dimensi AR dan imbas kad Warisan AR.", 
-  muat:"Memuatkan model 3D…", anim_jeda:"Hentikan animasi", anim_main:"Mainkan animasi", muzik_main:"Main Muzik Tarian", muzik_henti:"Hentikan Muzik", muzik_mula:"Muzik dan tarian dimainkan serentak.",
+  muat:"Memuatkan model 3D…", anim_jeda:"Hentikan animasi", anim_main:"Mainkan animasi", muzik_main:"Mainkan muzik latar", muzik_henti:"Hentikan muzik", muzik_mula:"Muzik latar dimainkan.",
   mod_ar:"Mod Kamera AR", tutup_kamera:"Tutup Kamera", putar:"Putar automatik", zum_masuk:"Zum masuk", zum_keluar:"Zum keluar", set_semula:"Set semula", tutup:"Tutup",
   fakta:"Fakta penting", tahu:"Tahukah anda?", dengar_p:"Dengar Penerangan", henti:"Hentikan Suara", seterusnya_w:"Warisan Seterusnya",
   main_suara:"Memainkan penerangan dalam Bahasa Melayu…",
@@ -765,7 +765,7 @@ en:{
   footer_tag:"Preserving heritage across generations",
   kanvas_modal:"3D model view", petunjuk:"Drag to rotate the model", ar_aktif:"AR ON",
   ar_btn:"View in AR", ar_gagal:"AR cannot open on this device. Tap Explore the AR Dimension and scan a Warisan AR card.", 
-  muat:"Loading 3D model…", anim_jeda:"Stop animation", anim_main:"Play animation", muzik_main:"Play Dance Music", muzik_henti:"Stop Music", muzik_mula:"Music and dance now play together.",
+  muat:"Loading 3D model…", anim_jeda:"Stop animation", anim_main:"Play animation", muzik_main:"Play background music", muzik_henti:"Stop music", muzik_mula:"Background music playing.",
   mod_ar:"AR Camera Mode", tutup_kamera:"Close Camera", putar:"Auto-rotate", zum_masuk:"Zoom in", zum_keluar:"Zoom out", set_semula:"Reset", tutup:"Close",
   fakta:"Key facts", tahu:"Did you know?", dengar_p:"Listen to Narration", henti:"Stop Narration", seterusnya_w:"Next Item",
   main_suara:"Playing narration in English…",
@@ -830,7 +830,7 @@ zh:{
   footer_tag:"守护文化遗产，跨越时代",
   kanvas_modal:"3D 模型视图", petunjuk:"拖动即可旋转模型", ar_aktif:"AR 已开启",
   ar_btn:"在 AR 中查看", ar_gagal:"此设备无法打开 AR。请点击“探索 AR 维度”并扫描 Warisan AR 卡片。", 
-  muat:"正在加载 3D 模型…", anim_jeda:"停止动画", anim_main:"播放动画", muzik_main:"播放舞蹈音乐", muzik_henti:"停止音乐", muzik_mula:"音乐与舞蹈同步播放。",
+  muat:"正在加载 3D 模型…", anim_jeda:"停止动画", anim_main:"播放动画", muzik_main:"播放背景音乐", muzik_henti:"停止音乐", muzik_mula:"正在播放背景音乐。",
   mod_ar:"AR 相机模式", tutup_kamera:"关闭相机", putar:"自动旋转", zum_masuk:"放大", zum_keluar:"缩小", set_semula:"重置", tutup:"关闭",
   fakta:"重要资料", tahu:"您知道吗？", dengar_p:"聆听讲解", henti:"停止讲解", seterusnya_w:"下一项",
   main_suara:"正在播放中文讲解…",
@@ -895,7 +895,7 @@ ta:{
   footer_tag:"தலைமுறைகள் தாண்டி மரபைப் பேணுதல்",
   kanvas_modal:"3D மாதிரிக் காட்சி", petunjuk:"மாதிரியைச் சுழற்ற இழுக்கவும்", ar_aktif:"AR இயக்கத்தில்",
   ar_btn:"AR-இல் காண்க", ar_gagal:"இந்தச் சாதனத்தில் AR-ஐத் திறக்க முடியவில்லை. ‘AR பரிமாணத்தை ஆராயுங்கள்’ என்பதைத் தட்டி, Warisan AR அட்டையை வருடவும்.", 
-  muat:"3D மாதிரி ஏற்றப்படுகிறது…", anim_jeda:"அசைவை நிறுத்து", anim_main:"அசைவை இயக்கு", muzik_main:"நடன இசையை இயக்கு", muzik_henti:"இசையை நிறுத்து", muzik_mula:"இசையும் நடனமும் ஒன்றாக இயங்குகின்றன.",
+  muat:"3D மாதிரி ஏற்றப்படுகிறது…", anim_jeda:"அசைவை நிறுத்து", anim_main:"அசைவை இயக்கு", muzik_main:"பின்னணி இசையை இயக்கு", muzik_henti:"இசையை நிறுத்து", muzik_mula:"பின்னணி இசை ஒலிக்கிறது.",
   mod_ar:"AR கேமரா முறை", tutup_kamera:"கேமராவை மூடு", putar:"தானியங்கிச் சுழற்சி", zum_masuk:"பெரிதாக்கு", zum_keluar:"சிறிதாக்கு", set_semula:"மீட்டமை", tutup:"மூடு",
   fakta:"முக்கியத் தகவல்கள்", tahu:"உங்களுக்குத் தெரியுமா?", dengar_p:"விளக்கத்தைக் கேள்", henti:"விளக்கத்தை நிறுத்து", seterusnya_w:"அடுத்த மரபு",
   main_suara:"தமிழில் விளக்கம் ஒலிக்கிறது…",
@@ -1147,7 +1147,8 @@ function bukaPemapar(id,dariHash){
   document.getElementById("muat").style.display=""; setModel(mv,id); mv.cameraOrbit="auto auto auto"; mv.fieldOfView="auto";
   mv.setAttribute("auto-rotate",""); document.getElementById("btnPutar").setAttribute("aria-pressed","true");
   setAnimLabel(true);
-  document.getElementById("btnMuzik").hidden = (id!=="canggung");
+  document.getElementById("btnMuzik").hidden = !MUZIK[id];
+  mulaMuzik(true);
   document.getElementById("petunjuk").style.display="";
   if(!dariHash) setHash(id);
   document.getElementById("btnTutup").focus({preventScroll:true});
@@ -1184,20 +1185,31 @@ let selarasT=null;
 const muzikMain=()=> modVideo() ? (!vid.muted && !vid.paused) : !muzik.paused;
 function labelMuzik(){ document.getElementById("labelMuzik").textContent= muzikMain()?t("muzik_henti"):t("muzik_main"); }
 function hentiMuzik(){ try{ muzik.pause(); }catch(e){} try{ vid.muted=true; }catch(e){} clearInterval(selarasT); labelMuzik(); }
-document.getElementById("btnMuzik").onclick=async()=>{
-  if(muzikMain()){ hentiMuzik(); return; }
-  hentiSuara();
-  if(modVideo()){
-    try{ vid.currentTime=0; vid.muted=false; await vid.play(); setAnimLabel(true); tunjukToast(t("muzik_mula")); }catch(e){ tunjukToast(t("suara_x")); }
-    labelMuzik(); return;
-  }
+// Muzik latar setiap warisan: dimainkan sebaik warisan dibuka, berulang, berhenti semasa narasi
+// atau video, bersambung selepas narasi tamat, dan berhenti apabila pemapar ditutup.
+let muzikDikehendaki=true;
+async function mulaMuzik(senyap){
+  if(!semasa||!MUZIK[semasa.id]||sedangCakap||!muzikDikehendaki) { labelMuzik(); return; }
+  const id=semasa.id; clearInterval(selarasT);
   try{
-    muzik.currentTime=0; mv.currentTime=0; mv.play(); setAnimLabel(true);
-    await muzik.play(); tunjukToast(t("muzik_mula"));
-    clearInterval(selarasT);
-    selarasT=setInterval(()=>{ if(muzik.paused) return; const d=mv.currentTime-muzik.currentTime; if(Math.abs(d)>0.15) mv.currentTime=muzik.currentTime; },500);
-  }catch(e){ tunjukToast(t("suara_x")); }
+    if(modVideo()&&id==="canggung"){ vid.currentTime=0; vid.muted=false; await vid.play(); setAnimLabel(true); }
+    else{
+      const src=MUZIK[id];
+      if(!muzik.src.endsWith(src)){ muzik.src=src; }
+      muzik.currentTime=0;
+      if(id==="canggung"&&!modVideo()){ mv.currentTime=0; mv.play(); setAnimLabel(true); }
+      await muzik.play();
+      if(semasa?.id!==id){ muzik.pause(); return; }      // pengguna sudah bertukar warisan
+      if(id==="canggung"&&!modVideo())
+        selarasT=setInterval(()=>{ if(muzik.paused) return; const d=mv.currentTime-muzik.currentTime; if(Math.abs(d)>0.15) mv.currentTime=muzik.currentTime; },500);
+    }
+    if(!senyap) tunjukToast(t("muzik_mula"));
+  }catch(e){ if(!senyap) tunjukToast(t("suara_x")); }
   labelMuzik();
+}
+document.getElementById("btnMuzik").onclick=()=>{
+  if(muzikMain()){ muzikDikehendaki=false; hentiMuzik(); return; }
+  muzikDikehendaki=true; hentiSuara(); mulaMuzik(false);
 };
 muzik.addEventListener("pause",labelMuzik); muzik.addEventListener("play",labelMuzik);
 vid.addEventListener("volumechange",labelMuzik); vid.addEventListener("pause",()=>{ labelMuzik(); if(semasa) setAnimLabel(false); }); vid.addEventListener("play",()=>{ labelMuzik(); if(semasa) setAnimLabel(true); });
@@ -1251,11 +1263,11 @@ function kemasButangDengar(aktif){
 }
 document.getElementById("btnDengar").onclick=()=>{
   if(!semasa) return;
-  if(sedangCakap){ hentiSuara(); return; }
+  if(sedangCakap){ hentiSuara(); mulaMuzik(true); return; }
   hentiMuzik();
   const x=L(semasa);
   const teks=`${x.nama}. ${x.desc} ${t("fakta")}: ${x.fakta.join(" ")} ${t("tahu")} ${x.tahu}`;
-  if(cakap(`${semasa.id}.mp3`,teks,()=>kemasButangDengar(false))){ kemasButangDengar(true); tunjukToast(t("main_suara")); }
+  if(cakap(`${semasa.id}.mp3`,teks,()=>{kemasButangDengar(false);mulaMuzik(true);})){ kemasButangDengar(true); tunjukToast(t("main_suara")); }
 };
 document.getElementById("btnSeterusnya").onclick=()=>{ const i=DATA.indexOf(semasa); bukaPemapar(DATA[(i+1)%DATA.length].id); };
 document.getElementById("btnTutup").onclick=tutupPemapar;
