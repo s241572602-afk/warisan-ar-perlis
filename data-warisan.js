@@ -212,3 +212,10 @@ const PENANDA = {
   terinai:"penanda/terinai.jpg", alu:"penanda/alu.jpg", baju:"penanda/baju.jpg",
   harumanis:"penanda/harumanis.jpg", kayang:"penanda/kayang.jpg", masjid:"penanda/masjid.jpg", gua:"penanda/gua.jpg"
 };
+
+// Muzik latar setiap kad (pemain YouTube rasmi; Tarian Canggung guna fail muzik sendiri)
+const LATAR = {
+  istana:"UEFJtmvN4us", awang:"PKo_OMJYyPE", hadrah:"WeNBjc9cIaE", terinai:"2rsBsCclFSM",
+  alu:"61C_2veDSms", gua:"zvtLDRVSJhA", kayang:"BVS0Z1PdY6E", masjid:"DV8-aFH3aD4",
+  harumanis:"JVOme3nawHA", baju:"-Ksm4yTXnwE"
+};
